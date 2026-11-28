@@ -1,5 +1,5 @@
 This reposiroty contains raw [ASCII-tab](https://en.wikipedia.org/wiki/ASCII_tab).
-There also is a repository with [preprocessed data (html for offline use)](https://github.com/vaclavblazej/tabs-web) and the processed [website with songs](https://vaclavblazej.github.io/tabs-web/).
+The songs and the format documentation are published as a [website](https://vaclavblazej.github.io/tabs/), built automatically from this repository.
 
 *To report problems please open a [new issue](https://github.com/vaclavblazej/tabs/issues/new). I welcome pull requests with new songs (see requirement below).*
 

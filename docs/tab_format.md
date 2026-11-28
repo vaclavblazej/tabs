@@ -1,7 +1,7 @@
 # .tab Format Specification
 
 This document describes the `.tab` plain-text format used in this repository.
-Files are rendered by the [tabs-web](https://vaclavblazej.github.io/tabs-web/) preprocessor.
+Files are rendered to the [website](https://vaclavblazej.github.io/tabs/) by `scripts/build_site.py`.
 
 ---
 
@@ -74,45 +74,9 @@ media:
 ---
 ```
 
-### Top-level fields
-
-| Field | Required | Meaning |
-|---|---|---|
-| `title` | yes | Song title; must equal the filename part after ` - ` |
-| `artist` | yes | Performer the song is credited to; must equal the filename part before ` - ` |
-| `composer`, `lyricist` | no | Who wrote the music / lyrics |
-| `capo` | yes | Capo fret the tab is written for; `0` = no capo |
-| `pitch` | yes | Semitone offset of all strings, "as if capo at this fret": `-1` = everything one semitone down (Eb standard), `0` = none |
-| `tuning` | yes | String tuning before `pitch`: `standard`, `drop D`, `DADGAD`, ... |
-| `status` | yes | `state: complete` or `state: incomplete` plus a `todo:` list of what is missing |
-| `source` | no | List of references the tab is based on (its source of truth) |
-| `media` | no | List of recordings to listen / play along to, and tutorials |
-| `notes` | no | List of free-text remarks; remaining work goes to `status.todo` |
-
-`pitch` and `tuning` describe how to play this tab so it matches the song.
-
-### `source` entries
-
-| Field | Required | Values |
-|---|---|---|
-| `url` | `url` or `note` | Link to the source |
-| `author` | no | Who made it (e.g. a tab-site user name) |
-| `used` | yes | One or more of `chords`, `lyrics`, `tab` (tablature), `solo`, `structure` (section order), `inspiration` (nothing copied directly) |
-| `changes` | yes | `none` (as-is, only reformatted), `minor` (some chords/timing/lyrics fixed), `major` (heavily reworked) |
-| `note` | no | Free text; describes the source when there is no link |
-
-### `media` entries
-
-| Field | Required | Values |
-|---|---|---|
-| `url` | yes | Link |
-| `type` | yes | `audio` (sound only) / `video` |
-| `setting` | yes | `studio` / `live` |
-| `performer` | yes | `artist` (the song's artist) / `other` (a cover) |
-| `release` | yes | `official` (by the performer or label) / `unofficial` (e.g. fan phone recording) |
-| `content` | yes | `performance` / `tutorial` |
-| `capo`, `pitch`, `tuning` | no | Set only when stated; how this recording is played |
-| `note` | no | Free text |
+Every field, its allowed values and the checker's fix hints are listed in
+**[tab-header.md](tab-header.md)**, generated from the schema when the website is
+built (not stored in the repository; run `scripts/schema_docs.py` to view it locally).
 
 ---
 
