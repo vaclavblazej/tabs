@@ -8,6 +8,12 @@ printable LaTeX songbook. The repo is mostly data, not code.
 Some songs are symlinks to another file (e.g. a cover pointing to the
 original); edit the target, not the link.
 
+**`STATUS.md`** holds the current state and the plan for what to do next. Read
+it first; update it when the state or plan changes. Keep it very short.
+
+Both files describe only what is true now — no history, no "used to be",
+nothing that is no longer the case. Remove statements that stop being true.
+
 ## Layout
 
 | Path | Contents |
@@ -20,10 +26,7 @@ original); edit the target, not the link.
 | `scripts/` | Site and LaTeX generators, header tools (see below) |
 | `.github/workflows/pages.yml` | CI: checks headers, builds and deploys the site |
 
-`docs/tab_format.md` and `README.md` still mention older directories
-(`english/`, `czech-slovak/`, `other/`, `incomplete/`). They don't exist any
-more; the table above is the current layout. If a new category directory is
-added, also register it in `scripts/build_site.py` (`CATEGORIES`) and, if it should
+If a new category directory is added, also register it in `scripts/build_site.py` (`CATEGORIES`) and, if it should
 appear in the songbook, in `scripts/latex.py`.
 
 ## `.tab` files
@@ -32,18 +35,18 @@ appear in the songbook, in `scripts/latex.py`.
   songs). Filenames contain UTF-8 diacritics — keep them, and quote paths in
   shell commands. Never rename files as a side effect.
 - Header: YAML front matter between `---` lines, defined by
-  `docs/tab-header.schema.json` (reference: `docs/tab-header.md`).
+  `docs/tab-header.schema.json` (field reference: `scripts/schema_docs.py`).
   `title`/`artist` must equal the filename. **Omitted = unknown**: never fill a
   field with a guessed or default value; leave it out so the checker flags it.
-  Files not yet migrated still have the legacy `key: value` header followed by
-  two blank lines.
+  Legacy headers (`key: value` lines, then two blank lines) are converted
+  with `scripts/migrate_header.py`.
 - Body: each section label is `[Name]` at column 0 and its content is indented
   with 4 spaces. An optional `[Fingerstyle]` block with ASCII tablature goes at
   the very end.
 - Chords sit on their own line aligned above the syllable they change on, or on
   the section header line for simple sections (`[Verse] Am G C F  [2x]`).
-- Use English chord names (`B` = B natural, `Bb` = B flat). Some older Czech
-  files use `H`; convert when touching them.
+- Use English chord names (`B` = B natural, `Bb` = B flat); convert `H` to
+  `B` when touching a file.
 - `?` = unknown chord, `X?` = uncertain chord, `[repeat Chorus]` = replay a
   section, `[3x]` = repeat count.
 - Whitespace is meaningful: chord alignment depends on exact column positions,
@@ -55,8 +58,8 @@ include a `source` entry pointing to where the tab came from.
 
 ## Scripts
 
-**No generated files are committed.** The site, including
-`docs/tab-header.md`, is built by CI on every push to `main`. Python deps:
+**No generated files are committed.** The site, including the header
+reference, is built by CI on every push to `main`. Python deps:
 `pip install -r scripts/requirements.txt`.
 
 - `build_site.py [OUT]` — builds the site into `_site/` (gitignored): one page
@@ -77,11 +80,10 @@ include a `source` entry pointing to where the tab came from.
   what the old header stated; skips symlinks and already-migrated files. Test it
   on a copy first.
 
-There are no tests. `convert.py` is a minimal, strict parser: about
-30 existing tabs fail it (e.g. a header line without `:` such as `drop D`) and
-get rendered as a raw `<pre>` fallback page. It reads both YAML and legacy
-headers (needs PyYAML). A parse failure is not
-necessarily a bug in the tab, but don't introduce new ones. To check a file:
+There are no tests. `convert.py` is a minimal, strict parser that reads both
+YAML and legacy headers (needs PyYAML); a tab it can't parse is rendered as a
+raw `<pre>` page and reported by the build. A parse failure is not necessarily
+a bug in the tab, but don't introduce new ones. To check a file:
 `python3 scripts/code/convert.py < "songs/english/Some - Song.tab" > /dev/null; echo $?`
 
 ## Conventions
