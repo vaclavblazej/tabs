@@ -5,6 +5,9 @@ plain-text `.tab` files, plus a few scripts that render them to an HTML site
 (published separately as [tabs-web](https://vaclavblazej.github.io/tabs-web/))
 and to a printable LaTeX songbook. The repo is mostly data, not code.
 
+Some songs are symlinks to another file (e.g. a cover pointing to the
+original); edit the target, not the link.
+
 ## Layout
 
 | Path | Contents |
@@ -25,13 +28,17 @@ appear in the songbook, in `scripts/latex.py`.
 ## `.tab` files
 
 - Filename is `Artist - Song Title.tab` (or just `Song Title.tab` for folk
-  songs). Artist and title come only from the filename; don't repeat them inside
-  the file. Filenames contain UTF-8 diacritics — keep them, and quote paths in
-  shell commands.
-- Structure: optional `key: value` header (`source`, `video`, `capo`, `note`,
-  …), then **two blank lines**, then sections. Each section label is `[Name]` at
-  column 0 and its content is indented with 4 spaces. An optional
-  `[Fingerstyle]` block with ASCII tablature goes at the very end.
+  songs). Filenames contain UTF-8 diacritics — keep them, and quote paths in
+  shell commands. Never rename files as a side effect.
+- Header: YAML front matter between `---` lines, defined by
+  `docs/tab-header.schema.json` (fields explained in `docs/tab_format.md`).
+  `title`/`artist` must equal the filename. **Omitted = unknown**: never fill a
+  field with a guessed or default value; leave it out so the checker flags it.
+  Files not yet migrated still have the legacy `key: value` header followed by
+  two blank lines.
+- Body: each section label is `[Name]` at column 0 and its content is indented
+  with 4 spaces. An optional `[Fingerstyle]` block with ASCII tablature goes at
+  the very end.
 - Chords sit on their own line aligned above the syllable they change on, or on
   the section header line for simple sections (`[Verse] Am G C F  [2x]`).
 - Use English chord names (`B` = B natural, `Bb` = B flat). Some older Czech
@@ -43,7 +50,7 @@ appear in the songbook, in `scripts/latex.py`.
   re-indent song content, and don't convert spaces to tabs.
 
 When adding a song, follow an existing file in the same directory as a model and
-include a `source:` header pointing to where the tab came from.
+include a `source` entry pointing to where the tab came from.
 
 ## Scripts
 
@@ -62,9 +69,16 @@ Run them from inside `scripts/` — they use paths relative to it (`../songs/...
   If a song introduces a new non-ASCII character, it may need adding to the
   `literate` mapping in `latex/template.tex`.
 
-There are no tests or linters. `convert.py` is a minimal, strict parser: about
+- `check_headers.py PATH...` — validates headers against the schema; prints
+  warnings with a fix for each, always exits 0 (`--summary` for counts only).
+- `migrate_header.py PATH...` — converts legacy headers to YAML, writing only
+  what the old header stated; skips symlinks and already-migrated files. Test it
+  on a copy first.
+
+There are no tests. `convert.py` is a minimal, strict parser: about
 30 existing tabs fail it (e.g. a header line without `:` such as `drop D`) and
-get rendered as a raw `<pre>` fallback page. A parse failure is not
+get rendered as a raw `<pre>` fallback page. It reads both YAML and legacy
+headers (needs PyYAML). A parse failure is not
 necessarily a bug in the tab, but don't introduce new ones. To check a file,
 from `scripts/`:
 `python3 code/convert.py < "../songs/english/Some - Song.tab" > /dev/null; echo $?`

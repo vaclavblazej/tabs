@@ -170,10 +170,52 @@ def song_to_html(song):
     html_string.append('</html>')
     return '\n'.join(html_string)
 
+def entry_label(field, entry):
+    keys = ['type', 'setting', 'performer', 'release', 'content', 'used', 'changes',
+            'author', 'capo', 'pitch', 'tuning', 'note']
+    parts = []
+    for k in keys:
+        if k in entry:
+            v = entry[k]
+            v = ', '.join(map(str, v)) if isinstance(v, list) else str(v)
+            parts.append(v if k in ('type', 'setting', 'note', 'author') else f'{k} {v}')
+    return f'{field} ({"; ".join(parts)})' if parts else field
+
+def add_front_matter(song, data):
+    def put(key, value):
+        unique, n = key, 2
+        while unique in song.properties:
+            unique, n = f'{key} #{n}', n + 1
+        song.add_property(unique, value)
+    for key, value in data.items():
+        if key in ('title', 'artist'):
+            continue
+        if key == 'status' and isinstance(value, dict):
+            todo = value.get('todo') or []
+            put('status', str(value.get('state', '?')) + (': ' + '; '.join(todo) if todo else ''))
+        elif key in ('source', 'media') and isinstance(value, list):
+            for entry in value:
+                if isinstance(entry, dict):
+                    put(entry_label(key, entry), entry.get('url') or entry.get('note', ''))
+        elif isinstance(value, list):
+            for item in value:
+                put(key, str(item))
+        else:
+            put(key, str(value))
+
 def parse_song_from_tab():
     song = Song()
     try:
         line = inputstream.next_line()
+        if line == '---':
+            import yaml
+            header = []
+            line = inputstream.next_line()
+            while line != '---':
+                header.append(line)
+                line = inputstream.next_line()
+            add_front_matter(song, yaml.safe_load('\n'.join(header)) or {})
+            line = inputstream.next_line()
         # process properties until newline
         while True:
             while is_empty_line(line):

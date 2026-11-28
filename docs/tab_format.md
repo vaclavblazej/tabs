@@ -23,7 +23,7 @@ Files are rendered by the [tabs-web](https://vaclavblazej.github.io/tabs-web/) p
 Artist - Song Title.tab
 ```
 
-Artist name and song title come from the filename. They are not repeated inside the file.
+Artist and title are also stored in the header (`artist`, `title`) and must match the filename exactly.
 
 ---
 
@@ -39,35 +39,80 @@ A `.tab` file has three zones in order:
 
 ## Header Block
 
-Key-value pairs, one per line, at the top of the file:
+YAML front matter between two `---` lines at the very top of the file, then one
+blank line, then the song body. The machine-readable definition is
+[`tab-header.schema.json`](tab-header.schema.json); `scripts/check_headers.py`
+checks files against it (warnings only, each with a suggested fix).
 
+**Omitted means unknown.** No field has a default. A missing required field is
+a warning, never silently assumed (write `pitch: 0`, `capo: 0`,
+`tuning: standard` explicitly). Optional fields left out simply mean "not
+stated".
+
+```yaml
+---
+title: Don't Cry
+artist: Guns N' Roses
+capo: 0
+pitch: -1
+tuning: standard
+status:
+  state: incomplete
+  todo:
+    - missing solo & solo chords
+source:
+  - url: https://www.guitar.ch/tabs-pdf/tabs.php?pdf=GunsNRoses/DontCry
+    used: [chords, lyrics]
+    changes: minor
+media:
+  - url: https://www.youtube.com/watch?v=zRIbf6JqkNc
+    type: video
+    setting: studio
+    performer: artist
+    release: official
+    content: performance
+---
 ```
-source: https://pisnicky-akordy.cz/...
-video: https://www.youtube.com/watch?v=...
-capo: 4
-```
 
-The header is followed by **two blank lines** before the song body begins.
-The header is optional — some files start directly with a section.
+### Top-level fields
 
-### Known header keys
+| Field | Required | Meaning |
+|---|---|---|
+| `title` | yes | Song title; must equal the filename part after ` - ` |
+| `artist` | yes | Performer the song is credited to; must equal the filename part before ` - ` |
+| `composer`, `lyricist` | no | Who wrote the music / lyrics |
+| `capo` | yes | Capo fret the tab is written for; `0` = no capo |
+| `pitch` | yes | Semitone offset of all strings, "as if capo at this fret": `-1` = everything one semitone down (Eb standard), `0` = none |
+| `tuning` | yes | String tuning before `pitch`: `standard`, `drop D`, `DADGAD`, ... |
+| `status` | yes | `state: complete` or `state: incomplete` plus a `todo:` list of what is missing |
+| `source` | no | List of references the tab is based on (its source of truth) |
+| `media` | no | List of recordings to listen / play along to, and tutorials |
+| `notes` | no | List of free-text remarks; remaining work goes to `status.todo` |
 
-| Key | Purpose |
-|---|---|
-| `source` | URL of the original source this tab was based on |
-| `video` | Reference or play-along video |
-| `audio` | Reference audio |
-| `live` | Live performance reference |
-| `tutorial` | Video tutorial |
-| `cover` | Cover version reference |
-| `lyrics` | Lyrics reference (e.g. Genius) |
-| `note` | Free-text annotation; prefix `!` signals urgency (e.g. `note: ! missing solo`) |
-| `capo` | Capo fret number (e.g. `capo: 4`) |
-| `tuning` | Tuning offset in semitones (e.g. `tuning: -1` = one semitone down) |
-| `original` | Source of original tab if the file was later modified |
-| `change` | Description of what was changed from the original |
-| `author` | Composer credit |
-| `inspiration` | Arrangement inspiration URL |
+`pitch` and `tuning` describe how to play this tab so it matches the song.
+
+### `source` entries
+
+| Field | Required | Values |
+|---|---|---|
+| `url` | `url` or `note` | Link to the source |
+| `author` | no | Who made it (e.g. a tab-site user name) |
+| `used` | yes | One or more of `chords`, `lyrics`, `tab` (tablature), `solo`, `structure` (section order), `inspiration` (nothing copied directly) |
+| `changes` | yes | `none` (as-is, only reformatted), `minor` (some chords/timing/lyrics fixed), `major` (heavily reworked) |
+| `note` | no | Free text; describes the source when there is no link |
+
+### `media` entries
+
+| Field | Required | Values |
+|---|---|---|
+| `url` | yes | Link |
+| `type` | yes | `audio` (sound only) / `video` |
+| `setting` | yes | `studio` / `live` |
+| `performer` | yes | `artist` (the song's artist) / `other` (a cover) |
+| `release` | yes | `official` (by the performer or label) / `unofficial` (e.g. fan phone recording) |
+| `content` | yes | `performance` / `tutorial` |
+| `capo`, `pitch`, `tuning` | no | Set only when stated; how this recording is played |
+| `note` | no | Free text |
 
 ---
 
@@ -328,5 +373,4 @@ E|---|--3-|----|--1-|
 
 - **`H` notation:** Files in `czech-slovak/` and some in `english/` still use `H` for B-natural. These should be converted to `B` (and `B` → `Bb`).
 - **Pipe `|` markers:** A small number of files (e.g. Radiohead - Creep, Jason Mraz - I'm Yours) use embedded `|` to mark chord positions without naming chords. These should be converted to standard chord-above-lyrics format.
-- **Header key variations:** Some files use non-standard key names (`song video:`, `original chords:`, `source by:`). Standard keys are listed in the header table above.
-- **`capo N` vs `capo: N`:** Both forms exist; the colon form (`capo: N`) is preferred for consistency.
+- **Legacy headers:** Older files use free-form `key: value` lines followed by two blank lines. Convert them with `scripts/migrate_header.py PATH...`; it writes only what the old header stated, so run `scripts/check_headers.py` afterwards to see what still needs filling in.
