@@ -66,6 +66,8 @@ reference, is built by CI on every push to `main`. Python deps:
   per song via `code/convert.py` (tab on stdin → HTML fragment on stdout, exit
   24 on a parse error), category/all-song lists, and `docs/` rendered from
   Markdown plus the schema reference. Runs from any directory.
+- `preview.sh [PORT]` — builds the site with `uv` and serves it at
+  http://localhost:8000/. Use it to check how the site looks before pushing.
 - `./latex.sh` (run from `scripts/`) — runs `latex.py` (builds `latex/main.tex` from
   `latex/template.tex` using songs in `songs/czech` only, dropping each song's
   `[Fingerstyle]` part) and then `latexmk -pdf`. Requires a TeX distribution.
