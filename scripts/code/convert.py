@@ -4,6 +4,7 @@
 
 #  import sys
 import re
+from html import escape
 from copy import deepcopy
 import traceback
 
@@ -132,26 +133,23 @@ def is_link(line):
     return line[:4] == 'http'
 
 def make_link(name, link):
-    return f'<a href={link}>{name}</a>'
+    return f'<a href="{escape(link)}">{escape(name)}</a>'
 
 def make_property(name, value):
-    return f'<span>{name}: {value}</span>'
+    return f'<span>{escape(name)}: {escape(value)}</span>'
 
 def print_parse_error(song):
     html_string = []
-    html_string.append('<html>')
-    html_string.append(song.error)
+    html_string.append(f'<!-- {escape(song.error).replace("--", "- -")} -->')
     html_string.append('<pre>')
-    html_string.append(inputstream.get_all_input())
+    html_string.append(escape(inputstream.get_all_input()))
     html_string.append('</pre>')
-    html_string.append('</html>')
     return '\n'.join(html_string)
 
 def song_to_html(song):
     if song.error:
         return print_parse_error(song)
     html_string = []
-    html_string.append('<html>')
     html_string.append('<ul>')
     for (k,p) in song.properties.items():
         html_string.append('<li>')
@@ -163,11 +161,10 @@ def song_to_html(song):
     html_string.append('</ul>')
     html_string.append('<pre>')
     for section in song.sections:
-        html_string.append(f'[{section.name}]')
+        html_string.append(escape(f'[{section.name}]'))
         for line in section.lines:
-            html_string.append(f'{line}')
+            html_string.append(escape(line))
     html_string.append('</pre>')
-    html_string.append('</html>')
     return '\n'.join(html_string)
 
 def entry_label(field, entry):
