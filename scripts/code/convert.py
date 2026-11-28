@@ -2,8 +2,8 @@
 
 # Simple script that enables views over tabs and basic operations over guitar tabs.
 
-#  import sys
 import re
+import sys
 from html import escape
 from copy import deepcopy
 import traceback
@@ -140,7 +140,7 @@ def make_property(name, value):
 
 def print_parse_error(song):
     html_string = []
-    html_string.append(f'<!-- {escape(song.error).replace("--", "- -")} -->')
+    html_string.append(f'<p>{escape(song.error)}; showing the raw tab.</p>')
     html_string.append('<pre>')
     html_string.append(escape(inputstream.get_all_input()))
     html_string.append('</pre>')
@@ -251,7 +251,8 @@ def parse_song_from_tab():
             while len(song.sections[-1].lines) != 0 and len(song.sections[-1].lines[-1]) == 0:
                 song.sections[-1].lines.pop()
     except ValueError as e:
-        song.error = f"could not parse correctly line {inputstream.idx}\n\n{traceback.format_exc()} {line}\n\n"
+        song.error = f"Could not parse line {inputstream.idx}"
+        print(f'{song.error}: {line!r}\n{traceback.format_exc()}', file=sys.stderr)
     return song
 
 def main():

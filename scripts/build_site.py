@@ -85,6 +85,9 @@ def build_songs(out):
             with open(src / f'{stem}.tab', 'rb') as f:
                 result = subprocess.run([sys.executable, str(CONVERT)], stdin=f,
                                         capture_output=True, check=False)
+            if result.returncode:
+                reason = result.stderr.decode('utf-8').splitlines()[:1]
+                print(f'warning: {src.name}/{stem}.tab rendered raw: {"".join(reason)}')
             fragment = result.stdout.decode('utf-8')
             body = f'<h1>{escape(stem)}</h1>\n{fragment}'
             (out / slug / f'{stem}.html').write_text(page(stem, body, 1), encoding='utf-8')
