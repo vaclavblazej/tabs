@@ -33,8 +33,8 @@ It is a free-form format, however, the tabs should conform to the following rule
 
 Song may be in the following states:
 
-* Tabs are in the respective language directory of the repository (english songs in *english* directory)
-* Incomplete tabs are in the *incomplete* directory
+* Songs are in the respective language directory under *songs* (english songs in *songs/english*)
+* Incomplete tabs are marked in the header with `status: incomplete` and a `todo` list
 * Complete melodies / solos (without rest of the song) are in the *melodies* directory
 
 ## Symbols

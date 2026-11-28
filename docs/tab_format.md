@@ -9,11 +9,11 @@ Files are rendered to the [website](https://vaclavblazej.github.io/tabs/) by `sc
 
 | Directory | Contents |
 |---|---|
-| `english/` | Complete songs in English |
-| `czech-slovak/` | Complete songs in Czech or Slovak |
-| `other/` | Complete songs in other languages |
-| `incomplete/` | Work-in-progress songs |
+| `songs/czech/` | Complete songs in Czech or Slovak |
+| `songs/english/` | Complete songs in English |
 | `melodies/` | Melody/solo-only arrangements (no full song) |
+
+Work in progress is marked in the header (`status: incomplete`), not by directory.
 
 ---
 
@@ -335,6 +335,6 @@ E|---|--3-|----|--1-|
 
 ## Known Format Issues / Migration Notes
 
-- **`H` notation:** Files in `czech-slovak/` and some in `english/` still use `H` for B-natural. These should be converted to `B` (and `B` → `Bb`).
+- **`H` notation:** Files in `songs/czech/` and some in `songs/english/` still use `H` for B-natural. These should be converted to `B` (and `B` → `Bb`).
 - **Pipe `|` markers:** A small number of files (e.g. Radiohead - Creep, Jason Mraz - I'm Yours) use embedded `|` to mark chord positions without naming chords. These should be converted to standard chord-above-lyrics format.
 - **Legacy headers:** Older files use free-form `key: value` lines followed by two blank lines. Convert them with `scripts/migrate_header.py PATH...`; it writes only what the old header stated, so run `scripts/check_headers.py` afterwards to see what still needs filling in.
