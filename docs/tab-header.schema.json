@@ -5,7 +5,14 @@
   "description": "YAML front matter at the top of a .tab file. A field that is omitted means 'unknown' - no value is ever assumed. Required fields produce a warning when missing.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["title", "artist", "capo", "pitch", "tuning", "status"],
+  "required": [
+    "title",
+    "artist",
+    "capo",
+    "pitch",
+    "tuning",
+    "status"
+  ],
   "properties": {
     "title": {
       "type": "string",
@@ -48,30 +55,47 @@
       "type": "string",
       "title": "Tuning",
       "description": "Tuning of the strings relative to each other, before applying pitch: 'standard', 'drop D', 'DADGAD', ...",
-      "examples": ["standard", "drop D", "DADGAD"],
+      "examples": [
+        "standard",
+        "drop D",
+        "DADGAD"
+      ],
       "x-fix": "add \"tuning: standard\" or the tuning name (e.g. \"tuning: drop D\")"
     },
     "status": {
       "type": "object",
       "title": "Status",
-      "description": "Whether the tab is finished; the todo list says what remains.",
+      "description": "Whether the tab is finished. 'incomplete' must list the remaining work in todo; 'complete' must have an empty todo (the checker warns otherwise).",
       "additionalProperties": false,
-      "required": ["state"],
+      "required": [
+        "state"
+      ],
       "x-fix": "add \"status:\" with \"state: complete\", or \"state: incomplete\" and a \"todo:\" list",
       "properties": {
         "state": {
           "title": "State",
           "oneOf": [
-            {"const": "complete", "title": "Complete", "description": "Nothing known to be missing or wrong."},
-            {"const": "incomplete", "title": "Incomplete", "description": "Parts are missing or uncertain; listed in todo."}
+            {
+              "const": "complete",
+              "title": "Complete",
+              "description": "Nothing known to be missing or wrong."
+            },
+            {
+              "const": "incomplete",
+              "title": "Incomplete",
+              "description": "Parts are missing or uncertain; listed in todo."
+            }
           ],
-          "x-fix": "set \"state: complete\" or \"state: incomplete\""
+          "x-fix": "set \"state: complete\" or \"state: incomplete\"",
+          "description": "Whether anything is known to be missing or wrong."
         },
         "todo": {
           "type": "array",
           "title": "To do",
           "description": "What has to be done for the tab to be complete.",
-          "items": {"type": "string"},
+          "items": {
+            "type": "string"
+          },
           "x-fix": "list each missing or uncertain part as a line \"- ...\""
         }
       }
@@ -81,20 +105,26 @@
       "title": "Sources",
       "description": "References the tab is based on - its source of truth.",
       "x-fix": "write sources as a list of entries starting with \"- url: ...\"",
-      "items": {"$ref": "#/$defs/source"}
+      "items": {
+        "$ref": "#/$defs/source"
+      }
     },
     "media": {
       "type": "array",
       "title": "Media",
       "description": "Recordings to listen or play along to, and tutorials.",
       "x-fix": "write media as a list of entries starting with \"- url: ...\"",
-      "items": {"$ref": "#/$defs/media"}
+      "items": {
+        "$ref": "#/$defs/media"
+      }
     },
     "notes": {
       "type": "array",
       "title": "Notes",
       "description": "Free-text remarks about the song or the tab. Remaining work belongs in status.todo instead.",
-      "items": {"type": "string"},
+      "items": {
+        "type": "string"
+      },
       "x-fix": "write notes as a list of lines \"- ...\""
     }
   },
@@ -103,12 +133,29 @@
       "type": "object",
       "title": "Source",
       "additionalProperties": false,
-      "required": ["used", "changes"],
-      "x-require-one-of": ["url", "note"],
+      "required": [
+        "used",
+        "changes"
+      ],
+      "x-require-one-of": [
+        "url",
+        "note"
+      ],
       "x-fix": "give the source a \"url:\", or a \"note:\" describing it if there is no link",
       "properties": {
-        "url": {"type": "string", "format": "uri", "title": "URL", "x-fix": "put the link in \"url:\""},
-        "author": {"type": "string", "title": "Author", "description": "Who made the source (e.g. a user name on a tab site).", "x-fix": "write the author's name as text"},
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "title": "URL",
+          "x-fix": "put the link in \"url:\"",
+          "description": "Link to the source."
+        },
+        "author": {
+          "type": "string",
+          "title": "Author",
+          "description": "Who made the source (e.g. a user name on a tab site).",
+          "x-fix": "write the author's name as text"
+        },
         "used": {
           "type": "array",
           "title": "Used",
@@ -117,12 +164,36 @@
           "x-fix": "open the source and list what you took from it, e.g. \"used: [chords, lyrics]\" (values: chords, lyrics, tab, solo, structure, inspiration)",
           "items": {
             "oneOf": [
-              {"const": "chords", "title": "Chords", "description": "Chord names and where they change."},
-              {"const": "lyrics", "title": "Lyrics", "description": "The song text."},
-              {"const": "tab", "title": "Tab", "description": "Tablature / fingerstyle notation."},
-              {"const": "solo", "title": "Solo", "description": "A solo part."},
-              {"const": "structure", "title": "Structure", "description": "Order of sections."},
-              {"const": "inspiration", "title": "Inspiration", "description": "General idea or arrangement approach; nothing copied directly."}
+              {
+                "const": "chords",
+                "title": "Chords",
+                "description": "Chord names and where they change."
+              },
+              {
+                "const": "lyrics",
+                "title": "Lyrics",
+                "description": "The song text."
+              },
+              {
+                "const": "tab",
+                "title": "Tab",
+                "description": "Tablature / fingerstyle notation."
+              },
+              {
+                "const": "solo",
+                "title": "Solo",
+                "description": "A solo part."
+              },
+              {
+                "const": "structure",
+                "title": "Structure",
+                "description": "Order of sections."
+              },
+              {
+                "const": "inspiration",
+                "title": "Inspiration",
+                "description": "General idea or arrangement approach; nothing copied directly."
+              }
             ],
             "x-fix": "use one of: chords, lyrics, tab, solo, structure, inspiration"
           }
@@ -131,67 +202,165 @@
           "title": "Changes",
           "description": "How much the used parts were changed compared to this source.",
           "oneOf": [
-            {"const": "none", "title": "None", "description": "Taken as-is, only reformatted."},
-            {"const": "minor", "title": "Minor", "description": "Some chords, timing or lyrics corrected."},
-            {"const": "major", "title": "Major", "description": "Substantially reworked; the source was a starting point."}
+            {
+              "const": "none",
+              "title": "None",
+              "description": "Taken as-is, only reformatted."
+            },
+            {
+              "const": "minor",
+              "title": "Minor",
+              "description": "Some chords, timing or lyrics corrected."
+            },
+            {
+              "const": "major",
+              "title": "Major",
+              "description": "Substantially reworked; the source was a starting point."
+            }
           ],
           "x-fix": "compare the tab with the source and set \"changes: none\", \"minor\" or \"major\""
         },
-        "note": {"type": "string", "title": "Note", "x-fix": "write the note as text"}
-      }
+        "note": {
+          "type": "string",
+          "title": "Note",
+          "x-fix": "write the note as text",
+          "description": "Free text about the source; describes it when there is no link."
+        }
+      },
+      "description": "One reference the tab is based on: what was taken from it and how much it was changed."
     },
     "media": {
       "type": "object",
       "title": "Media",
       "additionalProperties": false,
-      "required": ["url", "type", "setting", "performer", "release", "content"],
+      "required": [
+        "url",
+        "type",
+        "setting",
+        "performer",
+        "release",
+        "content"
+      ],
       "properties": {
-        "url": {"type": "string", "format": "uri", "title": "URL", "x-fix": "put the link in \"url:\""},
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "title": "URL",
+          "x-fix": "put the link in \"url:\"",
+          "description": "Link to the recording."
+        },
         "type": {
           "title": "Type",
           "oneOf": [
-            {"const": "audio", "title": "Audio", "description": "Sound only (or a static picture)."},
-            {"const": "video", "title": "Video", "description": "Has moving picture."}
+            {
+              "const": "audio",
+              "title": "Audio",
+              "description": "Sound only (or a static picture)."
+            },
+            {
+              "const": "video",
+              "title": "Video",
+              "description": "Has moving picture."
+            }
           ],
-          "x-fix": "open the link and set \"type: audio\" (sound only) or \"type: video\""
+          "x-fix": "open the link and set \"type: audio\" (sound only) or \"type: video\"",
+          "description": "Whether it has moving picture."
         },
         "setting": {
           "title": "Setting",
           "oneOf": [
-            {"const": "studio", "title": "Studio", "description": "Recorded in a studio / produced recording."},
-            {"const": "live", "title": "Live", "description": "Recorded at a live performance."}
+            {
+              "const": "studio",
+              "title": "Studio",
+              "description": "Recorded in a studio / produced recording."
+            },
+            {
+              "const": "live",
+              "title": "Live",
+              "description": "Recorded at a live performance."
+            }
           ],
-          "x-fix": "open the link and set \"setting: studio\" or \"setting: live\""
+          "x-fix": "open the link and set \"setting: studio\" or \"setting: live\"",
+          "description": "Where it was performed (live is the counterpart of studio)."
         },
         "performer": {
           "title": "Performer",
           "oneOf": [
-            {"const": "artist", "title": "Artist", "description": "Performed by the song's artist."},
-            {"const": "other", "title": "Other", "description": "Performed by someone else (a cover)."}
+            {
+              "const": "artist",
+              "title": "Artist",
+              "description": "Performed by the song's artist."
+            },
+            {
+              "const": "other",
+              "title": "Other",
+              "description": "Performed by someone else (a cover)."
+            }
           ],
-          "x-fix": "open the link and set \"performer: artist\" or \"performer: other\" (cover)"
+          "x-fix": "open the link and set \"performer: artist\" or \"performer: other\" (cover)",
+          "description": "Who performs it."
         },
         "release": {
           "title": "Release",
           "oneOf": [
-            {"const": "official", "title": "Official", "description": "Published by the performer or their label."},
-            {"const": "unofficial", "title": "Unofficial", "description": "E.g. a fan recording on a phone."}
+            {
+              "const": "official",
+              "title": "Official",
+              "description": "Published by the performer or their label."
+            },
+            {
+              "const": "unofficial",
+              "title": "Unofficial",
+              "description": "E.g. a fan recording on a phone."
+            }
           ],
-          "x-fix": "open the link and set \"release: official\" or \"release: unofficial\" (e.g. fan recording)"
+          "x-fix": "open the link and set \"release: official\" or \"release: unofficial\" (e.g. fan recording)",
+          "description": "Who recorded and published it."
         },
         "content": {
           "title": "Content",
           "oneOf": [
-            {"const": "performance", "title": "Performance", "description": "The song being performed."},
-            {"const": "tutorial", "title": "Tutorial", "description": "A lesson on how to play it."}
+            {
+              "const": "performance",
+              "title": "Performance",
+              "description": "The song being performed."
+            },
+            {
+              "const": "tutorial",
+              "title": "Tutorial",
+              "description": "A lesson on how to play it."
+            }
           ],
-          "x-fix": "set \"content: performance\" or \"content: tutorial\""
+          "x-fix": "set \"content: performance\" or \"content: tutorial\"",
+          "description": "Whether it is a performance of the song or a lesson."
         },
-        "capo": {"type": "integer", "minimum": 0, "title": "Capo", "description": "Capo used in this recording, if stated.", "x-fix": "write the capo fret as a whole number"},
-        "pitch": {"type": "integer", "title": "Pitch", "description": "Semitone offset used in this recording, if stated.", "x-fix": "write the pitch as a whole number, e.g. -1"},
-        "tuning": {"type": "string", "title": "Tuning", "description": "String tuning used in this recording, if stated.", "x-fix": "write the tuning name as text"},
-        "note": {"type": "string", "title": "Note", "x-fix": "write the note as text"}
-      }
+        "capo": {
+          "type": "integer",
+          "minimum": 0,
+          "title": "Capo",
+          "description": "Capo used in this recording, if stated.",
+          "x-fix": "write the capo fret as a whole number"
+        },
+        "pitch": {
+          "type": "integer",
+          "title": "Pitch",
+          "description": "Semitone offset used in this recording, if stated.",
+          "x-fix": "write the pitch as a whole number, e.g. -1"
+        },
+        "tuning": {
+          "type": "string",
+          "title": "Tuning",
+          "description": "String tuning used in this recording, if stated.",
+          "x-fix": "write the tuning name as text"
+        },
+        "note": {
+          "type": "string",
+          "title": "Note",
+          "x-fix": "write the note as text",
+          "description": "Free text, e.g. how this recording differs from the tab."
+        }
+      },
+      "description": "One recording or tutorial. capo, pitch and tuning are set only when stated for this recording; omitted means unknown, not 'same as the tab'."
     }
   }
 }
