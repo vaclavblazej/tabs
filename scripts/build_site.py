@@ -21,6 +21,7 @@ import markdown
 import schema_docs
 
 ROOT = Path(__file__).resolve().parent.parent
+REPO_URL = 'https://github.com/vaclavblazej/tabs'
 CONVERT = ROOT / 'scripts' / 'code' / 'convert.py'
 MARKER = '.build_site'
 
@@ -114,6 +115,8 @@ def build_lists(out, songs):
 <p><a href="all.html">All songs</a></p>
 <h2>Documentation</h2>
 <p><a href="docs/index.html">Tab format and header reference</a></p>
+<h2>Source</h2>
+<p>The tabs and this website are maintained in the <a href="{REPO_URL}">GitHub repository</a>.</p>
 """
     (out / 'index.html').write_text(page('Tabs', body, 0), encoding='utf-8')
 
