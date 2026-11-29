@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "last [repeat Chorus]: the chords end D D7 instead of D D D D; check (maybe only the last time, leading into the extra line)"
 source:
   - url: https://pisnicky-akordy.cz/pokac/horkosladka-komedie
 media:
