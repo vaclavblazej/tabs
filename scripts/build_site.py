@@ -12,7 +12,7 @@ import shutil
 import subprocess
 import sys
 import unicodedata
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from urllib.parse import quote
 
@@ -38,31 +38,55 @@ DOCS = [
 ]
 
 STYLE = """
-body { font-family: system-ui, sans-serif; max-width: 60rem; margin: 0 auto; padding: 1rem; line-height: 1.5; }
-nav { margin-bottom: 1.5rem; }
-nav a { margin-right: 1rem; }
-pre { overflow-x: auto; }
-table { border-collapse: collapse; }
-th, td { border: 1px solid #ccc; padding: .25rem .5rem; text-align: left; vertical-align: top; }
-h1 { margin-bottom: .25rem; }
+:root {
+  color-scheme: light dark;
+  --bg: #fff; --fg: #000; --muted: #777; --soft: #555; --border: #ccc;
+  --link: #00e; --visited: #551a8b; --badge: #eee;
+  --ok-bg: #d7f0d7; --ok-fg: #1b5e20; --review-bg: #fff1c2; --review-fg: #6d4c00;
+  --bad-bg: #fbd9d3; --bad-fg: #8a1c0a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161616; --fg: #e8e8e8; --muted: #a0a0a0; --soft: #c4c4c4; --border: #555;
+    --link: #8cb4ff; --visited: #c9a2ff; --badge: #333;
+    --ok-bg: #1f3d22; --ok-fg: #a8e0ab; --review-bg: #423600; --review-fg: #ffe28a;
+    --bad-bg: #4d1d15; --bad-fg: #ffb4a3;
+  }
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 60rem; margin: 0 auto; padding: 0 1rem 2rem; line-height: 1.5; background: var(--bg); color: var(--fg); container-type: inline-size; }
+a { color: var(--link); }
+a:visited { color: var(--visited); }
+[hidden] { display: none !important; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-bottom: 1rem; }
+nav a { display: inline-block; padding: .6rem 0; }
+h1 { margin-bottom: .25rem; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; overflow-wrap: anywhere; }
+pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
+pre { overflow-x: auto; font-size: .875rem; }
+/* tabs never wrap: shrink the font until the longest line (--cols) fits, then scroll inside */
+pre.tab { line-height: 1.4; font-size: calc(clamp(10px, 100cqi / (var(--cols) + 1) / .61, .95rem) * var(--text-size, 1)); }
+table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+th, td { border: 1px solid var(--border); padding: .25rem .5rem; text-align: left; vertical-align: top; }
+ul.songs { list-style: none; padding: 0; }
+ul.songs a { display: block; padding: .4rem 0; }
 .same-as { margin-top: 0; }
 .song-head { margin-bottom: 1.5rem; font-size: .95rem; }
 .song-head ul { margin: 0; padding-left: 1.25rem; }
 .play { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: .5rem 0; font-size: 1.15rem; }
 .play .key { text-transform: capitalize; }
-.muted, .unchecked, .is-unchecked, .is-unchecked b { color: #777; font-weight: normal; }
+.muted, .unchecked, .is-unchecked, .is-unchecked b { color: var(--muted); font-weight: normal; }
 .unchecked { font-size: .85em; font-style: italic; }
 .state { margin: .5rem 0 .25rem; }
-.badge { display: inline-block; padding: 0 .5rem; border-radius: .75rem; font-size: .85rem; font-weight: 600; background: #eee; }
-.state-complete { background: #d7f0d7; color: #1b5e20; }
-.state-review { background: #fff1c2; color: #6d4c00; }
-.state-incomplete { background: #fbd9d3; color: #8a1c0a; }
-.todo { color: #555; }
+.badge { display: inline-block; padding: 0 .5rem; border-radius: .75rem; font-size: .85rem; font-weight: 600; background: var(--badge); }
+.state-complete { background: var(--ok-bg); color: var(--ok-fg); }
+.state-review { background: var(--review-bg); color: var(--review-fg); }
+.state-incomplete { background: var(--bad-bg); color: var(--bad-fg); }
+.todo { color: var(--soft); }
 .about { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .75rem 0 0; }
 .about dt { font-weight: 600; }
 .about dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .transpose { margin: 0 0 1rem; }
-.transpose button { font: inherit; min-width: 2.75rem; padding: .25rem .5rem; }
+.transpose button { font: inherit; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .5rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 """
 
@@ -75,6 +99,7 @@ def page(title, body, depth, script=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>{escape(title)}</title>
 <style>{STYLE}</style>
 {script_tag}</head>
@@ -90,9 +115,18 @@ def sort_key(name):
     return unicodedata.normalize('NFD', name).encode('ascii', 'ignore').decode().casefold()
 
 
-def link_list(items):
+def link_list(items, cls=''):
     lis = '\n'.join(f'<li><a href="{href}">{escape(label)}</a></li>' for href, label in items)
-    return f'<ul>\n{lis}\n</ul>'
+    attr = f' class="{cls}"' if cls else ''
+    return f'<ul{attr}>\n{lis}\n</ul>'
+
+
+def fit_tabs(fragment):
+    """Mark each <pre> as a tab with its longest line length, for the CSS that fits it to the screen."""
+    def mark(m):
+        lines = unescape(re.sub(r'<[^>]*>', '', m.group(1))).split('\n')
+        return f'<pre class="tab" style="--cols:{max(map(len, lines))}">{m.group(1)}</pre>'
+    return re.sub(r'<pre>(.*?)</pre>', mark, fragment, flags=re.S)
 
 
 def song_href(slug, stem, prefix=''):
@@ -147,7 +181,7 @@ def build_songs(out):
                 fragment = result.stdout.decode('utf-8')
             else:
                 fragment = f'<p>Could not convert this tab; showing it raw.</p>\n<pre>\n{escape(text)}</pre>'
-            body = f'<h1>{escape(stem)}</h1>\n{same_as(path, pages)}{fragment}'
+            body = f'<h1>{escape(stem)}</h1>\n{same_as(path, pages)}{fit_tabs(fragment)}'
             (out / slug / f'{stem}.html').write_text(page(stem, body, 1, TRANSPOSE.name), encoding='utf-8')
     print(f'{counts["error"]} songs rendered raw, {counts["warning"]} warnings in {counts["songs"]} songs')
     return songs
@@ -156,12 +190,12 @@ def build_songs(out):
 def build_lists(out, songs):
     for slug, _, label in CATEGORIES:
         body = f'<h1>{escape(label)}</h1>\n' + link_list(
-            (quote(stem) + '.html', stem) for stem in songs[slug])
+            ((quote(stem) + '.html', stem) for stem in songs[slug]), 'songs')
         (out / slug / 'index.html').write_text(page(label, body, 1), encoding='utf-8')
 
     everything = sorted(((slug, stem) for slug in songs for stem in songs[slug]),
                         key=lambda s: sort_key(s[1]))
-    body = '<h1>All songs</h1>\n' + link_list((song_href(slug, stem), stem) for slug, stem in everything)
+    body = '<h1>All songs</h1>\n' + link_list(((song_href(slug, stem), stem) for slug, stem in everything), 'songs')
     (out / 'all.html').write_text(page('All songs', body, 0), encoding='utf-8')
 
     categories = link_list((f'{slug}/index.html', f'{label} ({len(songs[slug])})')
