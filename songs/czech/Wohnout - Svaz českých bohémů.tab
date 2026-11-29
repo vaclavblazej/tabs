@@ -5,64 +5,75 @@ capo: 0
 pitch: 0
 tuning: standard
 status:
-  state: review
+  state: incomplete
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "[Intro] and [Picking]: rewrite the picking (Czech string letters e/h/g/d with fret numbers) as ASCII tab"
+    - check the section names (verses are named by the stanza layout of the source)
 source:
   - url: https://pisnicky-akordy.cz/wohnout/svaz-ceskych-bohemu
 ---
 
-G Dmi Ami F C       h12,h13,h13,e12,h12
+[Intro]
+    G Dm  Am  F C       h12,h13,h13,e12,h12
 
-     G                     Dmi                     Ami
-REF: Vracím se domů nad ránem, kvalitním vínem omámen, 
-                          F            C                  G
-   z přímek se stávaj zatáčky, točí se svět, jsem na sračky. 
-   Vedle mě zvrací princezna, nastavím dlaň a požehnám, 
-   pro všechny jasný poselství - tomu se říká přátelství. 
+[Chorus]
+    G                     Dm                      Am
+    Vracím se domů nad ránem, kvalitním vínem omámen, 
+                           F            C                  G
+    z přímek se stávaj zatáčky, točí se svět, jsem na sračky. 
+    Vedle mě zvrací princezna, nastavím dlaň a požehnám, 
+    pro všechny jasný poselství - tomu se říká přátelství. 
 
-G Dmi Ami F C  
- brnkání:         h15,15,15,15,15,13,15,13,15, e13
-                  h15,15,15,15,15,13,15,13,15, g14
-                  g14,14,14,14,14,12,14,12,14. h13
-                  g14,14,14,14,14,12,14,12,14. d14
-                  h15,15,15,15,15,13,15,13,15, e13
-                  h15,15,15,15,15,13,15,13     e13
-                  g14,14,14,14,14,12,14,12,14. h13
-                  g14,14,14,14,14,12,14,12,14. d14
+[Picking] G Dm Am F C  
+    brnkání:         h15,15,15,15,15,13,15,13,15, e13
+                     h15,15,15,15,15,13,15,13,15, g14
+                     g14,14,14,14,14,12,14,12,14. h13
+                     g14,14,14,14,14,12,14,12,14. d14
+                     h15,15,15,15,15,13,15,13,15, e13
+                     h15,15,15,15,15,13,15,13     e13
+                     g14,14,14,14,14,12,14,12,14. h13
+                     g14,14,14,14,14,12,14,12,14. d14
 
-Mám tisíc otázek na žádnou vzpomínku,       
-skládám si obrázek kámen po kamínku.        
-Včerejší produkce šla do bezvědomí, 
-nastává dedukce, co na to svědomí. 
+[Verse 1]
+    Mám tisíc otázek na žádnou vzpomínku,       
+    skládám si obrázek kámen po kamínku.        
+    Včerejší produkce šla do bezvědomí, 
+    nastává dedukce, co na to svědomí. 
 
-A už si vzpomínám, já byl jsem na srazu, 
-s kumpány který mám, patříme do svazu, 
-vlastníme doménu, tak si nás rozklikni, 
-svaz českejch bohémů... 
+[Verse 2]
+    A už si vzpomínám, já byl jsem na srazu, 
+    s kumpány který mám, patříme do svazu, 
+    vlastníme doménu, tak si nás rozklikni, 
+    svaz českejch bohémů... 
 
-REF+ brnkání
+[repeat Chorus]
+[repeat Picking]
 
-Stačí pár večírků, společně s bohémy, 
-za kterými se táhnou od školy problémy. 
-V partě je Blekota, Jekota, Mekota, 
-dost často hovoříme o smyslu života.
- 
-lehce :
-Jako je třeba teď, mám tisíc otázek, 
-na žádnou vzpomínku, si skládám obrázek. 
-Z těžkejch ran lížu se, včera jsme slavili, 
-svatýho Vyšuse. 
+[Verse 3]
+    Stačí pár večírků, společně s bohémy, 
+    za kterými se táhnou od školy problémy. 
+    V partě je Blekota, Jekota, Mekota, 
+    dost často hovoříme o smyslu života.
 
-REF+ brnkání
-lehce:
-Svět zrychluje svý otáčky, sousedka peče koláčky. 
-Hlášen stav nouze nejvyšší, Hapkové volaj Horáčky. 
-Zástupy českejch bohému, vyráží ven do terénů 
-šavlí z kvalitního vína, bojovat proti systému. 
+[Verse 4]  (lehce)
+    Jako je třeba teď, mám tisíc otázek, 
+    na žádnou vzpomínku, si skládám obrázek. 
+    Z těžkejch ran lížu se, včera jsme slavili, 
+    svatýho Vyšuse. 
 
-3x [Tak jsme se tu všichni sešli, co myslíš, osobo? 
-Na to nelze říci než "Co je ti do toho?" 
-Tak jsme se tu všichni sešli, co myslíš, osude? 
-Na to nelze říci než "Jinak to nebude."] 
+[repeat Chorus]
+[repeat Picking]
+
+[Verse 5]  (lehce)
+    Svět zrychluje svý otáčky, sousedka peče koláčky. 
+    Hlášen stav nouze nejvyšší, Hapkové volaj Horáčky. 
+    Zástupy českejch bohému, vyráží ven do terénů 
+    šavlí z kvalitního vína, bojovat proti systému. 
+
+[Outro]  [3x]
+    Tak jsme se tu všichni sešli, co myslíš, osobo? 
+    Na to nelze říci než "Co je ti do toho?" 
+    Tak jsme se tu všichni sešli, co myslíš, osude? 
+    Na to nelze říci než "Jinak to nebude." 
