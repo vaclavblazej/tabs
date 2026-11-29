@@ -39,3 +39,4 @@ Owner reviews songs one by one alongside, driven by each song's `todo`.
 - Keep the screen awake on song pages (Wake Lock API) and/or auto-scroll.
 - Show chords in a color (light and dark) so they stand out from lyrics.
 - Search the lyrics too (needs a small index built with the site).
+- Song page on phones: collapse todo/sources so the tab starts higher.

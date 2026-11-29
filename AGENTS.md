@@ -90,7 +90,7 @@ reference, is built by CI on every push to `main`. Python deps:
 - `transpose.js` — transpose buttons on song pages; rewrites the
   `<span class="chord">` that `convert.py` puts around the chords of chord
   lines and label patterns (not above ASCII tab or in `[Fingerstyle]`).
-- `textsize.js` — A−/A+ buttons on song pages; scale only the tab's font
+- `textsize.js` — A−/A+ buttons on song pages; scales only the tab's font
   size, kept in the browser.
 - `search.js` — search box on song lists; filters by title and artist,
   ignoring case and diacritics.
