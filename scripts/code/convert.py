@@ -26,8 +26,9 @@ class Input:
 inputstream = Input()
 
 REPEAT = 'repeat '
-COUNT_IN_LABEL = re.compile(r'(?<!\w)\d+x(?!\w)')
-COUNT_IN_PARENS = re.compile(r'\(\s*(\d+\s*[x×]|[x×]\s*\d+)\s*\)')
+REPEAT_ANY_CASE = re.compile(r'repeat\s', re.I)
+COUNT_IN_LABEL = re.compile(r'(?<!\w)(\d+\s*[xX×]|[xX×]\s*\d+)(?!\w)')
+COUNT_IN_PARENS = re.compile(r'\(\s*(\d+\s*[xX×]|[xX×]\s*\d+)\s*\)')
 CHORD = re.compile(r'[A-G][#b]?\S*|\?')
 
 class Section:
@@ -180,6 +181,24 @@ def parse_label(song, no, line):
     song.sections.append(Section(line[:end + 1], line[end + 1:]))
     return name
 
+def edit_distance(a, b):
+    row = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        prev, row[0] = row[0], i
+        for j, cb in enumerate(b, 1):
+            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (ca != cb))
+    return row[-1]
+
+def repeat_target(song, no, name):
+    if REPEAT_ANY_CASE.match(name):
+        if not name.startswith(REPEAT):
+            song.warn(no, 'write "repeat" in lowercase: "[repeat Chorus]"')
+        return name[len(REPEAT):].strip()
+    first = name.split(' ', 1)[0].lower()
+    if len(first) >= 5 and 0 < edit_distance(first, REPEAT.strip()) <= 2:
+        song.warn(no, f'"{name.split(" ", 1)[0]}" looks like a misspelled "repeat"; write "[repeat Chorus]"')
+    return None
+
 def looks_aligned(rest):
     # chords spread out to sit above lyric syllables
     tokens = rest.split()
@@ -195,9 +214,8 @@ def parse_body(song, lines, start):
             name = parse_label(song, no, line)
             check_line(song, no, line)
             aligned_at = no if looks_aligned(song.sections[-1].rest) else None
-            repeat_of = None
-            if name.startswith(REPEAT):
-                repeat_of = name[len(REPEAT):].strip()
+            repeat_of = repeat_target(song, no, name)
+            if repeat_of is not None:
                 if repeat_of not in names:
                     song.warn(no, f'[{name}]: no section [{repeat_of}] before this line')
             else:
