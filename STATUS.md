@@ -13,6 +13,8 @@
   `traditional`).
 - A song page shows capo/pitch/tuning first (unchecked values muted), the
   status badge with the todo list, then sources, media and notes.
+- Song pages have transpose buttons (`scripts/transpose.js`); the offset is
+  kept per song in the browser.
 - Format rules for repeats, `+`, label lines and counts are settled in
   `docs/tab_format.md`; the site shows label lines as written.
 - All tabs parse. The build log lists 1 format warning (Jim Croce - Time in a
@@ -22,8 +24,7 @@
 
 ## Next
 
-1. Site: transpose buttons.
-2. Site: search and mobile layout.
+1. Site: search and mobile layout.
 
 Owner reviews songs one by one alongside, driven by each song's `todo`.
 

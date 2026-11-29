@@ -29,7 +29,52 @@ REPEAT = 'repeat '
 REPEAT_ANY_CASE = re.compile(r'repeat\s', re.I)
 COUNT_IN_LABEL = re.compile(r'(?<!\w)(\d+\s*[xX×]|[xX×]\s*\d+)(?!\w)')
 COUNT_IN_PARENS = re.compile(r'\(\s*(\d+\s*[xX×]|[xX×]\s*\d+)\s*\)')
-CHORD = re.compile(r'[A-G][#b]?\S*|\?')
+# a chord name: root, quality, optional bass ("C#m7", "Am(maj7)", "D6/9", "F#/C#")
+CHORD_NAME = r"[A-G][#b]?(?:maj|min|dim|aug|sus|add|-dim|[mM]|[#b]?\d+)*(?:\((?:maj|add|sus|[#b]|\d)+\))?(?:/(?:[A-G][#b]?|\d+))?"
+CHORD_ITEM = re.compile(rf"(?P<chord>{CHORD_NAME})(?![\w#])|[.,'*?+]|(?<!\S)(?:\|+|-+[.,']*)(?!\S)|\s+")
+GROUPS = {'(': ')', '[': ']', '{': '}'}
+TAB_LINE = re.compile(r'\|-|-\||^\s*\S?\s?\|\S')
+FINGERSTYLE = '[Fingerstyle]'
+
+def chord_spans(text):
+    """Spans of the chord names if text is only chords and fillers, else None.
+
+    Fillers: duration suffixes (. , '), ?, *, +, standalone | and -, and
+    notes in (), [] or {} such as (quietly) or [2x]; a group holding only
+    chords, like (Am B7), is scanned as chords.
+    """
+    spans, pos = [], 0
+    while pos < len(text):
+        end = text.find(GROUPS[text[pos]], pos) if text[pos] in GROUPS else -1
+        if end > 0:
+            inner = chord_spans(text[pos + 1:end])
+            spans += [(pos + 1 + a, pos + 1 + b) for a, b in inner or []]
+            pos = end + 1
+            continue
+        m = CHORD_ITEM.match(text, pos)
+        if not m:
+            return None
+        if m.group('chord'):
+            spans.append(m.span('chord'))
+        pos = m.end()
+    return spans
+
+def mark_chords(text):
+    """Escaped text with each chord name of a chord line in <span class="chord">."""
+    spans = chord_spans(text)
+    if not spans:
+        return escape(text)
+    out, pos = [], 0
+    for a, b in spans:
+        out += [escape(text[pos:a]), '<span class="chord">', escape(text[a:b]), '</span>']
+        pos = b
+    out.append(escape(text[pos:]))
+    return ''.join(out)
+
+def above_tab(lines, i):
+    # chord names above ASCII tab name the fixed frets below; they are not transposed
+    following = next((line for line in lines[i + 1:] if line.strip()), '')
+    return bool(TAB_LINE.search(following))
 
 class Section:
     def __init__(self, label, rest):
@@ -59,10 +104,14 @@ def song_to_html(song):
         return print_parse_error(song)
     html_string = []
     html_string.append('<pre>')
+    fingerstyle = False
     for section in song.sections:
-        html_string.append(f'<b>{escape(section.label)}</b>{escape(section.rest)}')
-        for line in section.lines:
-            html_string.append(escape(line))
+        fingerstyle = fingerstyle or section.label == FINGERSTYLE
+        mark = escape if fingerstyle else mark_chords
+        html_string.append(f'<b>{escape(section.label)}</b>{mark(section.rest)}')
+        for i, line in enumerate(section.lines):
+            plain = fingerstyle or TAB_LINE.search(line) or above_tab(section.lines, i)
+            html_string.append(escape(line) if plain else mark_chords(line))
     html_string.append('</pre>')
     return '\n'.join(html_string)
 
@@ -109,8 +158,7 @@ def repeat_target(song, no, name):
 
 def looks_aligned(rest):
     # chords spread out to sit above lyric syllables
-    tokens = rest.split()
-    return (bool(tokens) and all(CHORD.fullmatch(t) for t in tokens)
+    return (bool(chord_spans(rest))
             and bool(re.match(r' {4}', rest) or re.search(r'\S {4,}\S', rest)))
 
 def parse_body(song, lines, start):

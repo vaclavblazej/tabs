@@ -196,6 +196,12 @@ Chord names sit on their own line, horizontally aligned above the syllable where
     Darkness creeping in from the side
 ```
 
+A chord line holds only chords and fillers: duration suffixes, `?`, `*`, `+`,
+a lone `|` or `-`, and notes in `()`, `[]` or `{}` such as `[2x]` or
+`(quietly)`. The website transposes the chords of chord lines and label lines;
+a line with any other word is not transposed. Chords above ASCII tab lines and
+in the `[Fingerstyle]` block are not transposed, as they name the frets below.
+
 ### B. Chords on the section header line (compact)
 
 When the chord pattern is simple and uniform throughout the section:

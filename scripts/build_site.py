@@ -24,6 +24,7 @@ import song_header
 ROOT = Path(__file__).resolve().parent.parent
 REPO_URL = 'https://github.com/vaclavblazej/tabs'
 CONVERT = ROOT / 'scripts' / 'code' / 'convert.py'
+TRANSPOSE = ROOT / 'scripts' / 'transpose.js'
 MARKER = '.build_site'
 
 CATEGORIES = [
@@ -60,11 +61,14 @@ h1 { margin-bottom: .25rem; }
 .about { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .75rem 0 0; }
 .about dt { font-weight: 600; }
 .about dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.transpose { margin: 0 0 1rem; }
+.transpose button { font: inherit; min-width: 2.75rem; padding: .25rem .5rem; }
 """
 
 
-def page(title, body, depth):
+def page(title, body, depth, script=''):
     up = '../' * depth
+    script = f'<script src="{up}{script}" defer></script>\n' if script else ''
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -72,7 +76,7 @@ def page(title, body, depth):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <style>{STYLE}</style>
-</head>
+{script}</head>
 <body>
 <nav><a href="{up}index.html">Home</a><a href="{up}all.html">All songs</a><a href="{up}docs/index.html">Docs</a></nav>
 {body}
@@ -143,7 +147,7 @@ def build_songs(out):
             else:
                 fragment = f'<p>Could not convert this tab; showing it raw.</p>\n<pre>\n{escape(text)}</pre>'
             body = f'<h1>{escape(stem)}</h1>\n{same_as(path, pages)}{fragment}'
-            (out / slug / f'{stem}.html').write_text(page(stem, body, 1), encoding='utf-8')
+            (out / slug / f'{stem}.html').write_text(page(stem, body, 1, TRANSPOSE.name), encoding='utf-8')
     print(f'{counts["error"]} songs rendered raw, {counts["warning"]} warnings in {counts["songs"]} songs')
     return songs
 
@@ -201,6 +205,7 @@ def main(argv):
     out = Path(argv[0]).resolve() if argv else ROOT / '_site'
     prepare(out)
     songs = build_songs(out)
+    shutil.copy(TRANSPOSE, out / TRANSPOSE.name)
     build_lists(out, songs)
     build_docs(out)
     print(f'built {sum(map(len, songs.values()))} songs and {len(DOCS)} docs into {out}')
