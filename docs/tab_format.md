@@ -166,8 +166,9 @@ section, see [B](#b-chords-on-the-section-header-line-compact)), repeat counts
 
 Means: play the named section again, word for word, with its chords. The section
 must appear earlier in the file under exactly that name. The label line may carry
-chords, `[Nx]` and notes like any label. The website shows the label line, not a
-copy of the section.
+chords, `[Nx]` and notes like any label. A note may change how the section is
+played (dynamics, strumming, transposition), not the notes or the lyrics. The
+website shows the label line, not a copy of the section.
 
 Lines after `[repeat X]` are allowed only as extras marked with `+` (see "The `+`
 prefix" below):
@@ -292,6 +293,9 @@ a label line, including a repeat label:
 [repeat Chorus]  [2x]
     F  C  Gm  [4x]
 ```
+
+After label chords, `[Nx]` repeats the chord pattern; on a label without chords
+it repeats the whole section.
 
 This is the only spelling of a count. Do not write `[2x repeat Chorus]`,
 `[repeat Chorus 2x]`, `[Chorus 2x]` or `(4x)`.
@@ -420,6 +424,13 @@ E|---|--3-|----|--1-|
 ## Known Format Issues / Migration Notes
 
 - **`H` and `mi` notation:** Files in `songs/czech/` and some in `songs/english/` still use `H` for B-natural and `mi` for minor. These should be converted (`H` → `B`, `mi` → `m`). A plain `B` in a Czech file may mean B flat: convert it to `Bb` only when the key shows it; otherwise keep it and add a `todo` to check it.
-- **Build warnings:** `scripts/build_site.py` prints a warning with the file and line for: a tab it cannot parse (shown raw on the site), an unmarked line after `[repeat X]`, a `[repeat X]` with no earlier section X, `+` not at column 0, a repeat count not written as `[Nx]` after the label, and label-line chords that look aligned above the first lyric line.
+- **Build warnings:** `scripts/build_site.py` prints a warning with the file and line for:
+    - a tab it cannot parse or convert (shown raw on the site);
+    - an unmarked line after `[repeat X]`;
+    - a `[repeat X]` with no earlier section X;
+    - `Repeat` not written in lowercase, or a label whose first word looks like a misspelled `repeat`;
+    - `+` not at column 0, or not followed by 3 spaces;
+    - a repeat count inside the label (`[Chorus 2x]`, `[Chorus x2]`) or in parentheses (`(2x)`);
+    - label-line chords that look aligned above the first lyric line.
 - **Pipe `|` markers:** A small number of files (e.g. Radiohead - Creep, Jason Mraz - I'm Yours) use embedded `|` to mark chord positions without naming chords. These should be converted to standard chord-above-lyrics format.
 - **Old `key: value` headers:** All tabs in the repository use YAML. A song written with free-form `key: value` lines followed by two blank lines can be converted with `scripts/migrate_header.py PATH...`. It adds the defaults and a `review` status; run `scripts/check_headers.py` afterwards to see what still needs filling in.

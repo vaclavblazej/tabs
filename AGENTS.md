@@ -60,7 +60,8 @@ If a new category directory is added, also register it in `scripts/build_site.py
   flat: convert it to `Bb` only when the key shows it; otherwise keep it and
   add a todo to check it.
 - `?` = unknown chord, `X?` = uncertain chord, `[3x]` = repeat count (only this
-  spelling, after the label: `[repeat Chorus]  [2x]`).
+  spelling, after the label or after a chord sequence:
+  `[repeat Chorus]  [2x]`).
 - `[repeat Chorus]` = play an earlier section again word for word; lines after
   it only as extras marked `+` at column 0 (`+   extra line`). `+` marks an
   extra line or extra chords in any section. Details: `docs/tab_format.md`.
