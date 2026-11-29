@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check the intro
 source:
   - url: https://pisnicky-akordy.cz/tomas-klus/pocity
 media:
@@ -16,7 +17,7 @@ media:
     type: audio
 ---
 
-C G Am F
+[Intro] C G Am F
 
 [Verse 1]
     C                 G Am                     F
@@ -28,7 +29,7 @@ C G Am F
     C            G        Am         F    Fadd9
     tak neříkej, neříkej, neříkej mi nic.
 
-[Verse 2]https://pisnicky-akordy.cz/tomas-klus/pocity
+[Verse 2]
     Stala ses do noci z ničeho nic moje platonická láska
     unaven, bezmocný, usínám vedle Tebe, něco ve mně praská.
     A ranní probuzení a slova o štěstí, neboj se to nic není
