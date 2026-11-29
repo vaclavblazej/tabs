@@ -5,68 +5,36 @@
 import re
 import sys
 from html import escape
-from copy import deepcopy
-import traceback
 
-class ConError(Exception):
-    pass
+class ParseError(Exception):
+    def __init__(self, line_no, msg):
+        super().__init__(line_no, msg)
+        self.line_no, self.msg = line_no, msg
 
 class Input:
     def __init__(self):
         self.lines = []
-        self.idx = 0
         try:
             while True:
                 self.lines.append(input())
         except EOFError:
             pass
 
-    def next_line(self):
-        if self.idx == len(self.lines):
-            raise ConError()
-        res = self.lines[self.idx]
-        self.idx += 1
-        return res
-
     def get_all_input(self):
         return '\n'.join(self.lines)
 
 inputstream = Input()
 
-
-def is_empty_line(line):
-    return len(line) == 0
-
-def is_property_line(line):
-    return line.__contains__(':')
-
-def get_property_line(line):
-    split = line.index(':')
-    return (line[:split].strip(),line[split+1:].strip())
-
-def starts_with_heading(line):
-    return len(line) != 0 and line[0] == '['
-
-def get_section_heading(line):
-    begbr = line.index('[')
-    endbr = line.index(']')
-    name = line[begbr+1:endbr]
-    return (name,line[endbr+1:].strip())
-
-def is_chord_line(line):
-    copy = line[:]
-    orig_len = len(copy)
-    copy = re.sub('[A-Gm0-9 ]', '', copy)
-    new_len = len(copy)
-    return new_len < orig_len/2
+REPEAT = 'repeat '
+COUNT_IN_LABEL = re.compile(r'(?<!\w)\d+x(?!\w)')
+COUNT_IN_PARENS = re.compile(r'\(\s*(\d+\s*[x×]|[x×]\s*\d+)\s*\)')
+CHORD = re.compile(r'[A-G][#b]?\S*|\?')
 
 class Section:
-    def __init__(self, name):
-        self.name = name
+    def __init__(self, label, rest):
+        self.label = label
+        self.rest = rest
         self.lines = []
-
-    def add_line(self, line):
-        self.lines.append(line)
 
 class Chord:
     def __init__(self, symbols):
@@ -110,24 +78,13 @@ class Song:
         self.properties = {}
         self.sections = []
         self.error = None
-        self.name_to_section_idx = {}
+        self.warnings = []
 
     def add_property(self, key, value):
         self.properties[key] = value
 
-    def add_section(self, name, optional_chords):
-        # todo optional_chords
-        self.name_to_section_idx[name] = len(self.sections)
-        self.sections.append(Section(name))
-
-    def repeat_section(self, name):
-        if name in self.name_to_section_idx:
-            self.sections.append(deepcopy(self.sections[self.name_to_section_idx[name]]))
-            return True
-        return False
-
-    def add_line(self, line):
-        self.sections[-1].add_line(line)
+    def warn(self, line_no, msg):
+        self.warnings.append(f'warning: {line_no}: {msg}')
 
 def is_link(line):
     return line[:4] == 'http'
@@ -140,7 +97,7 @@ def make_property(name, value):
 
 def print_parse_error(song):
     html_string = []
-    html_string.append(f'<p>{escape(song.error)}; showing the raw tab.</p>')
+    html_string.append(f'<p>Could not parse line {song.error.line_no}: {escape(song.error.msg)}; showing the raw tab.</p>')
     html_string.append('<pre>')
     html_string.append(escape(inputstream.get_all_input()))
     html_string.append('</pre>')
@@ -161,7 +118,7 @@ def song_to_html(song):
     html_string.append('</ul>')
     html_string.append('<pre>')
     for section in song.sections:
-        html_string.append(escape(f'[{section.name}]'))
+        html_string.append(f'<b>{escape(section.label)}</b>{escape(section.rest)}')
         for line in section.lines:
             html_string.append(escape(line))
     html_string.append('</pre>')
@@ -200,65 +157,100 @@ def add_front_matter(song, data):
         else:
             put(key, str(value))
 
+def check_line(song, no, line):
+    if COUNT_IN_PARENS.search(line):
+        song.warn(no, 'write the repeat count as [Nx], not (Nx)')
+    if re.match(r' +\+', line):
+        song.warn(no, 'write "+" at column 0 in place of the indent: "+   text"')
+        return True
+    if line.startswith('+'):
+        if not line.startswith('+   '):
+            song.warn(no, 'put 3 spaces after "+" so the text stays at column 4: "+   text"')
+        return True
+    return False
+
+def parse_label(song, no, line):
+    end = line.find(']')
+    if end < 0:
+        raise ParseError(no, 'section label without "]"')
+    name = line[1:end].strip()
+    if COUNT_IN_LABEL.search(name):
+        song.warn(no, 'repeat count inside the label; write it after the label as [Nx]: "[repeat Chorus]  [2x]"')
+        name = ' '.join(COUNT_IN_LABEL.sub(' ', name).split())
+    song.sections.append(Section(line[:end + 1], line[end + 1:]))
+    return name
+
+def looks_aligned(rest):
+    # chords spread out to sit above lyric syllables
+    tokens = rest.split()
+    return (bool(tokens) and all(CHORD.fullmatch(t) for t in tokens)
+            and bool(re.match(r' {4}', rest) or re.search(r'\S {4,}\S', rest)))
+
+def parse_body(song, lines, start):
+    names = set()
+    repeat_of = None
+    aligned_at = None
+    for no, line in enumerate(lines[start:], start + 1):
+        if line.startswith('['):
+            name = parse_label(song, no, line)
+            check_line(song, no, line)
+            aligned_at = no if looks_aligned(song.sections[-1].rest) else None
+            repeat_of = None
+            if name.startswith(REPEAT):
+                repeat_of = name[len(REPEAT):].strip()
+                if repeat_of not in names:
+                    song.warn(no, f'[{name}]: no section [{repeat_of}] before this line')
+            else:
+                names.add(name)
+            continue
+        if not song.sections:
+            if line.strip():
+                raise ParseError(no, 'text before the first section label')
+            continue
+        marked = check_line(song, no, line)
+        if aligned_at is not None and line.strip():
+            if '|' not in line:
+                song.warn(aligned_at, 'chords on the label line seem aligned above the first lyric line; put them on their own line (label chords are a pattern for the whole section)')
+            aligned_at = None
+        if repeat_of is not None and line.strip() and not marked:
+            song.warn(no, f'line after [{REPEAT}{repeat_of}] without "+"; a repeat is played as written, so mark an extra line with "+" or write a new section')
+        song.sections[-1].lines.append(line)
+    if song.sections:
+        last = song.sections[-1].lines
+        while last and not last[-1].strip():
+            last.pop()
+
+def parse_header(song, lines):
+    if not lines or lines[0] != '---':
+        return 0
+    try:
+        end = lines.index('---', 1)
+    except ValueError:
+        raise ParseError(1, 'header has no closing "---"')
+    import yaml
+    try:
+        data = yaml.safe_load('\n'.join(lines[1:end])) or {}
+    except yaml.YAMLError as e:
+        raise ParseError(1, 'header is not valid YAML: ' + ' '.join(str(e).split()))
+    add_front_matter(song, data)
+    return end + 1
+
 def parse_song_from_tab():
     song = Song()
+    lines = inputstream.lines
     try:
-        line = inputstream.next_line()
-        if line == '---':
-            import yaml
-            header = []
-            line = inputstream.next_line()
-            while line != '---':
-                header.append(line)
-                line = inputstream.next_line()
-            add_front_matter(song, yaml.safe_load('\n'.join(header)) or {})
-            line = inputstream.next_line()
-        # process properties until newline
-        while True:
-            while is_empty_line(line):
-                line = inputstream.next_line()
-            if not is_property_line(line):
-                break
-            (key, value) = get_property_line(line)
-            song.add_property(key, value)
-            line = inputstream.next_line()
-        # process song sections (verse, chorus, etc.)
-        while True:
-            while is_empty_line(line):
-                line = inputstream.next_line()
-            # process section name
-            (name, optional_chords) = get_section_heading(line)
-            repeat_key = 'repeat '
-            if name[:len(repeat_key)] == repeat_key:
-                name = name[len(repeat_key):]
-                if song.repeat_section(name):
-                    line = inputstream.next_line()
-                    continue
-            song.add_section(name, optional_chords)
-            # process section text
-            while True:
-                line = inputstream.next_line()
-                if starts_with_heading(line):
-                    break
-                if is_chord_line(line):
-                    # todo preprocess chords
-                    song.add_line(line)
-                else:
-                    song.add_line(line)
-    except ConError:
-        # remove extra newlines at the end
-        if len(song.sections) != 0:
-            while len(song.sections[-1].lines) != 0 and len(song.sections[-1].lines[-1]) == 0:
-                song.sections[-1].lines.pop()
-    except ValueError as e:
-        song.error = f"Could not parse line {inputstream.idx}"
-        print(f'{song.error}: {line!r}\n{traceback.format_exc()}', file=sys.stderr)
+        parse_body(song, lines, parse_header(song, lines))
+    except ParseError as e:
+        song.error = e
     return song
 
 def main():
     song = parse_song_from_tab()
     print(song_to_html(song))
+    for warning in song.warnings:
+        print(warning, file=sys.stderr)
     if song.error is not None:
+        print(f'error: {song.error.line_no}: {song.error.msg}', file=sys.stderr)
         exit(24)
 
 if __name__ == '__main__':
