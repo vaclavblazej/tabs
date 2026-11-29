@@ -4,7 +4,7 @@
 
 - Website builds and deploys in CI (`.github/workflows/pages.yml`) to
   https://vaclavblazej.github.io/tabs/.
-- All 186 tabs use YAML headers. Each has status `review` (7 `incomplete`)
+- All 186 tabs use YAML headers. Each has status `review` (6 `incomplete`)
   with todo items; capo/pitch/tuning not stated before are defaults to check.
 - `check_headers.py`: 30 tabs miss `source`; 5 Czech tabs without an artist
   in the filename (Bláznova ukolébavka, Montgomery, Niagára, Okoř, Řekni, kde
