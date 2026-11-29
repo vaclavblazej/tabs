@@ -22,10 +22,13 @@
 
 ## Next
 
-1. Owner reviews songs one by one, driven by each song's `todo`.
+1. Convert Czech chord names (`H`, `mi`) in the remaining tabs.
+2. Site: show the todo as a list and mark default (unchecked) header values.
+3. Site: transpose buttons.
+4. Site: search and mobile layout.
+
+Owner reviews songs one by one alongside, driven by each song's `todo`.
 
 ## Later
 
-- Website features: transpose, search, mobile layout.
-- Site: show the todo as a list and mark default (unchecked) header values.
 - Maybe the songbook again.
