@@ -73,9 +73,9 @@ media:
     řekla: dík, ale snad abych ji radši svlík.
 
 [repeat Bridge]
-[2x repeat Chorus]
+[repeat Chorus]  [2x]
 
 [trumpet Solo]
 [repeat Bridge]
 [acapela vocal Bridge]
-[3x repeat Chorus]
+[repeat Chorus]  [3x]
