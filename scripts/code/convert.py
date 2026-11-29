@@ -35,6 +35,9 @@ CHORD_ITEM = re.compile(rf"(?P<chord>{CHORD_NAME})(?![\w#])|[.,'*?+]|(?<!\S)(?:\
 GROUPS = {'(': ')', '[': ']', '{': '}'}
 TAB_LINE = re.compile(r'\|-|-\||^\s*\S?\s?\|\S')
 FINGERSTYLE = '[Fingerstyle]'
+GROUP = re.compile(r'\([^)]*\)|\[[^\]]*\]|\{[^}]*\}')
+# a word that starts like a chord, e.g. "Fm#", "Cad2", "g"; not "verse:", "day" or picking "g14,12"
+NEAR_CHORD = re.compile(r"(?!.*[a-z]{3})(?![a-z]{2,}$)(?![a-g]\d)[A-Ga-g][\w#/'.,+-]*")
 
 def chord_spans(text):
     """Spans of the chord names if text is only chords and fillers, else None.
@@ -46,7 +49,7 @@ def chord_spans(text):
     spans, pos = [], 0
     while pos < len(text):
         end = text.find(GROUPS[text[pos]], pos) if text[pos] in GROUPS else -1
-        if end > 0:
+        if end > pos:
             inner = chord_spans(text[pos + 1:end])
             spans += [(pos + 1 + a, pos + 1 + b) for a, b in inner or []]
             pos = end + 1
@@ -71,13 +74,31 @@ def mark_chords(text):
     out.append(escape(text[pos:]))
     return ''.join(out)
 
+def unknown_chord(text):
+    """The odd token of a line that is chords except for chord-like typos, else None."""
+    if chord_spans(text) is not None:
+        return None
+    chords, unknown = 0, []
+    for token in GROUP.sub(' ', text).split():
+        spans = chord_spans(token)
+        if spans is None:
+            if not NEAR_CHORD.fullmatch(token):
+                return None
+            unknown.append(token)
+        elif spans:
+            chords += 1
+    if unknown and (chords or re.search(r'[#\d/]', unknown[0])):
+        return unknown[0]
+    return None
+
 def above_tab(lines, i):
     # chord names above ASCII tab name the fixed frets below; they are not transposed
     following = next((line for line in lines[i + 1:] if line.strip()), '')
     return bool(TAB_LINE.search(following))
 
 class Section:
-    def __init__(self, label, rest):
+    def __init__(self, line_no, label, rest):
+        self.line_no = line_no
         self.label = label
         self.rest = rest
         self.lines = []
@@ -99,21 +120,34 @@ def print_parse_error(song):
     html_string.append('</pre>')
     return '\n'.join(html_string)
 
+def body_lines(song):
+    """(section, line number, text, transposable) of each label line rest and body line."""
+    fingerstyle = False
+    for section in song.sections:
+        fingerstyle = fingerstyle or section.label == FINGERSTYLE
+        yield section, section.line_no, section.rest, not fingerstyle
+        for i, line in enumerate(section.lines):
+            plain = fingerstyle or TAB_LINE.search(line) or above_tab(section.lines, i)
+            yield section, section.line_no + 1 + i, line, not plain
+
 def song_to_html(song):
     if song.error:
         return print_parse_error(song)
     html_string = []
     html_string.append('<pre>')
-    fingerstyle = False
-    for section in song.sections:
-        fingerstyle = fingerstyle or section.label == FINGERSTYLE
-        mark = escape if fingerstyle else mark_chords
-        html_string.append(f'<b>{escape(section.label)}</b>{mark(section.rest)}')
-        for i, line in enumerate(section.lines):
-            plain = fingerstyle or TAB_LINE.search(line) or above_tab(section.lines, i)
-            html_string.append(escape(line) if plain else mark_chords(line))
+    for section, no, text, transposable in body_lines(song):
+        line = mark_chords(text) if transposable else escape(text)
+        if no == section.line_no:
+            line = f'<b>{escape(section.label)}</b>{line}'
+        html_string.append(line)
     html_string.append('</pre>')
     return '\n'.join(html_string)
+
+def check_chords(song):
+    for _, no, text, transposable in body_lines(song):
+        token = transposable and unknown_chord(text)
+        if token:
+            song.warn(no, f'chord line not transposed: unknown token "{token}"')
 
 def check_line(song, no, line):
     if COUNT_IN_PARENS.search(line):
@@ -135,7 +169,7 @@ def parse_label(song, no, line):
     if COUNT_IN_LABEL.search(name):
         song.warn(no, 'repeat count inside the label; write it after the label as [Nx]: "[repeat Chorus]  [2x]"')
         name = ' '.join(COUNT_IN_LABEL.sub(' ', name).split())
-    song.sections.append(Section(line[:end + 1], line[end + 1:]))
+    song.sections.append(Section(no, line[:end + 1], line[end + 1:]))
     return name
 
 def edit_distance(a, b):
@@ -215,6 +249,7 @@ def parse_song_from_tab():
     lines = inputstream.lines
     try:
         parse_body(song, lines, parse_header(lines))
+        check_chords(song)
     except ParseError as e:
         song.error = e
     return song

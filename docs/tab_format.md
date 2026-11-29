@@ -197,7 +197,7 @@ Chord names sit on their own line, horizontally aligned above the syllable where
 ```
 
 A chord line holds only chords and fillers: duration suffixes, `?`, `*`, `+`,
-a lone `|` or `-`, and notes in `()`, `[]` or `{}` such as `[2x]` or
+a lone run of `|` or `-`, and notes in `()`, `[]` or `{}` such as `[2x]` or
 `(quietly)`. The website transposes the chords of chord lines and label lines;
 a line with any other word is not transposed. Chords above ASCII tab lines and
 in the `[Fingerstyle]` block are not transposed, as they name the frets below.
@@ -439,6 +439,7 @@ E|---|--3-|----|--1-|
     - `Repeat` not written in lowercase, or a label whose first word looks like a misspelled `repeat`;
     - `+` not at column 0, or not followed by 3 spaces;
     - a repeat count inside the label (`[Chorus 2x]`, `[Chorus x2]`) or in parentheses (`(2x)`);
-    - label-line chords that look aligned above the first lyric line.
+    - label-line chords that look aligned above the first lyric line;
+    - a chord line with a token that looks like a misspelled chord (`Fm#`, `Cad2`), so the website does not transpose the line.
 - **Pipe `|` markers:** A small number of files (e.g. Radiohead - Creep, Jason Mraz - I'm Yours) use embedded `|` to mark chord positions without naming chords. These should be converted to standard chord-above-lyrics format.
 - **Old `key: value` headers:** All tabs in the repository use YAML. A song written with free-form `key: value` lines followed by two blank lines can be converted with `scripts/migrate_header.py PATH...`. It adds the defaults and a `review` status; run `scripts/check_headers.py` afterwards to see what still needs filling in.
