@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "[Chorus]: check what \"2x (1x)\" after the tab means and write the count as [Nx]"
 media:
   - url: https://www.youtube.com/watch?v=dO1rMeYnOmM
     type: video

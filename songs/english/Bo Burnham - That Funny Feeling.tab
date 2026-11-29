@@ -74,7 +74,7 @@ source:
 
 [repeat Chorus]
 
-[4x Bridge, fade]
+[Bridge]  (fade)  [4x]
     D                               Em
     Hey, what can ya say?   We were overdue
                  C                G
