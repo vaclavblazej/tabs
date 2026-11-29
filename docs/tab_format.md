@@ -13,7 +13,7 @@ Files are rendered to the [website](https://vaclavblazej.github.io/tabs/) by `sc
 | `songs/english/` | Complete songs in English |
 | `melodies/` | Melody/solo-only arrangements (no full song) |
 
-Work in progress is marked in the header (`status: incomplete`), not by directory.
+Work in progress is marked by `status.state` (`review` or `incomplete`) in the header, not by directory.
 
 ---
 
@@ -32,7 +32,7 @@ A folk song with no known author is named `Song Title.tab` and has `artist: trad
 
 A `.tab` file has three zones in order:
 
-1. **Header block** — optional metadata
+1. **YAML header** — required, see below
 2. **Song body** — sections with chords and lyrics
 3. **`[Fingerstyle]` block** — optional detailed tab notation
 
@@ -68,9 +68,9 @@ fields are optional.
 
 ```yaml
 ---
-title: Don't Cry
-artist: Guns N' Roses
-capo: 0
+title: Made Up Song
+artist: Example Band
+capo: 2
 pitch: -1
 tuning: standard
 status:
@@ -78,11 +78,11 @@ status:
   todo:
     - missing solo & solo chords
 source:
-  - url: https://www.guitar.ch/tabs-pdf/tabs.php?pdf=GunsNRoses/DontCry
+  - url: https://example.com/example-band/made-up-song-chords
     used: [chords, lyrics]
     changes: minor
 media:
-  - url: https://www.youtube.com/watch?v=zRIbf6JqkNc
+  - url: https://example.com/made-up-song-video
     type: video
     setting: studio
     performer: artist
@@ -177,9 +177,9 @@ For instrumental passages, solos, or intros:
 [Solo]  Am F C G  [3x]
 ```
 
-### Legacy: pipe markers (to be phased out)
+### Pipe markers (convert when touching a file)
 
-Some older files embed `|` characters inside lyric lines to mark where chord changes fall, without naming the chords. This format is no longer used and should be converted.
+A few files embed `|` characters inside lyric lines to mark where chord changes fall, without naming the chords. Write new tabs with chords above lyrics (A) instead, and convert pipe markers when editing such a file.
 
 ---
 
@@ -189,7 +189,7 @@ Some older files embed `|` characters inside lyric lines to mark where chord cha
 
 Use English notation throughout: **A B C D E F G**.
 
-> **Note on H:** Some files (especially Czech/Slovak) use `H` for B-natural following the German/Czech convention, and `B` for B-flat. This is legacy and should be converted to English notation (`B` = B-natural, `Bb` = B-flat).
+> **Note on H:** Some files (especially Czech/Slovak) use `H` for B-natural following the German/Czech convention, and `B` for B-flat. Convert them to English notation (`B` = B-natural, `Bb` = B-flat) when touching a file.
 
 ### Modifiers
 
@@ -354,4 +354,4 @@ E|---|--3-|----|--1-|
 
 - **`H` notation:** Files in `songs/czech/` and some in `songs/english/` still use `H` for B-natural. These should be converted to `B` (and `B` → `Bb`).
 - **Pipe `|` markers:** A small number of files (e.g. Radiohead - Creep, Jason Mraz - I'm Yours) use embedded `|` to mark chord positions without naming chords. These should be converted to standard chord-above-lyrics format.
-- **Legacy headers:** A song written with free-form `key: value` lines followed by two blank lines can be converted with `scripts/migrate_header.py PATH...`. It adds the defaults and a `review` status; run `scripts/check_headers.py` afterwards to see what still needs filling in.
+- **Old `key: value` headers:** All tabs in the repository use YAML. A song written with free-form `key: value` lines followed by two blank lines can be converted with `scripts/migrate_header.py PATH...`. It adds the defaults and a `review` status; run `scripts/check_headers.py` afterwards to see what still needs filling in.
