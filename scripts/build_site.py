@@ -103,7 +103,11 @@ def build_songs(out):
                 result = subprocess.run([sys.executable, str(CONVERT)], stdin=f,
                                         capture_output=True, check=False)
             report(f'{src.name}/{stem}.tab', result, counts)
-            fragment = result.stdout.decode('utf-8')
+            if result.returncode in (0, 24):
+                fragment = result.stdout.decode('utf-8')
+            else:
+                raw = (src / f'{stem}.tab').read_text(encoding='utf-8', errors='replace')
+                fragment = f'<p>Could not convert this tab; showing it raw.</p>\n<pre>\n{escape(raw)}</pre>'
             body = f'<h1>{escape(stem)}</h1>\n{fragment}'
             (out / slug / f'{stem}.html').write_text(page(stem, body, 1), encoding='utf-8')
     print(f'{counts["error"]} songs rendered raw, {counts["warning"]} warnings in {counts["songs"]} songs')
