@@ -60,8 +60,9 @@ Required fields: `title`, `artist`, `capo`, `pitch`, `tuning`, `status`,
 - `complete` — checked, nothing known to be missing or wrong.
 
 `review` and `incomplete` must list the remaining work in `todo`; `complete`
-has no `todo`. A header field is *unchecked* when a `todo` item names it as a
-word (e.g. `check capo and pitch ...`); the website marks its value so.
+has no `todo`. A `capo`, `pitch` or `tuning` value is *unchecked* when a
+`todo` item names that field as a word (e.g. `check capo and pitch ...`); the
+website shows its value as unchecked.
 
 Every `source` entry needs a `url` or a `note` (for example
 `note: by ear from the studio recording`). All other `source` and `media`

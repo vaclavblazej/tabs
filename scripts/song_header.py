@@ -1,6 +1,7 @@
 """Render the YAML header of a .tab file as the block on top of its song page.
 
-A header field is "unchecked" when a status.todo item names it as a word.
+A capo, pitch or tuning value is "unchecked" when a status.todo item names
+that field as a word.
 """
 
 import re
@@ -24,7 +25,7 @@ def front_matter(text):
 
 
 def unchecked_fields(data, todo):
-    return {key for key in data
+    return {key for key in PLAYING if key in data
             if any(re.search(rf'\b{re.escape(str(key))}\b', item, re.I) for item in todo)}
 
 
@@ -98,7 +99,7 @@ def render(data):
     if todo:
         out.append('<ul class="todo">' + ''.join(f'<li>{escape(t)}</li>' for t in todo) + '</ul>')
 
-    rows = [f'<dt>{escape(str(k).capitalize())}{mark(k)}</dt><dd>{value_html(v)}</dd>'
+    rows = [f'<dt>{escape(str(k).capitalize())}</dt><dd>{value_html(v)}</dd>'
             for k, v in data.items() if k not in SKIP]
     if rows:
         out.append('<dl class="about">\n' + '\n'.join(rows) + '\n</dl>')
