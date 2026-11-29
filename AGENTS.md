@@ -2,8 +2,8 @@
 
 A personal collection of guitar songs (chords + lyrics) and melodies stored as
 plain-text `.tab` files, plus a few scripts that render them to a static
-website (https://vaclavblazej.github.io/tabs/, deployed by CI) and to a
-printable LaTeX songbook. The repo is mostly data, not code.
+website (https://vaclavblazej.github.io/tabs/, deployed by CI). The repo is
+mostly data, not code.
 
 Some songs are symlinks to another file (e.g. a cover pointing to the
 original); edit the target, not the link.
@@ -23,11 +23,10 @@ nothing that is no longer the case. Remove statements that stop being true.
 | `melodies/` | Melody/solo-only arrangements (no full song) |
 | `docs/tab_format.md` | Full `.tab` format specification — read this before editing tabs |
 | `README.md` | Contributor-facing intro, ASCII-tab symbols, guitar theory notes |
-| `scripts/` | Site and LaTeX generators, header tools (see below) |
+| `scripts/` | Site generator, header tools (see below) |
 | `.github/workflows/pages.yml` | CI: checks headers, builds and deploys the site |
 
-If a new category directory is added, also register it in `scripts/build_site.py` (`CATEGORIES`) and, if it should
-appear in the songbook, in `scripts/latex.py`.
+If a new category directory is added, also register it in `scripts/build_site.py` (`CATEGORIES`).
 
 ## `.tab` files
 
@@ -68,13 +67,6 @@ reference, is built by CI on every push to `main`. Python deps:
   Markdown plus the schema reference. Runs from any directory.
 - `preview.sh [PORT]` — builds the site with `uv` and serves it at
   http://localhost:8000/. Use it to check how the site looks before pushing.
-- `./latex.sh` (run from `scripts/`) — runs `latex.py` (builds `latex/main.tex` from
-  `latex/template.tex` using songs in `songs/czech` only, dropping each song's
-  YAML header except `capo`/`pitch`/`tuning`, and its `[Fingerstyle]` part)
-  and then `latexmk -pdf`. Requires `uv` and a TeX distribution.
-  If a song introduces a new non-ASCII character, it may need adding to the
-  `literate` mapping in `latex/template.tex`.
-
 - `check_headers.py PATH...` — validates headers against the schema; prints
   warnings with a fix for each, always exits 0 (`--summary` for counts only).
 - `schema_docs.py [OUT]` — prints the header reference generated from the
