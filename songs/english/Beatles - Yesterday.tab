@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check C'/B' in the fingerstyle Chorus pattern (C then C/B, or one C/B chord?)
 source:
   - url: https://www.youtube.com/watch?v=UCpbd2s0P1U
   - url: https://genius.com/The-beatles-yesterday-lyrics
@@ -52,7 +53,7 @@ source:
     Oh, I believe in yesterday
 
 
-[Fingersyle]
+[Fingerstyle]
 riff: play bass and three higher strums: R|-B-v-v-v-|
 
 [Verse] G G F#m B7 Em Em.D C D G G.F# Em A7 C'.G'G'
