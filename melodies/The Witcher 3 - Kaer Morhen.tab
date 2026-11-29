@@ -9,6 +9,7 @@ status:
   todo:
     - check capo and pitch against the recording (defaults)
     - review the whole tab against the recording
+    - keep or drop the alternative transcription
 source:
   - url: https://www.youtube.com/watch?v=ZyBIAKABBJc
     note: video
@@ -17,6 +18,7 @@ media:
     type: audio
 ---
 
+[Melody]
 e|-------5-3---0---|-1-----3---------|-------1-0-------|-----------------|
 B|-------6-5-----3-|-3-----5-3-----3-|-------3-----1-3-|---------3-----3-|
 G|-----2-------2---|-----2---2---2---|-2---2---2---2---|-2---2-0---2-2---|
@@ -96,9 +98,9 @@ D|-----------------|-----------------|-0---------------|-0---------------|
 
 
 
-[other]
+[Alternative transcription]
 
-original tab: https://www.youtube.com/watch?v=ZyBIAKABBJc
+    original tab: https://www.youtube.com/watch?v=ZyBIAKABBJc
 
 e|-------5-3---0---|-1-----3---------|-------1-0-------|-----------------|
 B|-------6-5-------|-3-----5-3-------|-------3-----1-3-|---------3-----3-|
