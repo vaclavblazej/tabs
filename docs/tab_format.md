@@ -24,6 +24,7 @@ Artist - Song Title.tab
 ```
 
 Artist and title are also stored in the header (`artist`, `title`) and must match the filename exactly.
+A folk song with no known author is named `Song Title.tab` and has `artist: traditional`.
 
 ---
 
@@ -44,10 +45,26 @@ blank line, then the song body. The machine-readable definition is
 [`tab-header.schema.json`](tab-header.schema.json); `scripts/check_headers.py`
 checks files against it (warnings only, each with a suggested fix).
 
-**Omitted means unknown.** No field has a default. A missing required field is
-a warning, never silently assumed (write `pitch: 0`, `capo: 0`,
-`tuning: standard` explicitly). Optional fields left out simply mean "not
-stated".
+Required fields: `title`, `artist`, `capo`, `pitch`, `tuning`, `status`,
+`source`. A missing required field is a warning. Optional fields left out mean
+"not stated".
+
+**Never guess a value.** The only exception are the defaults `capo: 0`,
+`pitch: 0` and `tuning: standard`: they are allowed while `status.state` is
+`review` or `incomplete` and a `todo` item says to check that field.
+
+`status.state` is one of:
+
+- `review` — filled with default values or not yet checked by a human;
+- `incomplete` — parts are missing or uncertain;
+- `complete` — checked, nothing known to be missing or wrong.
+
+`review` and `incomplete` must list the remaining work in `todo`; `complete`
+has no `todo`.
+
+Every `source` entry needs a `url` or a `note` (for example
+`note: by ear from the studio recording`). All other `source` and `media`
+fields are optional.
 
 ```yaml
 ---
@@ -337,4 +354,4 @@ E|---|--3-|----|--1-|
 
 - **`H` notation:** Files in `songs/czech/` and some in `songs/english/` still use `H` for B-natural. These should be converted to `B` (and `B` → `Bb`).
 - **Pipe `|` markers:** A small number of files (e.g. Radiohead - Creep, Jason Mraz - I'm Yours) use embedded `|` to mark chord positions without naming chords. These should be converted to standard chord-above-lyrics format.
-- **Legacy headers:** Older files use free-form `key: value` lines followed by two blank lines. Convert them with `scripts/migrate_header.py PATH...`; it writes only what the old header stated, so run `scripts/check_headers.py` afterwards to see what still needs filling in.
+- **Legacy headers:** A song written with free-form `key: value` lines followed by two blank lines can be converted with `scripts/migrate_header.py PATH...`. It adds the defaults and a `review` status; run `scripts/check_headers.py` afterwards to see what still needs filling in.

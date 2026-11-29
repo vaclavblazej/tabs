@@ -31,14 +31,22 @@ If a new category directory is added, also register it in `scripts/build_site.py
 ## `.tab` files
 
 - Filename is `Artist - Song Title.tab` (or just `Song Title.tab` for folk
-  songs). Filenames contain UTF-8 diacritics — keep them, and quote paths in
-  shell commands. Never rename files as a side effect.
+  songs, which have `artist: traditional`). Filenames contain UTF-8
+  diacritics — keep them, and quote paths in shell commands. Never rename
+  files as a side effect.
 - Header: YAML front matter between `---` lines, defined by
   `docs/tab-header.schema.json` (field reference: `scripts/schema_docs.py`).
-  `title`/`artist` must equal the filename. **Omitted = unknown**: never fill a
-  field with a guessed or default value; leave it out so the checker flags it.
-  Legacy headers (`key: value` lines, then two blank lines) are converted
-  with `scripts/migrate_header.py`.
+  `title`/`artist` must equal the filename. Required: `title`, `artist`,
+  `capo`, `pitch`, `tuning`, `status`, `source`. Never guess a value; if a
+  field is unknown, leave it out so the checker flags it. Only exception: the
+  defaults `capo: 0`, `pitch: 0`, `tuning: standard` are allowed while
+  `status.state` is `review` or `incomplete` and a `todo` item says to check
+  that field.
+- `status.state`: `review` = filled with defaults or not yet checked by a
+  human; `incomplete` = parts missing; both need a non-empty `todo`.
+  `complete` = checked, with no `todo`.
+- Each `source` entry needs a `url` or a `note` (e.g.
+  `note: by ear from the studio recording`); its other fields are optional.
 - Body: each section label is `[Name]` at column 0 and its content is indented
   with 4 spaces. An optional `[Fingerstyle]` block with ASCII tablature goes at
   the very end.
@@ -71,9 +79,10 @@ reference, is built by CI on every push to `main`. Python deps:
   warnings with a fix for each, always exits 0 (`--summary` for counts only).
 - `schema_docs.py [OUT]` — prints the header reference generated from the
   schema; edit the schema, never the generated text.
-- `migrate_header.py PATH...` — converts legacy headers to YAML, writing only
-  what the old header stated; skips symlinks and already-migrated files. Test it
-  on a copy first.
+- `migrate_header.py PATH...` — converts a song written with the old
+  `key: value` header (lines, then two blank lines) to YAML, adding the
+  defaults and a `review` status with todo items; skips symlinks and files
+  that already have YAML. All tabs in the repo already use YAML.
 
 There are no tests. `convert.py` is a minimal, strict parser that reads both
 YAML and legacy headers (needs PyYAML); a tab it can't parse is rendered as a
