@@ -159,6 +159,14 @@ class Header:
             self.data.setdefault(field, []).append(entry)
         return bool(urls)
 
+    def drop_last(self, field, raw):
+        """Undo an entry that has no URL and keep the line as a note instead."""
+        self.data[field].pop()
+        if not self.data[field]:
+            del self.data[field]
+        self.note(raw)
+        self.warnings.append(f'{field} without URL, kept as note: {raw!r}')
+
     def media_qualifier(self, qualifier, attrs):
         """Parse '(capo 2)' / '(tuning -1)' style key qualifiers into attrs; return leftover text."""
         if not qualifier:
@@ -188,14 +196,13 @@ class Header:
                 self.entries('source', {}, value, 'tutorial video')
                 self.entries('media', {'type': 'video', 'content': 'tutorial'}, value, None)
             elif lkey in SOURCE_KEYS:
-                self.entries('source', SOURCE_KEYS[lkey], value, qualifier)
+                if not self.entries('source', SOURCE_KEYS[lkey], value, qualifier):
+                    self.drop_last('source', raw)
             elif lkey in MEDIA_KEYS:
                 attrs = dict(MEDIA_KEYS[lkey])
                 leftover = self.media_qualifier(qualifier, attrs)
                 if not self.entries('media', attrs, value, leftover):
-                    self.data['media'].pop()
-                    self.note(raw)
-                    self.warnings.append(f'media without URL, kept as note: {raw!r}')
+                    self.drop_last('media', raw)
             elif lkey in CREDIT_KEYS:
                 self.credits.append((value, raw))
             elif lkey in SCALAR_KEYS and not qualifier:
