@@ -16,7 +16,7 @@ class Input:
         self.lines = []
         try:
             while True:
-                self.lines.append(input())
+                self.lines.append(input().rstrip('\r'))
         except EOFError:
             pass
 
