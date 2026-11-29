@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "last [repeat Intro Solo]: check how many times it is played (the tab said \"[2x repeat Solo] ... [2x]\")"
 source:
   - url: https://pisnicky-akordy.cz/olympic/jasna-zprava
   - url: https://supermusic.cz/skupina.php?idpiesne=53215
@@ -56,7 +57,7 @@ media:
     Am.            C.          G
     kam se kouknu, kousek tebe mám.
 
-[repeat Solo]  G Em. C. D Am. C. G
+[repeat Intro Solo]  G Em. C. D Am. C. G
 
 [repeat Chorus]
 
@@ -68,7 +69,7 @@ media:
     Am.           C.           G
     jasná zpráva, rub, co nemá líc.
 
-[2x repeat Solo]  G Em. C. D Am. C. G  [2x]
+[repeat Intro Solo]  G Em. C. D Am. C. G  [2x]
 
 
 [Fingerstyle]
