@@ -335,7 +335,7 @@ def migrate_text(text, stem):
         hdr.add_line(line)
     data = hdr.finish()
     body = '\n'.join(lines[body_idx:])
-    return emit_yaml(data) + '\n' + body, header_lines, hdr.warnings
+    return emit_yaml(data) + '\n' + body, hdr.warnings
 
 
 def iter_tabs(paths):
@@ -359,7 +359,7 @@ def main(argv):
         text = path.read_text(encoding='utf-8')
         if text.startswith('---\n'):
             continue
-        new_text, _, warnings = migrate_text(text, path.stem)
+        new_text, warnings = migrate_text(text, path.stem)
         for w in warnings:
             print(f'{path}: {w}')
         if not dry:
