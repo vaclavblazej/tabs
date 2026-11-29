@@ -10,6 +10,8 @@ status:
     - missing solo & solo chords
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in 2nd [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyrics of 2nd [Chorus], [Guitar solo], 3rd [Verse], [Chorus extended] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://www.guitar.ch/tabs-pdf/tabs.php?pdf=GunsNRoses/DontCry
 media:
@@ -38,7 +40,7 @@ media:
     There's a heaven above you baby
    F G Am -
     And don't you cry tonight
-[Verse]
+[Verse] Am Dm G G
     Give me a whisper
     And give me a sigh
     Give me a kiss before you

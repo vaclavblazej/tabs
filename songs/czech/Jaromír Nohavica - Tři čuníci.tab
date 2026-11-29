@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in 2nd [Verse], 3rd [Verse], 4th [Verse], 5th [Verse], 6th [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://pisnicky-akordy.cz/maxim-turbulenc/tri-cunici
 ---
@@ -27,32 +28,52 @@ source:
     Uiiiiii ui uiiiii, ui ui ui ui, uiiii ..
 
 [Verse]
+    C
     Auta jezdí tam a náklaďáky sem
+    C,                           Am'
     Tři čuníci jdou jdou rovnou za nosem
+    Dm,                        G7'
     Žito chroupají, ušima bimbají
+    Dm.                     G7.
     Vyšli prostě do světa a vesele si zpívají
 [Chorus again]
 [Verse]
+    C
     Levá pravá teď, přední zadní už,
+    C,                             Am'
     tři čuníci jdou, jdou, jako jeden muž
+    Dm,                     G7'
     Lidé zírají, důvod neznají
+    Dm.                     G7.
     Proč ti malí čuníci tak vesele si zpívají
 [Chorus again]
 [Verse]
+    C
     Když kopýtka pálí, když jim dojde dech
+    C,                             Am'
     sednou ku studánce na vysoký břeh
+    Dm,                         G7'
     ušima bimbají, kopýtka máchají
+    Dm.                          G7.
     Chvilinku si odpočinou a pak dál se vydají
 [Chorus again]
 [Verse]
+    C
     Když se spustí déšť, roztrhne se mrak,
+    C,                          Am'
     k sobě přitisknou se čumák na čumák
+    Dm,                          G7'
     Blesky blýskají, kapky pleskají
+    Dm.                          G7.
     Oni v dešti, nepohodě vesele si zpívají
 [Chorus again]
 [Verse]
+    C
     Za tu spoustu let co je světem svět
+    C,                               Am'
     Přešli zeměkouli třikrát tam a zpět
+    Dm,           G7'
     V řade za sebou, hele támhle jdou
+    Dm.                       G7.
     Pojďme s nima zaspívat si jejich píseň veselou.
 [Chorus + ui in middle]

@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "2nd [repeat Chorus]: label line joins \"Em C G B.C  [2x]\" of [Chorus] and \"[2x]\" of the repeat; check what it means"
 media:
   - url: https://www.youtube.com/watch?v=4ybLPVcwBdA
     type: video
@@ -53,7 +54,11 @@ media:
     a kdo ji spatří je zatracen
     s touhle jedinou bych zemřel
 
-[repeat Chorus]
+[repeat Chorus]  Em C G B.C  [2x]
+    S touhle bych zemřel v jedinej den
+    A jestli vám to nestačí
+    Kdyby tam stála stovka žen
+    Vyzvu ji k tanci a to netančím
 
 [Bridge]  Em G C B7  [2x]
     budu si pamatovat na tu chvíli
@@ -61,7 +66,11 @@ media:
     a já už věděl, že jsem ztracenej
     zeptal se za kolik s pocitem viny
 
-[repeat Chorus]  [2x]
+[repeat Chorus]  Em C G B.C  [2x]  [2x]
+    S touhle bych zemřel v jedinej den
+    A jestli vám to nestačí
+    Kdyby tam stála stovka žen
+    Vyzvu ji k tanci a to netančím
 
 
 [Fingerstyle]

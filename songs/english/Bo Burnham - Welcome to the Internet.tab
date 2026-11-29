@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 6] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyric lines without a chord line in [Verse 7] (put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/bo-burnham/inside-chords-3756128
     author: prepreprebirth
@@ -51,9 +53,13 @@ source:
     Dont act surprised. You know you like it, you whore.
 
 [Verse 6]
+    Dm
     See a man beheaded. Get offended, see a shrink.
+    Gm
     Show us pictures of your children. Tell us every thought you think.
+            F
     Start a rumor, buy a broom or send a death threat to a boomer.
+       A7
     Or DM a girl and groom her. Do a Zoom or find a tumor in your-
 
 [Verse 7]

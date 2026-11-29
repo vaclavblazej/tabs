@@ -10,6 +10,7 @@ status:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "last [repeat Chorus]: the chords end D D7 instead of D D D D; check (maybe only the last time, leading into the extra line)"
+    - "[repeat Chorus]: its label line replaced the chords \"G D F# Bm  G A7 D D D D\" of [Chorus] with \"G D F# Bm  G A7 D D7  [4x]\"; check it"
 source:
   - url: https://pisnicky-akordy.cz/pokac/horkosladka-komedie
 media:
@@ -86,5 +87,7 @@ media:
     tak Lojza zemřel stářím ve spánku.
 
 [repeat Chorus]  G D F# Bm  G A7 D D7  [4x]
+    Život je hořkosladká komedie,
+    co tě před titulkama zabije
 +             G         A7       D
 +   To je pak ovšem velká tragédie

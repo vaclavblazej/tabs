@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "[repeat Chorus 1]: label chords \"G Em Am C Am D7 G G\" from the repeat and the chord lines copied from [Chorus 1] both apply; keep one"
+    - "[repeat Chorus 2]: label chords \"G Em Am C Am D7 G G\" from the repeat and the chord lines copied from [Chorus 2] both apply; keep one"
 source:
   - url: https://pisnicky-akordy.cz/waldemar-matuska/tisic-mil
 media:
@@ -61,6 +63,12 @@ media:
     cestu znám, a ta se tam k nám nemění.
 
 [repeat Chorus 1]  G Em Am C Am D7 G G
+               G               Em
+    Těch tisíc mil, těch tisíc mil
+             Am           C
+    má jeden směr a jeden cíl,
+          Am           D7        G    G
+    bílej dům, to malý bílý stavení.
 
 [Verse 4]
            G            Em
@@ -71,6 +79,12 @@ media:
     šikmej štít  střechy čnít  k nebesům.
 
 [repeat Chorus 2]  G Em Am C Am D7 G G
+               G               Em
+    Těch tisíc mil, těch tisíc mil
+             Am           C
+    má jeden směr a jeden cíl,
+          Am              D7           G    G
+    jeden cíl, ten starej známej bílej dům.
 +         Am              D7           G    G
 +   jeden cíl, ten starej známej bílej dům.
 +         Am              D7           G    G

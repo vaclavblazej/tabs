@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "[repeat guitar Solo]: its label line replaced the chords \"C Am F C  [2x]\" of [guitar Solo] with \"C Am F C  [3x]\"; check it"
 source:
   - url: https://pisnicky-akordy.cz/olympic/okno-me-lasky
   - url: https://supermusic.cz/skupina.php?idpiesne=161749
@@ -54,6 +55,14 @@ media:
 [guitar Solo]  C Am F C  [2x]
 
 [repeat Chorus]
+    Am.       G.          F
+     A v jeho lesku vidím přicházet
+    Am.      G.           F
+     sebe ve věku patnáct let
+    Am.      G.            F
+     a znovu říkám spoustu něžných vět:
+    C.  F.  C.   F.  C.   G.     F'   -
+    Ty, já, jsme my, my a náš je svět.
 
 [Verse 4]
     C                      F

@@ -9,6 +9,9 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in 1st [Verse 2], 1st [Verse 3], 2nd [Verse 1], 2nd [Verse 2], 2nd [Verse 3], 3rd [Verse 1] copied automatically from 1st [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - chords in 2nd [Chorus] copied automatically from 1st [Chorus] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyrics of [More Chorus] (no chords written there; put "-" on the chord line where no chords play)
 media:
   - url: https://www.youtube.com/watch?v=tAGnKpE4NCI
     type: video
@@ -21,12 +24,12 @@ media:
     Couldn't be much more from the heart
     Forever trustin' who we are
     And nothing else matters
-[Verse 2]
+[Verse 2]  Em Em D C,  G B Em Em
     Never opened myself this way
     Life is ours, we live it our way
     All these words I don't just say
     And nothing else matters
-[Verse 3]
+[Verse 3]  Em Em D C,  G B Em Em
     Trust I seek and I find in you
     Everyday for us something new
     Open mind for a different view
@@ -35,24 +38,24 @@ media:
     Never cared for what they do
     Never cared for what they know
     But I know
-[Verse 1]
+[Verse 1]  Em Em D C,  G B Em Em
     So close no matter how far
     Couldn't be much more from the heart
     Forever trustin' who we are
     And nothing else matters
-[Chorus]
+[Chorus] C A D
     Never cared for what they do
     Never cared for what they know
     But I know
 
 [Interlude + solo]
 
-[Verse 2]
+[Verse 2]  Em Em D C,  G B Em Em
     Never opened myself this way
     Life is ours, we live it our way
     All these words I don't just say
     And nothing else matters
-[Verse 3]
+[Verse 3]  Em Em D C,  G B Em Em
     Trust I seek and I find in you
     Everyday for us something new
     Open mind for a different view
@@ -66,7 +69,7 @@ media:
 
 [Solo] Em Em D C  Em Em D C  Em Em D C  G D Em Em
 
-[Verse 1]
+[Verse 1]  Em Em D C,  G B Em Em
     So close no matter how far
     Couldn't be much more from the heart
     Forever trustin' who we are

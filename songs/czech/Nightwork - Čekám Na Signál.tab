@@ -10,6 +10,8 @@ status:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "[Chorus 2] (1 tone up): chords B G#m C#7 F7 do not match the chorus A F#m Bm7 E moved up a tone (B G#m C#m7 F#); check"
+    - chords in 2nd [Chorus] copied automatically from [Chorus 2] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyric lines without a chord line in [pre-Verse], 1st [Chorus], [repeat pre-Verse] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/nightwork/cekam-na-signal
 media:
@@ -55,6 +57,15 @@ media:
     ať signál zalije naši vesnici.
 
 [repeat pre-Verse]
+    C     Em/B  Am   Am/G
+    Čekám na signál,
+               Dm         G7        C    G
+    ten z nebe nepřichází  a tak čekám dál. 
+
+    C      Em/B   Am  Am/G
+    Hledím ke hvězdám,
+    ve dne je nevidím  a v noci nevnímám.
+
 [Verse 2]
     F             Dm       Em  A7
     Za zatáčkou u rybníka, máme kutila.
@@ -65,7 +76,7 @@ media:
     Dm                     Dm D#m  E
     Kam, že tenhle skvělý přístroj daj?
 
-[Chorus]
+[Chorus]  (1 tone up)  B G#m C#7 F7
     Připojme na kostel v naší vesnici,
     tuhletu prapodivnou krabici.
     Vyšlem signál na všechny družice,

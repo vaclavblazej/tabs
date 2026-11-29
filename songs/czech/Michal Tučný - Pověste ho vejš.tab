@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 4] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyric lines without a chord line in [Verse 3], [Verse 5] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/michal-tucny/poveste-ho-vejs
 ---
@@ -52,10 +54,23 @@ source:
 [Instrumental]
 
 [repeat Chorus 2]
+              G            D           Am          G D
+    Nad hlavou mi slunce pálí, konec můj nic neoddálí,
+              G            D
+    do mých snů se dívám zdáli
+        Am                  B7
+    a do uší mi stále zní tahle píseň poslední.
+
 [repeat Chorus]
+              Em                            G           D
+    Pověste ho vejš, ať se houpá, pověste ho vejš, ať má dost,
+                Am          Em           D            Em
+    pověste ho vejš, ať se houpá, že tu byl nezvanej host.
 
 [Verse 4]
+        Em                                         G   D
     Pověste ho za tu jistou, který nesplnil svůj slib,
+     Am                           Em          D         Em
     že byl zarputilým optimistou, a tak dělal spoustu chyb
 
 [Verse 5]
@@ -65,4 +80,15 @@ source:
     a pak se oženil a pak se usadil a žil
 
 [repeat Chorus 2]
+              G            D           Am          G D
+    Nad hlavou mi slunce pálí, konec můj nic neoddálí,
+              G            D
+    do mých snů se dívám zdáli
+        Am                  B7
+    a do uší mi stále zní tahle píseň poslední.
+
 [repeat Chorus]
+              Em                            G           D
+    Pověste ho vejš, ať se houpá, pověste ho vejš, ať má dost,
+                Am          Em           D            Em
+    pověste ho vejš, ať se houpá, že tu byl nezvanej host.

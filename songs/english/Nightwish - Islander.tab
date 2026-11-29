@@ -9,6 +9,7 @@ status:
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of 2nd [Verse], 2nd [Motive], 3rd [Motive] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/nightwish/the-islander-chords-692447
     used: [chords]
@@ -70,6 +71,15 @@ media:
     Grass still in  his feet and a smile beneath his brow
 
 [repeat Chorus]
+                G    D   A   Bm
+    This is for long for-got-ten
+    G            D          Em   Bm
+    Light at the end of the world
+       G  D   A   Bm
+    Ho-ri-zon cry-in
+        G               D          Em  -
+    The tears he left behind long ago
+
 [Motive]  [2x]
     So long ago ...
     So long ago ...
@@ -79,6 +89,15 @@ media:
     Bm Bm Bm Bm G  A  Bm Bm Bm Bm Bm Bm
 
 [repeat Chorus]
+                G    D   A   Bm
+    This is for long for-got-ten
+    G            D          Em   Bm
+    Light at the end of the world
+       G  D   A   Bm
+    Ho-ri-zon cry-in
+        G               D          Em  -
+    The tears he left behind long ago
+
 [Motive]  [2x]
     So long ago ...
 

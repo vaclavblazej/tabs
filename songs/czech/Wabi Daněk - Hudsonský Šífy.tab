@@ -10,6 +10,8 @@ status:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "last [repeat Chorus]: check the ending \"jo-ho-ho.\" (sung after the chorus, or replaces its last line?)"
+    - chords in [Verse 2], [Verse 3], [Verse 4], [Verse 5], [Verse 6] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyric lines without a chord line in 2nd [repeat Chorus] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/wabi-danek/hudsonsky-sify
 ---
@@ -25,9 +27,13 @@ source:
     ať se na hudsonský šífy najmout dá, jo-ho-ho.
 
 [Verse 2]
+             Am                      C
     Ten, kdo nepřekládal uhlí, šíf když na mělčinu vjel,
+         G              Am
     málo zná, málo zná,
+          Am                    G
     ten, kdo neměl tělo ztuhlý, až se nočním chladem chvěl,
+          Am           G            Am  G    Am
     ať se na hudsonský šífy najmout dá, johoho.
 
 [Chorus]
@@ -39,30 +45,58 @@ source:
     jo-ho-ho, jo-ho-ho.
 
 [Verse 3]
+             Am                       C
     Ten, kdo nezná noční zpěvy zarostenejch lodníků
+         G           Am
     jako já, jó jako já,
+          Am                 G
     ten, kdo cejtí se bejt chlapem, umí dělat rotyku,
+          Am           G            Am  G    Am
     ať se na hudsonský šífy najmout dá, johoho.
 
 [Verse 4]
+             Am             C
     Ten, kdo má na bradě mlíko, kdo se rumem neopil,
+         G            Am
     málo zná, jó málo zná,
+            Am                  G
     kdo necejtil hrůzu z vody, kde se málem utopil,
+          Am           G            Am  G    Am
     ať se na hudsonský šífy najmout dá, johoho.
 
 [repeat Chorus]
+     F             Am 
+    Ahoj, páru tam hoď,
+       G                      Am
+    ať do pekla se dříve dohrabem,
+    G     Am  G     Am
+    jo-ho-ho, jo-ho-ho.
 
 [Verse 5]
+           Am                   C
     Kdo má roztrhaný boty, kdo má pořád jenom hlad
+         G           Am
     jako já, jó jako já,
+          Am                    G
     kdo chce celý noci čuchat pekelnýho vohně smrad,
+          Am           G            Am  G    Am
     ať se na hudsonský šífy najmout dá, johoho.
 
 [Verse 6]
+             Am                       C
     Kdo chce zhebnout třeba zejtra, komu je to všechno fuk,
+        G          Am
     kdo je sám, jó jako já,
+         Am                  G
     kdo má srdce v správným místě, kdo je prostě príma kluk,
+          Am           G            Am  G    Am
     ať se na hudsonský šífy najmout dá, johoho.
 
 [repeat Chorus]
+     F             Am 
+    Ahoj, páru tam hoď,
+       G                      Am
+    ať do pekla se dříve dohrabem,
+    G     Am  G     Am
+    jo-ho-ho, jo-ho-ho.
 +   jo-ho-ho.

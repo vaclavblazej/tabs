@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of 2nd [Verse], 3rd [Verse] (no chords written there; put "-" on the chord line where no chords play)
+    - add chords above the lyric lines without a chord line in 1st [Verse] (put "-" on the chord line where no chords play)
 source:
   - url: https://supermusic.cz/skupina.php?idpiesne=903351
 media:
@@ -66,6 +68,22 @@ media:
     ale přesto nebudu se vracet.
 
 [repeat Chorus]
+              C      F          G   G
+    Celej můj život  plave na vodě,
+             C           F            G         G
+    mám vítr z lidí,  co furt jen závoděj a záviděj
+             Am       F           G   G
+    a tenhle vítr  mý plachty pohání,
+    F        Dm           G     G
+      kam unáší mě, nemám zdání.
+              C      F          G  G
+    Celej můj život  plave na vodě,
+             C           F            G         G
+    mám vítr z lidí,  co furt jen závoděj a záviděj
+             Am       F              G    G
+    a tenhle vítr  mi vdechne druhej dech,
+    G#            A#            C    -
+      když z dohledu se ztratil břeh.
 
 [Verse]
             |        |          |
@@ -78,6 +96,22 @@ media:
       na chatrný děravý bárce.
 
 [repeat Chorus]
+              C      F          G   G
+    Celej můj život  plave na vodě,
+             C           F            G         G
+    mám vítr z lidí,  co furt jen závoděj a záviděj
+             Am       F           G   G
+    a tenhle vítr  mý plachty pohání,
+    F        Dm           G     G
+      kam unáší mě, nemám zdání.
+              C      F          G  G
+    Celej můj život  plave na vodě,
+             C           F            G         G
+    mám vítr z lidí,  co furt jen závoděj a záviděj
+             Am       F              G    G
+    a tenhle vítr  mi vdechne druhej dech,
+    G#            A#            C    -
+      když z dohledu se ztratil břeh.
 
 
 [Melody]

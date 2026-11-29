@@ -10,6 +10,8 @@ status:
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in 2nd [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyrics of [Bridge], [last Chorus], [Outro] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://store.supergiantgames.com/products/transistor-sheet-music
     note: awesome original tab
@@ -33,7 +35,7 @@ media:
     I will al-ways find you   like it's written in the stars
     You can run, but you can't hi-de   try
 
-[Verse]
+[Verse] Asus2 Asus2/C E7sus4 E/G#  [crazy, see fingerstyle]
     Like the moon that makes the tides
     That silent guide   is calling from inside
 
@@ -42,7 +44,9 @@ media:
     Magnets pulling from different poles
     with no control    we'll never be apart
 
-[repeat Chorus]
+[repeat Chorus] F E C Cadd2  F B Em E
+    I will al-ways find you   like it's written in the stars
+    You can run, but you can't hi-de   try
 
 [Bridge]
     I will always, always find you

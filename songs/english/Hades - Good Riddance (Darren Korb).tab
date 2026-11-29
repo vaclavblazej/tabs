@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyric lines without a chord line in [Verse 3] (put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/misc-computer-games/hades-good-riddance-tabs-3363956
   - url: https://www.youtube.com/watch?v=dnq8dZYH_tg
@@ -43,15 +45,24 @@ media:
        In time
 
 [Verse 2]
+    Cm     Bb
        Goodbye
+    Fm    Eb      Bb    Ab
        To all the plans that we made
+    Cm     Bb
        No contracts
+    Fm     Eb   Bb       Ab
        I’m free to do as I may
 
+    Cm  Bb
        No hunger
+     Fm    Eb          Db Cm
        No sleep except to dream
+       Bb            Ab
        Mild and warm
+       Gm        Ab
        Safe from all harm
+       G7/F
        Calm
 
 [Bridge]

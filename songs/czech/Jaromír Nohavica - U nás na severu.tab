@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in 2nd [Verse], 3rd [Verse], 4th [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://pisnicky-akordy.cz/jarek-nohavica/u-nas-na-severu
 media:
@@ -49,25 +50,97 @@ media:
     na na na na ...
 
 [Verse]
+    Em             Am         B7    Em
     Všude kolem ve světě jsou mo-bi-ly
+    G        D                  G. C. B7
     u nás nevyroste ani o-bi-lí
+    G      D                          G. C. B7
     psi se živí výhonkama pře-sli-ček
+    Em    Am        B7  Em
     každá rodina má deset dě-ti-ček
 
 [repeat Chorus]
+         Am
+    Ďura světa v každém směru
+          Em
+    co si myslíš, na to seru
+            B7
+    nemluv, bo mě mory beru
+           Em.            E7.
+    tak se žije tady na severu
+
+           Am
+    Větry fučí ze všech směrů
+              Em
+    když není máslo, jíme Heru
+             B7
+    furt dva metry od maléru
+           Em'  B7'  Em.
+    tak se žije tu u nás
+
+    Am Em B7 Em' B7' Em.
+    na na na na ...
 
 [Verse]
+    Em             Am         B7     Em
     V centru vedle sochy T.G. Masary-ka
+    G        D             G. C. B7
     ze země jak na Islandu voda stří-ká
+    G          D                  G. C. B7
     malí velcí tlustí tencí různé ra-sy
+    Em      Am      B7   Em
     zadarmo si tady všichni myjou vla-sy
 
 [repeat Chorus]
+         Am
+    Ďura světa v každém směru
+          Em
+    co si myslíš, na to seru
+            B7
+    nemluv, bo mě mory beru
+           Em.            E7.
+    tak se žije tady na severu
+
+           Am
+    Větry fučí ze všech směrů
+              Em
+    když není máslo, jíme Heru
+             B7
+    furt dva metry od maléru
+           Em'  B7'  Em.
+    tak se žije tu u nás
+
+    Am Em B7 Em' B7' Em.
+    na na na na ...
 
 [Verse]
+    Em            Am       B7    Em
     Z Karolíny je vidět do Ev-ro-py
+    G               D                 G. C. B7
     pod Radhoštěm potkáš aj lido-o-py
+    G          D           G. C. B7
     po výplatě je tu velmi di-vo-ko
+    Em    Am       B7   Em
     Praha daleko a Pánbůh   vysoko
 
 [repeat Chorus]
+         Am
+    Ďura světa v každém směru
+          Em
+    co si myslíš, na to seru
+            B7
+    nemluv, bo mě mory beru
+           Em.            E7.
+    tak se žije tady na severu
+
+           Am
+    Větry fučí ze všech směrů
+              Em
+    když není máslo, jíme Heru
+             B7
+    furt dva metry od maléru
+           Em'  B7'  Em.
+    tak se žije tu u nás
+
+    Am Em B7 Em' B7' Em.
+    na na na na ...

@@ -9,6 +9,9 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in 2nd [Verse], 3rd [Verse], 4th [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
+    - chords in 2nd [Verse v2] copied automatically from 1st [Verse v2] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyrics of 2nd [Chorus] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/pink-floyd/high-hopes-chords-1407550
   - url: https://www.bigchords.com/pink_floyd_chords/high_hopes_tab.html
@@ -34,9 +37,13 @@ media:
     Do they still meet there by the cut
 
 [Verse]
+    Cm        Cm7            Ab
     There was a ragged band who followed in our footsteps
+    Cm                         Cm7             Ab
     Running before times took our dreams away
+    Cm                   Cm7               Ab
     Leaving the myriad small creatures trying to tie us to the ground
+    Cm                 Cm7           Ab
     To a life consumed by slow decay
 
 [Chorus] Cm Gm Ab Bb Cm Eb Fm Ab
@@ -46,21 +53,31 @@ media:
     The nights of wonder
 
 [Verse]
+    Cm              Cm7             Ab
     Looking beyond the embers of bridges glowing behind us
+    Cm               Cm7          Ab
     To a glimpse of how green it was on the other side
+    Cm                    Cm7                Ab
     Steps taken forwards but sleepwalking back again
+    Cm                   Cm7              Ab
     Dragged by the force of some inner tide
 [Verse v2]
+    Cm                Ab           G7sus4      G       G7/Bb
     At a higher altitude with flag unfurled
+    Cm                 Ab                       G7sus4    G
     We reached the dizzy heights of that dreamed of world
 
 [Bridge]
 [Motive only]  [2x]
 
 [Verse]
+    Cm                  Cm7             Ab
     Encumbered forever by desire and ambition
+    Cm                        Cm7        Ab
     There's a hunger still unsatisfied
+    Cm               Cm7        Ab
     Our weary eyes still stray to the horizon
+    Cm                 Cm7            Ab
     Go down this road I've been so many times
 
 [Chorus]

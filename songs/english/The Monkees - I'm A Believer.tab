@@ -11,6 +11,7 @@ status:
     - check capo and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "[Chorus end]: check the ending; the tab had \"[2x repeat Chorus]\" then \"...\", \"Of doubt in my mind.\" and the new lines (one full chorus and then this end, or both choruses changed?)"
+    - add chords above the lyric lines without a chord line in [Chorus end] (put "-" on the chord line where no chords play)
 media:
   - url: https://www.youtube.com/watch?v=_DQBtCW_1i8
     type: audio
@@ -52,7 +53,19 @@ media:
     C             G              D    -
     When I wanted sunshine I got rain
 
-[repeat Chorus]
+[repeat Chorus] G C [8x]
+                   G    C
+    Then I saw her face
+                G       C
+    Now I'm a believer.
+          G     C
+    Not a trace
+                   G     C
+    Of doubt in my mind.
+           G    C
+    I'm in love   (ooooooaaaahhh)
+            G                   F               D     -
+    I'm a believer,  I couldn't leave her  if I tried
 
 [Interplay]
 
@@ -62,7 +75,19 @@ media:
     C               G              D      -
     Dissappointment haunted all my dreams
 
-[repeat Chorus]
+[repeat Chorus] G C [8x]
+                   G    C
+    Then I saw her face
+                G       C
+    Now I'm a believer.
+          G     C
+    Not a trace
+                   G     C
+    Of doubt in my mind.
+           G    C
+    I'm in love   (ooooooaaaahhh)
+            G                   F               D     -
+    I'm a believer,  I couldn't leave her  if I tried
 
 [Chorus end]
                    G    C

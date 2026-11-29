@@ -10,6 +10,8 @@ status:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "last [repeat Intro Solo]: check how many times it is played (the tab said \"[2x repeat Solo] ... [2x]\")"
+    - "1st [repeat Intro Solo]: its label line replaced the chords \"G Em.C. D Am.C. G  [2x]\" of [Intro Solo] with \"G Em. C. D Am. C. G\"; check it"
+    - "2nd [repeat Intro Solo]: its label line replaced the chords \"G Em.C. D Am.C. G  [2x]\" of [Intro Solo] with \"G Em. C. D Am. C. G  [2x]\"; check it"
 source:
   - url: https://pisnicky-akordy.cz/olympic/jasna-zprava
   - url: https://supermusic.cz/skupina.php?idpiesne=53215
@@ -60,6 +62,17 @@ media:
 [repeat Intro Solo]  G Em. C. D Am. C. G
 
 [repeat Chorus]
+    Em          Bm         Em         Bm
+    Pěnu s vůní jablečnou, vyvanulý sprej,
+    Em           G           D       D
+    telefon, cos ustřihla mu šňůru,
+
+    Em            Bm         Em          Bm
+    knížku krásně zbytečnou, co má lživý děj,
+    Em            G           D        D
+    píše se v ní, jak se lítá vzhůru,
+         Am     Am         D        D
+    lítá vzhůru,   ve dvou vzhůru.
 
 [Verse 4]
     G

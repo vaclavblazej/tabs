@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in 2nd [Verse], 3rd [Verse], 4th [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
 media:
   - url: https://www.youtube.com/watch?v=ttEMYvpoR-k
     type: audio
@@ -35,28 +36,46 @@ media:
     Hallelujah, Hallelu-uuuu-ujah
 
 [Verse]
+               C                  Am
     Your faith was strong but you needed proof
+        C                  Am
     You saw her bathing on the roof
+        F              G                       C G
     Her beauty and the moonlight overthrew you
+        C             F.            G.
     She tied you to a kitchen chair
+        Am                 F
     She broke your throne, and she cut your hair
+        G          E7    Am Am
     And from your lips she drew the Hallelujah
 [Chorus]
 
 [Verse]
+            C               Am
     You say I took the name in vain
+      C                   Am
     I don't even know the name
+        F         G                   C     G
     But if I did, well really, what's it to you?
+            C                F.       G.
     There's a blaze of light in every word
+       Am                   F
     It doesn't matter which you heard
+        G        E7    Am  Am
     The holy or the broken Hallelujah
 [Chorus]
 
 [Verse]
+          C                  Am
     I did my best, it wasn't much
+      C                   Am
     I couldn't feel, so I tried to touch
+         F               G             C       G
     I've told the truth, I didn't come to fool you
+        C                  F.         G.
     And even though it all went wrong
+         Am               F
     I'll stand before the Lord of Song
+         G           E7   Am  Am
     With nothing on my tongue but Hallelujah
 [Chorus]

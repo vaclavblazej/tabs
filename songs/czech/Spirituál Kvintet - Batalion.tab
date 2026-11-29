@@ -9,6 +9,7 @@ status:
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyric lines without a chord line in [Intro], [repeat Intro] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/spiritual-kvintet/batalion
 media:
@@ -55,4 +56,16 @@ media:
     za královský hermelín, padne kaž-dý  rád.
 
 [repeat Chorus]
+    Am        C       G              Am. Em'
+    Víno na kuráž, a  pomilovat markytán-ku,
+    C           C.          G' Am'Em.Am
+    zítra do Burgund, batalion za-mí-ří.
+    Am        C       G                  Am. Em'
+    Víno na kuráž, a  k ránu dvě hodinky spánku,
+    C          C.         G' Am' Em.Am
+    díky, díky vám královští ver-bí-ři.
+
 [repeat Intro]
+    Am   C     G    Am     C      C.  G' Am' E. Am
+    Víno máš a markytánku, dlouhá noc se pro-hý-ří,
+    víno máš a chvilku spánku, díky, díky, ver-bí-ři.

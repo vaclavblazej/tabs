@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of [Verse 2], [Verse 3], [Verse 4], [Verse 5] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/tomas-klus/marie
 media:
@@ -73,3 +74,17 @@ media:
 [Verse]  (na na na...)
 
 [repeat Chorus]
+       F         A            Bb       C
+    Já mám Marie rád. Když má moje bytí spád.
+         F           A             Bb
+    Býti věčně na cestách. A kránu spícím plícím.
+    C                F
+    Život vdechovat. Nechtěj mě milovat.
+    A                   Bb                C
+    Nechtěj mě milovat. Nechtěj mě milovat.
+       F         A            Bb       C
+    Já mám Marie rád. Když má moje bytí spád.
+         F           A             Bb
+    Býti věčně na cestách. A kránu spícím plícím.
+    C                F A Bb C
+    Život vdechovat.

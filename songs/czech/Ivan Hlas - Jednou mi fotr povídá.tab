@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2], [Verse 3] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyric lines without a chord line in 2nd [repeat Chorus] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/ivan-hlas/jednou-mi-fotr-povida
 media:
@@ -40,21 +42,45 @@ media:
 
 [Solo] A7 D7 E A7 [2x]
 [Verse 2]
+    A7                      D7
     Přiletěl se mnou černej čáp, zobákem dělal rockin klap
+      E                                A7
     a nad kolíbkou Elvis Presley stál,
+    A7                                D7
     obrovskej bourák v ulici, po boku krásnou slepici
+      E                            A7
     a lidi šeptaj: přijel ňákej král.
 
 [repeat Chorus]
+       E                   A7
+    Já šel, šel dál, baby, kam mě Pánbůh zval,
+       E                    D7
+    já šel, šel dál, baby, a furt jen tancoval,
+      A7                    D7
+    na každý divný hranici, na policejní stanici
+    E                               A7
+    hrál jsem jenom rock'n'roll for you.
 
 [Solo] A7 D7 E A7 [2x]
 [Verse 3]
+    A7                    D7
     Pořád tak ňák nemohu, chytit štěstí za nohu
+      E                             A7
     a nemůžu si najít klidnej kout,
+    A7                                D7
     bláznivý ptáci začnou řvát a nový ráno šacovat
+      E                      A7
     a do mě vždycky pustí silnej proud.
 
 [repeat Chorus]
+       E                   A7
+    Já šel, šel dál, baby, kam mě Pánbůh zval,
+       E                    D7
+    já šel, šel dál, baby, a furt jen tancoval,
+      A7                    D7
+    na každý divný hranici, na policejní stanici
+    E                               A7
+    hrál jsem jenom rock'n'roll for you.
 +   E                               A7
 +   hrál jsem jenom rock'n'roll for you,
 +   hrál jsem jenom rock'n'roll for you.

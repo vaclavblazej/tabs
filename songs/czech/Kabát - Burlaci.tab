@@ -10,6 +10,9 @@ status:
     - check capo and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "[Instrumental]: check what the line \"Tak se mi zdá...\" means there (sung over the instrumental? where?)"
+    - "2nd [repeat Chorus]: label chords \"E F#m D A  [4x]  (1 tone up)\" from the repeat and the chord lines copied from [Chorus] both apply; keep one"
+    - add chords above the lyrics of [Instrumental] (no chords written there; put "-" on the chord line where no chords play)
+    - add chords above the lyric lines without a chord line in 3rd [repeat Chorus] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/kabat/burlaci
 media:
@@ -81,12 +84,61 @@ media:
     Otoč se a podívej...
 
 [repeat Chorus]
+            D.             Em.
+    Nebe je temný a mnohem níž,
+             C.              G.
+    jen vlků dávnej chorál z hor,
+            D.             Em.
+    a já tu marně hledám skrýš,
+               C.            G.
+    když cesta rovná se nám ztrácí,
+              D.            Em.
+    lidi jsou andělé a nebo draci
+             C.                 G.
+    a každej dobrej skutek sílu vrací,
+               D.            Em.
+    no tak jen otoč se a podívej,
+            F
+    na lodě za tebou.
+
 [Instrumental]
 
     Tak se mi zdá...
 [repeat Chorus]  E F#m D A  [4x]  (1 tone up)
-
+            D.             Em.
+    Nebe je temný a mnohem níž,
+             C.              G.
+    jen vlků dávnej chorál z hor,
+            D.             Em.
+    a já tu marně hledám skrýš,
+               C.            G.
+    když cesta rovná se nám ztrácí,
+              D.            Em.
+    lidi jsou andělé a nebo draci
+             C.                 G.
+    a každej dobrej skutek sílu vrací,
+               D.            Em.
+    no tak jen otoč se a podívej,
+            F
+    na lodě za tebou.
 +   Tak se mi zdá...
+
 [repeat Chorus]
+            D.             Em.
+    Nebe je temný a mnohem níž,
+             C.              G.
+    jen vlků dávnej chorál z hor,
+            D.             Em.
+    a já tu marně hledám skrýš,
+               C.            G.
+    když cesta rovná se nám ztrácí,
+              D.            Em.
+    lidi jsou andělé a nebo draci
+             C.                 G.
+    a každej dobrej skutek sílu vrací,
+               D.            Em.
+    no tak jen otoč se a podívej,
+            F
+    na lodě za tebou.
 +   Tak se mi zdá...
 +   Tak se mi zdá...

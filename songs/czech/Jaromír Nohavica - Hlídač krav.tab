@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyric lines without a chord line in [Outro] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/jarek-nohavica/hlidac-krav
 media:
@@ -58,6 +59,14 @@ media:
     každý se mě opatrně tázal na moje zdraví.
 
 [repeat Chorus]
+            D
+    Já chci mít čapku s bambulí nahoře,
+    D
+    jíst kaštany a mýt se v lavoře,
+    G.              A7.           D
+    od rána po celý den zpívat si jen,
+               D           D  G. A7. D
+    zpívat si: pam pam pam ...
 
 [Verse 3]
     D
@@ -74,6 +83,14 @@ media:
     kde se mezi mraky honí  moje strakaté krávy.
 
 [repeat Chorus]  [2x]
+            D
+    Já chci mít čapku s bambulí nahoře,
+    D
+    jíst kaštany a mýt se v lavoře,
+    G.              A7.           D
+    od rána po celý den zpívat si jen,
+               D           D  G. A7. D
+    zpívat si: pam pam pam ...
 
 [Outro]
     a v E-dur!

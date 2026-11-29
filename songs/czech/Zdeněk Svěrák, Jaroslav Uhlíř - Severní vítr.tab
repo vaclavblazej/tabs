@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2], [Verse 3], [Verse 4] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
 ---
 
 [Verse 1]
@@ -22,9 +23,13 @@ status:
     a třpytí můj sen.
 
 [Verse 2]
+         C                    Am
     Kraj pod sněhem mlčí, tam stopy jsou vlčí,
+        F                   C
     tam zbytečně budeš mi psát,
+                        Am                 F
     sám v dřevěné boudě sen o zlaté hroudě
+       G7        C
     já nechám si tisíckrát zdát.
 
 [Chorus]
@@ -38,15 +43,31 @@ status:
    nebo se vůbec nevrátím.
 
 [Verse 3]
+        C                      Am
     Tak zarůstám vousem a vlci už jdou sem,
+       F               C
     už slyším je výt blíž a blíž.
+                       Am                F
     Už mají mou stopu, už větří, že kopu
+         G7     C
     svůj hrob a že stloukám si kříž.
 
 [Verse 4]
+        C                      Am
     Zde leží ten blázen, chtěl dům a chtěl bazén
+      F                      C
     a opustil tvou krásnou tvář.
+                         Am                 F
     Má plechovej hrnek a pár zlatejch zrnek
+      G7         C
     a nad hrobem polární zář.
 
 [repeat Chorus]
+   C       C7        F
+   Severní vítr je krutý,
+   C                  G7
+   počítej, lásko má, s tím,
+   C          C7        F
+   k nohám Ti dám zlaté pruty
+           C     G7   C
+   nebo se vůbec nevrátím.

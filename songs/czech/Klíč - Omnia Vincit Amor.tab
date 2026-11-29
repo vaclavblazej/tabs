@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyric lines without a chord line in [Verse 5] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/klic/omnia-vincit-amor
 media:
@@ -73,6 +74,14 @@ media:
     omnia vincit Amor.
 
 [repeat Chorus]
+           F.    C.      Dm
+    Zlaťák pálí, nesleví nic,
+             F.    C.      F
+    štěstí v lásce znamená víc,
+            Gm''  F'''     C. A7.
+    všechny pány  ať vezme ďas!
+    Dm.   C.     Dm      Dm
+    Omnia vincit Amor.
 
 [Verse 5]
     Dm                C.          Dm.
@@ -88,6 +97,14 @@ media:
 [Interplay]  F. C. Dm. Am. Bb. C. Dm  [2x]
 
 [repeat Chorus]
+           F.    C.      Dm
+    Zlaťák pálí, nesleví nic,
+             F.    C.      F
+    štěstí v lásce znamená víc,
+            Gm''  F'''     C. A7.
+    všechny pány  ať vezme ďas!
+    Dm.   C.     Dm      Dm
+    Omnia vincit Amor.
 
 [Verse 6]
     Dm                C.          Dm.

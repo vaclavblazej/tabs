@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyric lines without a chord line in [Bridge], [repeat Bridge], [alt. Bridge] (put "-" on the chord line where no chords play)
 media:
   - url: https://www.youtube.com/watch?v=xwtdhWltSIg
     type: video
@@ -72,6 +73,13 @@ notes:
     said   too much.
 
 [repeat Bridge]
+     ... I thought that I heard you
+    F.           Dm'            G'
+    laughing,  I thought that I heard you
+    Am' Am/B' Am/C' Am/D'
+    sing.                    I
+    F.                Dm' G'  Am.    G.
+    think I thought I saw you try.
 
 [Instrumental link]  Am G F G
 
@@ -81,7 +89,17 @@ notes:
     C               Dm
     That was just a dream.
 
-[repeat Chorus]
+[repeat Chorus]  Am Em [3x],  Dm G
+     ... That's me in the
+    corner,   that's me in the
+    spot -light   Losing my re-
+    -ligion.   Trying to
+    keep  up  with you.   And I
+    don't know if I can do it.
+     Oh no, I've said too
+    much,   I haven't said
+    enough.
+
 [alt. Bridge]
      ... I thought that I heard you
     F.           Dm'            G'

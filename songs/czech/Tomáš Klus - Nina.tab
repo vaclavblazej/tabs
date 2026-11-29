@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2], [Verse 3], [Verse 4], [Verse 5], [Verse 6] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://pisnicky-akordy.cz/tomas-klus/nina
 ---
@@ -24,21 +25,33 @@ source:
     Prosím, vyslyš moji zpověď, už jsme starý na psaníčka.
 
 [Verse 2]
+      D
     Jsem bytost z vodních par, živa jenom z tvého dechu,
+        Bm
     já vím, že nejsi rád a že je ti to k vzteku,
+           G
     chci ti všechno říct a pak se někam schovat,
+          A
     třeba pochopíš, jak je těžké nemilovat.
 
 [Verse 3]
+      D
     Zase zrychlil se mi dech, jak maratonským běžcům,
+       Bm
     co je to za příběh bez lásky, bez milenců,
+               G
     nemáš slov, patrně všechna patří jiným,
+            A
     prosím, proměň je s nimi ve snech v gesta i v činy.
 
 [Verse 4]
+    D
     A já tu zůstanu, ztracené malířské plátno,
+          Bm
     třeba se vrátíš a já zas nechám se napnout,
+                 G
     prosím, maluj mě, tvoř k obrazu svému,
+         A
     nech mě shořet, už nikdy o nás nemluv.
 
 [Chorus]
@@ -56,15 +69,35 @@ source:
     jsi zvuk, když padnou mi na rety slzy múz.
 
 [Verse 5]
+     D
     Až splynu se vzduchem, nechám rozplakat nebe,
+          Bm
     budu vším tím, co lidi k propasti svede,
+                   G
     budu krysařovou flétnou a ozvěna v tvé duši,
+        A
     pak ptáci tiše vzlétnou, by nedali tušit.
 
 [Verse 6]
+     D
     Že se nebe nakloní a zatřese světem,
+         Bm
     tvé černé svědomí poprvé promluví k obětem
+                  G
     nerovných bojů tvé sebestředné války,
+              A
     srdečních nepokojů, cos pozoroval z dálky.
 
 [repeat Chorus]
+                 D
+    Jsi mé úzko, jsi krev z řezných ran,
+              Bm
+    jsi ten, kdo vchází nepozván,
+         G                                 A
+    jsi zvuk, když padnou mi na rety slzy múz.
+           D
+    Jsi mé úzko, jsi krev z řezných ran,
+            Bm
+    ačkoli nechci, jsi ve mně uschován,
+         G                                 A
+    jsi zvuk, když padnou mi na rety slzy múz.

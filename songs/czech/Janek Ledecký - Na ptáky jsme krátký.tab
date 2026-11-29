@@ -9,6 +9,7 @@ status:
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in 1st [Chorus] copied automatically from 2nd [Chorus] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://pisnicky-akordy.cz/janek-ledecky/na-ptaky-jsme-kratky
 media:
@@ -20,8 +21,11 @@ media:
 ---
 
 [Chorus]
+    G.            D.
     Na ptáky jsme krátký,
+    Em.           C.
     na ptáky jsme malý páky,
+    G.            D.              G
     je to tak, to my si dáme na zobák.
 
 [guitar Solo]
@@ -73,9 +77,35 @@ media:
     řekla: dík, ale snad abych ji radši svlík.
 
 [repeat Bridge]
+    Em.               C.           G
+      Kdekdo by chtěl lítat ke hvězdám,
+    Em.            C.          D
+      každej na to musí přijít sám,
+        E.       F.       D.
+    jen sám, jen sám, jen sám.
+
 [repeat Chorus]  [2x]
+    G.            D.
+    Na ptáky jsme krátký,
+    Em.           C.
+    na ptáky jsme malý páky,
+    G.            D.              G
+    je to tak, to my si dáme na zobák.
 
 [trumpet Solo]
 [repeat Bridge]
+    Em.               C.           G
+      Kdekdo by chtěl lítat ke hvězdám,
+    Em.            C.          D
+      každej na to musí přijít sám,
+        E.       F.       D.
+    jen sám, jen sám, jen sám.
+
 [acapela vocal Bridge]
 [repeat Chorus]  [3x]
+    G.            D.
+    Na ptáky jsme krátký,
+    Em.           C.
+    na ptáky jsme malý páky,
+    G.            D.              G
+    je to tak, to my si dáme na zobák.

@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [outro Chorus] copied automatically from 2nd [repeat Chorus] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyrics of [Verse 2], [Bridge] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://supermusic.cz/skupina.php?idpiesne=328100&sid=
 media:
@@ -43,7 +45,11 @@ media:
 [Pre-Chorus]
     (+ trust deceived)
 
-[repeat Chorus]
+[repeat Chorus] Am F C G [2x]
+    With a thousand lies and a good disguise
+    Hit 'em right between the eyes, hit 'em right between the eyes
+    When you walk away, nothing more to say
+    See the lightning in your eyes, see 'em running for their lives
 
 [Solo]
 
@@ -53,9 +59,13 @@ media:
     So dance, fucker, dance, I never had a chance
     It was really only you
 
-[repeat Chorus]
+[repeat Chorus] Am F C G [2x]
+    With a thousand lies and a good disguise
+    Hit 'em right between the eyes, hit 'em right between the eyes
+    When you walk away, nothing more to say
+    See the lightning in your eyes, see 'em running for their lives
 
-[outro Chorus]
+[outro Chorus] Am F C G [2x]
     Clever alibis, Lord of the Flies
     Hit 'em right between the eyes, hit 'em right between the eyes
     When you walk away, nothing more to say

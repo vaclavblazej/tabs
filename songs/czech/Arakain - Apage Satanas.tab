@@ -9,6 +9,8 @@ status:
   todo:
     - check capo and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2], [Verse 4] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyric lines without a chord line in [Chorus], [Verse 3], 1st [repeat Chorus], 2nd [repeat Chorus], 3rd [repeat Chorus] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/arakain/apage-satanas
   - url: https://youtu.be/oOtoSHttBRo?t=330
@@ -30,9 +32,12 @@ media:
     Zkouší tě zmást   zkouší zmást
 
 [Verse 2]
+    Em D                G G  Am        Em  D D
     Z billboardů znáš   svět klidnejch sil
+    Em   D         G Am Em  D
     míhaj se okolo nás   a měněj styl
 
+    Cmaj7     Em      Am  Em  D
     Zkouší tě zmást   zkouší zmást
 
 [Chorus]
@@ -51,16 +56,39 @@ media:
     Zkouší tě zmást   zkouší tě zmást
 
 [repeat Chorus]
+    Em
+    Skrývá je   svoje rohy
+                D     C
+    dál káže   Apage Satanas
+    Hlídá je   svoje rohy
+    sám ďábel   Apage Satanas
+
 [guitar solo]
 
 [Verse 4]
+    Em       D              G  G  Am   Em D   D
     Jedenáct je přikázání   deset znáš a lhát tě právě učí
+    Em      D      G    Am Em   D
     dvanáctý je o poznání   kdo je ten  co do duše ti hučí
 
+    Cmaj7     Em      Am  Em D
     Zkouší tě zmást   zkouší tě zmást
 
 [repeat Chorus]
+    Em
+    Skrývá je   svoje rohy
+                D     C
+    dál káže   Apage Satanas
+    Hlídá je   svoje rohy
+    sám ďábel   Apage Satanas
+
 [repeat Chorus]
+    Em
+    Skrývá je   svoje rohy
+                D     C
+    dál káže   Apage Satanas
+    Hlídá je   svoje rohy
+    sám ďábel   Apage Satanas
 
 [Outro]  Em D G G  Am Em D D  [4x]
     Kyrie Eleison, Kyrie Eleison...

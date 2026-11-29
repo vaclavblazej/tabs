@@ -10,6 +10,7 @@ status:
     - missing some chords
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in 2nd [Verse], 3rd [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://tabs.ultimate-guitar.com/tab/john-lennon/imagine-tabs-113438
   - url: https://www.youtube.com/watch?v=UbybB9Cayvk
@@ -26,7 +27,7 @@ source:
     Living for today
     I
 
-[Verse]
+[Verse] C F
     Imagine there's no countries
     It isn't hard to do
     Nothing to kill or die for
@@ -41,7 +42,7 @@ source:
     I hope someday you'll join us
     And the world will be as one
 
-[Verse]
+[Verse] C F
     Imagine no possessions
     I wonder if you can
     No need for greed or hunger
@@ -50,7 +51,11 @@ source:
     Sharing all the world
     You
 
-[repeat Chorus]
+[repeat Chorus] ? ? G G7
+    You may say I'm a dreamer
+    But I'm not the only one
+    I hope someday you'll join us
+    And the world will be as one
 
 
 [Fingerstyle]

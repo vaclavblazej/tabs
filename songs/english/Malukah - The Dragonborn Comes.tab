@@ -9,6 +9,7 @@ status:
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyric lines without a chord line in 1st [Chorus], [repeat Chorus] (put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/malukah/the-dragonborn-comes-tabs-1423606
     note: by user 'i am steve [a]'
@@ -64,6 +65,15 @@ notes:
    Baz-ka -zal -fen -kos -stin -nol -bein -aaal   -duin jot
 
 [repeat Chorus]
+      Bm.G A.Em G.Em A.Bm
+    Dovakin, Dovakin
+    Nalok zin los va-rin
+    Waha-dain vo-kul mahfera-ak as-val
+
+      Bm.G A.Em G.Em F#.Bm
+    Arkvin norok pal gran
+    Fodnus hon sindro san
+    Dovakin,  fa-hin  ko-ogaa nu-draaal
 
 
 [Fingerstyle]

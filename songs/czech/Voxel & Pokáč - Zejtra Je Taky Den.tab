@@ -9,6 +9,8 @@ status:
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyric lines without a chord line in 3rd [Chorus] (put "-" on the chord line where no chords play)
 ---
 
 [Verse 1] C E Am Am  F G C C
@@ -32,7 +34,7 @@ status:
     na jedno se stavim
     aspoň se mentálně připravim
 
-[Verse 2]
+[Verse 2] C E Am Am  F G C C
     Mohl bych jednou ráno vstát trošku dřív než ve dvanáct
     neflákat školu a zamakat trochu
     pro svou drahou natrhat růže jen proto že ji mám rád

@@ -9,6 +9,8 @@ status:
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in 2nd [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyrics of 3rd [Verse], 2nd [Bridge], 2nd [Chorus] (no chords written there; put "-" on the chord line where no chords play)
 media:
   - url: https://www.youtube.com/watch?v=bx1Bh8ZvH84
     type: video
@@ -34,12 +36,18 @@ media:
     Feels the way I do about you now
 
 [Verse]
+    Em           G
     Backbeat the word is on the street
+              D                 A7
     That the fire in your heart is out
+    Em              G
     I'm sure you've heard it all before
+     D                   A7
     But you never really had a doubt
 
+    Em                   G
     I don't believe that anybody feels
+     D           A7            C D  A7  A7
     The way I do about you now
 
 [Bridge]

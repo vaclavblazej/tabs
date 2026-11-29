@@ -9,6 +9,9 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "1st [repeat Chorus]: label line joins \"A# Gm Dm F\" of [Chorus] and \"[2x]\" of the repeat; check what it means"
+    - "2nd [repeat Chorus]: label line joins \"A# Gm Dm F\" of [Chorus] and \"[4x]\" of the repeat; check what it means"
+    - add chords above the lyrics of [easier version] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/aurora/running-with-the-wolves-chords-1746035
 media:
@@ -76,8 +79,20 @@ media:
     cry
 
 
-[repeat Pre-Chorus]
-[repeat Chorus]  [2x]
+[repeat Pre-Chorus] A# Gm Dm F
+            | [first beat]
+    There's blood  on your lies
+        The skyy's open wide
+      There is  nowhere  for you  to hide
+        The hunter's  moon  is shining
+
+[repeat Chorus] A# Gm Dm F  [2x]
+                         | [first beat]
+    I'm running with the wolves tonight
+    I'm running with the wolves
+    I'm running with the wolves tonight
+    I'm running with the wolves
+    I'm running with the... [merge with verse] ([skip])
 
 [Bridge] Dm C/D Dm C/D Dm C/D A# Gm Dm F
       Dm        |           |          |
@@ -89,7 +104,13 @@ media:
           C/D      |        |        |
     Where hope  is left  so in-com-pleeete
 
-[repeat Chorus]  [4x]
+[repeat Chorus] A# Gm Dm F  [4x]
+                         | [first beat]
+    I'm running with the wolves tonight
+    I'm running with the wolves
+    I'm running with the wolves tonight
+    I'm running with the wolves
+    I'm running with the... [merge with verse] ([skip])
 
 
 [Fingerstyle]

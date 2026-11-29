@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2], [Verse 3], [Verse 4] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://pisnicky-akordy.cz/cechomor/vcelin
 media:
@@ -35,28 +36,46 @@ media:
 [bridge]  Dm Dm Dm Dm
 
 [Verse 2]
+    Dm         C'    Dm      C'
   [:Líčka jako růže máš, já tě musím dos-tat
+    Dm                    C'     Dm'   Am' Dm.
     Nic ti nepomůže spát, skočím třeba do sna :]
 
 [repeat Chorus]
+    Dm                  F
+  [:Dole dole dole dole dole dole dó-le!
+    C                  C.        Dm.
+    Hej dole dole dole dole u včelína :]
 
 [bridge]  Dm Dm Dm Dm
 [repeat Intro]  Dm C' Dm C' Dm C' Dm' Am' Dm.
 
 [Verse 3]
+    Dm   C'        Dm          C'
   [:Ať v poledne radost má, slunko hezky hře-je
+    Dm            C'      Dm' Am' Dm.
     Když se na mě podívá, dám jí co si pře-je :]
 
 [repeat Chorus]
+    Dm                  F
+  [:Dole dole dole dole dole dole dó-le!
+    C                  C.        Dm.
+    Hej dole dole dole dole u včelína :]
 
 [bridge]  Dm Dm Dm Dm
 
 [Verse 4]
+    Dm         C'    Dm        C'
   [:Líčka jako růže máš, zajdu k panu krá-li
+    Dm                    C'  Dm' Am' Dm.
     Ať přikázat vašim dá, aby mi tě da-li :]
 
 [acapela repeat Chorus]
 [repeat Chorus]
+    Dm                  F
+  [:Dole dole dole dole dole dole dó-le!
+    C                  C.        Dm.
+    Hej dole dole dole dole u včelína :]
 
 [Outro]  Dm [3x]
     hej,  hej,  hej

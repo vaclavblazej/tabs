@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2], [Verse 3], [Verse 4] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://www.youtube.com/watch?v=I5POe8gT6XI
 notes:
@@ -29,13 +30,17 @@ notes:
 [Verse 2]
     [: Keď ho zabili   zamordovali :]
 
+       C.     G'      Am'
     [: Na jeho hrobě   na jeho hrobě
+      Am'  Em'    Am.
        Kříž postavili :]
 
 [Verse 3]
     [: Ej, křížu, křížu   ukřižovaný :]
 
+       C.      G'      Am'
     [: Zde leží Janík   Janíček, Janík
+      Am'         Em' Am.
        Zamordovaný :]
 
 [Violin solo]
@@ -43,7 +48,9 @@ notes:
 [Verse 4]
     [: Tu šla Anička   plakat Janička :]
 
+       C.     G'   Am'
     [: Hned na hrob padla   A viac nevstala
+      Am'   Em'  Am.
        Dobrá Anička :]
 
 [Violin solo] Am Am G Am

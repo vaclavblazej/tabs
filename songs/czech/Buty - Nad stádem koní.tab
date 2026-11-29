@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "[repeat Chorus]: label chords \"C. G/B. A A A A\" from the repeat and the chord lines copied from [Chorus] both apply; keep one"
+    - add chords above the lyric lines without a chord line in [quieter] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/buty/nad-stadem-koni
 media:
@@ -37,6 +39,8 @@ media:
     budeš mít jisto, patří sem popel   a každá láska
 
 [repeat Chorus]  C. G/B. A A A A
+           C.      G/B.    A   A7
+    No tak co, tak co, tak co
 
 [Verse 3]  D A Em G  [4x]
     Nad stádem koní   podkovy zvoní, zvoní

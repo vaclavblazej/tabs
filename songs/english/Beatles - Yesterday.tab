@@ -10,6 +10,8 @@ status:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - check C'/B' in the fingerstyle Chorus pattern (C then C/B, or one C/B chord?)
+    - chords in [Verse 2], 1st [Verse 3], 2nd [Verse 3] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - chords in 2nd [Bridge] copied automatically from 1st [Bridge] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://www.youtube.com/watch?v=UCpbd2s0P1U
   - url: https://genius.com/The-beatles-yesterday-lyrics
@@ -22,7 +24,7 @@ source:
     Now it looks as though they're here to stay
     Oh, I believe in yesterday
 
-[Verse 2]
+[Verse 2] G F#m B7 Em D C D G Em A7 C G
     Suddenly
     I'm not half the man I used to be
     There's a shadow hanging over me
@@ -34,19 +36,19 @@ source:
     I said something wrong
     Now I long for yesterday
 
-[Verse 3]
+[Verse 3] G F#m B7 Em D C D G Em A7 C G
     Yesterday
     Love was such an easy game to play
     Now I need a place to hide away
     Oh, I believe in yesterday
 
-[Bridge]
+[Bridge] F#m B7 [Em D C C/B] Am D G
     Why she had to go
     I don't know, she wouldn't say
     I said something wrong
     Now I long for yesterday
 
-[Verse 3]
+[Verse 3] G F#m B7 Em D C D G Em A7 C G
     Yesterday
     Love was such an easy game to play
     Now I need a place to hide away

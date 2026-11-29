@@ -10,6 +10,7 @@ status:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "[Instrumental]: write its chords (the tab only said \"Chords 2x\")"
+    - chords in [Verse 2], [Verse 3] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://pisnicky-akordy.cz/jarek-nohavica/zatanci
 media:
@@ -38,23 +39,57 @@ media:
     zatanči,   a pak ke mně pojď.
 
 [Verse 2]
+    Em  G         D        Em
     Polož dlaň,  má milá,  polož dlaň na má prsa,
+    Em   G                D             Em
     polož dlaň  nestoudně na moji hruď,
+    Em               G           D        Em
     obejmi,  má milá,  obejmi moje bedra,
+    Em             G        D    Em
     obejmi  je pevně a mojí buď.
 
 [repeat Chorus]
+    Em      G        D       Em
+    Zatanči,  jako se  okolo ohně tančí,
+    Em     G       D          Em
+    zatanči   jako na vodě loď,
+    Em     G         D           Em
+    zatanči  jako to slunce mezi pomeranči,
+    Em      G    D              Em
+    zatanči,   a pak ke mně pojď.
+
 [Instrumental]  (chords only)  [2x]
 
 [Verse 3]
+    Em G        D         Em
     Nový den  než začne,  má milá, nežli začne,
+    Em  G         D                Em
     nový den  než začne, nasyť můj hlad,
+    Em                G        D            Em
     zatanči,  má milá,  pro moje oči lačné,
+    Em          G         D     Em
     zatanči  a já budu ti hrát.
 
 [repeat Chorus]
+    Em      G        D       Em
+    Zatanči,  jako se  okolo ohně tančí,
+    Em     G       D          Em
+    zatanči   jako na vodě loď,
+    Em     G         D           Em
+    zatanči  jako to slunce mezi pomeranči,
+    Em      G    D              Em
+    zatanči,   a pak ke mně pojď.
+
 [Instrumental]  (chords only)  [2x]
 [repeat Chorus]
+    Em      G        D       Em
+    Zatanči,  jako se  okolo ohně tančí,
+    Em     G       D          Em
+    zatanči   jako na vodě loď,
+    Em     G         D           Em
+    zatanči  jako to slunce mezi pomeranči,
+    Em      G    D              Em
+    zatanči,   a pak ke mně pojď.
 
 
 [Fingerstyle]

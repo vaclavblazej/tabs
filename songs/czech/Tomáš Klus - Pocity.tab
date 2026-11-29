@@ -10,6 +10,7 @@ status:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - check the intro
+    - chords in [Verse 2], [Verse 3] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://pisnicky-akordy.cz/tomas-klus/pocity
 media:
@@ -30,9 +31,13 @@ media:
     tak neříkej, neříkej, neříkej mi nic.
 
 [Verse 2]
+    C          G Am            F
     Stala ses do noci z ničeho nic moje platonická láska
+    C                                    G    Am             F
     unaven, bezmocný, usínám vedle Tebe, něco ve mně praská.
+    C                 G         Am               F
     A ranní probuzení a slova o štěstí, neboj se to nic není
+    C        G          Am        F       Fadd9
     Pohled a okouzlení, a prázdný náměstí na znamení.
 
 [Chorus]
@@ -47,11 +52,31 @@ media:
 
 
 [Verse 3]
+    C                 G Am           F
     Jsi anděl, netušíš. Anděl, co ze strachu mu utrhali křídla.
+    C                    G      Am           F
     A až to ucítíš, zkus kašlat na pravidla.
+    C           G             Am          F
     Říkej si o mně, co chceš. Já jsem byl odjakživa blázen.
+    C         G         Am       F  Fadd9
     Nevím, co nechápeš, ale vrať se na zem.
 
 [repeat Chorus]
+                C    G           Am           F
+    Jenže ty neslyšíš, jenže ty neposloucháš,
+             C        G         Am           F
+    snad ani nevidíš, nebo spíš nechceš vidět
+              C       G         Am              F
+    a druhejm závidíš a v očích kapky slaný vody
+                C      G    Am       F
+    zkus změnu, uvidíš. Pak vítej do svobody
 
 [repeat Verse 1]
+    C                 G Am                     F
+    Z posledních pocitů poskládám ještě jednou úžasnou chvíli
+    C                 G   Am            F
+    Je to tím, že jsi tu, možná tím, že kdysi jsme byli Ty a
+    C           G             Am              F
+    Já my dva, dvě nahý těla, tak neříkej, že jinak si to chtěla,
+    C            G        Am         F    Fadd9
+    tak neříkej, neříkej, neříkej mi nic.

@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2], [Verse 3] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://pisnicky-akordy.cz/waldemar-matuska/slavici-z-madridu
 ---
@@ -40,17 +41,41 @@ source:
     zpívat si s nima a pít.
 
 [Verse 2]
+     Am                  E             Am
     Ženy jsou krásný a cudný, mnohá se ve mně zhlídla,
+                  E                          Am
     oči jako dvě studny, vlasy jak havraní křídla,
+                           E                            Am
     dobře vím, co znamená pád do nástrah dívčího klína,
+                         E                        Am
     někdo má pletky rád, já si dám sklenici vína.
 
 [repeat Chorus]
+     Dm               Am
+    Žízeň je veliká, život mi utíká,
+     E                   Am
+    nechte mě příjemně snít,
+     Dm                Am
+    ve stínu pod fíky poslouchat slavíky,
+      E                 Am
+    zpívat si s nima a pít.
 
 [Verse 3]
+     Am               E                Am
     Nebe je modrý a zlatý, ženy krásný a cudný,
+                             E                   Am
     mantily, sváteční šaty, oči jako dvě studny,
+                              E                                Am
     zmoudřel jsem stranou od lidí, jsem jak ta zahrada stinná,
+                      E                         Am
     kdo chce, ať mi závidí, já si dám sklenici vína.
 
 [repeat Chorus]
+     Dm               Am
+    Žízeň je veliká, život mi utíká,
+     E                   Am
+    nechte mě příjemně snít,
+     Dm                Am
+    ve stínu pod fíky poslouchat slavíky,
+      E                 Am
+    zpívat si s nima a pít.

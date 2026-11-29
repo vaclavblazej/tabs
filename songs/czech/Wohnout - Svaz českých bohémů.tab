@@ -11,6 +11,8 @@ status:
     - review the whole tab against the recording
     - "[Intro] and [Picking]: rewrite the picking (Czech string letters e/h/g/d with fret numbers) as ASCII tab"
     - check the section names (verses are named by the stanza layout of the source)
+    - add chords above the lyrics of [Intro], [Verse 1], [Verse 2], [Verse 3], [Verse 4], [Verse 5], [Outro] (no chords written there; put "-" on the chord line where no chords play)
+    - add chords above the lyric lines without a chord line in [Chorus], 1st [repeat Chorus], 2nd [repeat Chorus] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/wohnout/svaz-ceskych-bohemu
 ---
@@ -49,7 +51,22 @@ source:
     svaz českejch bohémů... 
 
 [repeat Chorus]
-[repeat Picking]
+    G                     Dm                      Am
+    Vracím se domů nad ránem, kvalitním vínem omámen, 
+                           F            C                  G
+    z přímek se stávaj zatáčky, točí se svět, jsem na sračky. 
+    Vedle mě zvrací princezna, nastavím dlaň a požehnám, 
+    pro všechny jasný poselství - tomu se říká přátelství. 
+
+[repeat Picking] G Dm Am F C  
+    brnkání:         h15,15,15,15,15,13,15,13,15, e13
+                     h15,15,15,15,15,13,15,13,15, g14
+                     g14,14,14,14,14,12,14,12,14. h13
+                     g14,14,14,14,14,12,14,12,14. d14
+                     h15,15,15,15,15,13,15,13,15, e13
+                     h15,15,15,15,15,13,15,13     e13
+                     g14,14,14,14,14,12,14,12,14. h13
+                     g14,14,14,14,14,12,14,12,14. d14
 
 [Verse 3]
     Stačí pár večírků, společně s bohémy, 
@@ -64,7 +81,22 @@ source:
     svatýho Vyšuse. 
 
 [repeat Chorus]
-[repeat Picking]
+    G                     Dm                      Am
+    Vracím se domů nad ránem, kvalitním vínem omámen, 
+                           F            C                  G
+    z přímek se stávaj zatáčky, točí se svět, jsem na sračky. 
+    Vedle mě zvrací princezna, nastavím dlaň a požehnám, 
+    pro všechny jasný poselství - tomu se říká přátelství. 
+
+[repeat Picking] G Dm Am F C  
+    brnkání:         h15,15,15,15,15,13,15,13,15, e13
+                     h15,15,15,15,15,13,15,13,15, g14
+                     g14,14,14,14,14,12,14,12,14. h13
+                     g14,14,14,14,14,12,14,12,14. d14
+                     h15,15,15,15,15,13,15,13,15, e13
+                     h15,15,15,15,15,13,15,13     e13
+                     g14,14,14,14,14,12,14,12,14. h13
+                     g14,14,14,14,14,12,14,12,14. d14
 
 [Verse 5]  (lehce)
     Svět zrychluje svý otáčky, sousedka peče koláčky. 

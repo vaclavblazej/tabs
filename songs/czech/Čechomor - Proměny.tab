@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2 - male], [Verse 3 - female], [Verse 4 - male], [Verse 5 - female], [Verse 6 - male], [Verse 7 - female], [Verse 8 - male], [Verse 9 - female], [Verse 10 - male] copied automatically from [Verse 1 - female] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyrics of [both] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/cechomor/promeny
 ---
@@ -22,50 +24,77 @@ source:
     A já tvoja ne bu  du ani jednu hodinu
 
 [Verse 2 - male]
+    Am                   G,           C,
     Copak sobě myslíš má milá panenko
+    C           E,        Am,
     vždyť ty si to moje rozmilé srdénko
+    Am.     G' C'   G. C,   Dm,   E, Am,
     A ty musíš býti má lebo mi tě Pán Bůh dá
 
 [Verse 3 - female]
+    Am             G,             C,
     A já sa udělám malú veverečkú
+    C              E,      Am,
     a uskočím tobě z dubu na jedličku
+    Am.             G' C'  G.    C,     Dm, E, Am,
     Přece tvoja nebudu ani jednu hodinu
 
 [Verse 4 - male]
+    Am               G,             C,
     A já chovám doma takú sekérečku
+    C              E,        Am,
     ona mi podetne dúbek i jedličku
+    Am.     G' C'   G. C,   Dm,   E, Am,
     A ty musíš býti má lebo mi tě Pán Bůh dá
 
 [Verse 5 - female]
+    Am             G,       C,
     A já sa udělám tú malú rybičkú
+    C       E,           Am,
     a já ti uplynu preč po Dunajíčku
+    Am.             G' C'  G.    C,     Dm, E, Am,
     Přece tvoja nebudu ani jednu hodinu
 
 [Verse 6 - male]
+    Am               G,            C,
     A já chovám doma takovú udičku
+    C        E,               Am,
     co na ni ulovím kdejakú rybičku
+    Am.     G' C'    G. C,   Dm,   E, Am,
     A ty přece budeš má lebo mi tě Pán Bůh dá
 
 [Solo] Am Am F C F C G G  [2x]
 
 [Verse 7 - female]
+    Am             G,         C,
     A já sa udělám tú velikú vranú
+    C       E,          Am,
     a já ti uletím na uherskú stranu
+    Am.             G' C'  G.    C,     Dm, E, Am,
     Přece tvoja nebudu ani jednu hodinu
 
 [Verse 8 - male]
+    Am               G,              C,
     A já chovám doma starodávnú kušu
+    C               E,              Am,
     co ona vystřelí všeckým vranám dušu
+    Am.     G' C'   G. C,   Dm,   E, Am,
     A ty musíš býti má lebo mi tě Pán Bůh dá
 
 [Verse 9 - female]
+    Am             G,            C,
     A já sa udělám hvězdičkú na nebi
+    C         E,             Am,
     a já budu lidem svítiti na zemi
+    Am.             G' C'  G.    C,     Dm, E, Am,
     Přece tvoja nebudu ani jednu hodinu
 
 [Verse 10 - male]
+    Am         G,           C,
     A sú u nás doma takoví hvězdáři
+    C                       E,      Am,
     co vypočítajú hvězdičky na nebi
+    Am.     G' C'   G. C,   Dm,   E, Am,
     A ty musíš býti má lebo mi tě Pán Bůh dá
 [both]
     A ty musíš býti má lebo mi tě Pán Bůh dá

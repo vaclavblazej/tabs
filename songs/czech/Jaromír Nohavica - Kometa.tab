@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyric lines without a chord line in 1st [Verse] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/jarek-nohavica/kometa
 media:

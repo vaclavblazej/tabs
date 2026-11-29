@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2], [Verse 3], [Verse 4], [Verse 5] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyrics of [Verse 6] (no chords written there; put "-" on the chord line where no chords play)
 ---
 
 [Verse 1]
@@ -23,28 +25,48 @@ status:
     Am             E   Am   E
     jak ti vsichni dokola,
 [Verse 2]
+    Am                     C
     Zavřeli me do kasáren,
+    G            C
     začali me učiti
+    Dm              Am
     jak mám správný voják býti
+    E                 F   G  C  G
     a svou zemi chráni-ti ti ti ti,
+    Am          E    Am    E
     a svou zemi chrániti.
 [Verse 3]
+    Am                    C
     Na pokoji po veče-rce
+    G        C
     ke zdi jsem se přitulil.
+    Dm               Am
     Vzpomněl jsem si na svou mi-lou
+    E                    F  G   C   G
     krásně jsem si zabu-lil lil lil lil,
+    Am             E    Am   E
     krásně jsem si zabulil.
 [Verse 4]
+    Am                    C
     Když přijela po půl ro-ce,
+    G           C
     měl jsem zrovna zápal plic,
+    Dm             Am
     po chodbě furt někdo cho-dil,
+    E               F G   C   G
     tak nebylo z toho nic nic nic nic,
+    Am           E Am  E
     tak nebylo z toho nic.
 [Verse 5]
+    Am                        C
     Major nosí velkou hvězdu,
+    G            C
     před branou ho potkala.
+    Dm         Am
     Řek jí, že ma zrovna volný kvartýr
+    E                   F  G  C  G
     Tak se sbalit necha-la la la la,
+    Am            E    Am   E
     Tak se sbalit nechala.
 [Verse 6]
     Co je komu do vojáka,

@@ -9,6 +9,7 @@ status:
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyric lines without a chord line in [Verse] (put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/billy_boyd/edge_of_night_chords_1414069
 media:

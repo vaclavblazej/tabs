@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "[repeat Verse]: label chords \"C#m  E A B  [4x]\" from the repeat and the chord lines copied from [Verse] both apply; keep one"
 source:
   - url: https://pisnicky-akordy.cz/krystof/zeny
   - url: https://tabs.ultimate-guitar.com/tab/4956133
@@ -35,6 +36,14 @@ media:
 [Solo]  E B F#m A  [2x]
 
 [repeat Verse]  C#m  E A B  [4x]
+    C#m        E                 A              B           C#m
+     Se spánky  z břidlicových střech,  se zády rtutě  na oknech,
+         E                A            B                   C#m
+    páry z broušenýho skla,  se stehny váhy, (mě)tě každěj zná,
+              E              A       B                C#m
+    tě každěj zná, tě každěj zná,  a když (mě)tě ochutná,
+    E  A        B
+        vím že, víš že.
 
 [Chorus]
     E      B          F#m    A

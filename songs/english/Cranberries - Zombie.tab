@@ -10,6 +10,7 @@ status:
     - missing solo
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of [Verse 1], 1st [Pre-chorus], 1st [Chorus], [Verse 2], 2nd [Pre-chorus], 2nd [Chorus] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/the-cranberries/zombie-tabs-38148
 media:

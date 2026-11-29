@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of 1st [Verse], 2nd [Verse], 3rd [Verse], 4th [Verse], 5th [Verse] (no chords written there; put "-" on the chord line where no chords play)
 media:
   - url: https://www.youtube.com/watch?v=HeBOZ_eXHtY
     content: tutorial

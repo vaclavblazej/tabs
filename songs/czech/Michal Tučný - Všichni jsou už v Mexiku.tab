@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of [Verse 2], [Verse 3], [Verse 4] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/michal-tucny/vsichni-jsou-uz-v-mexiku
 ---
@@ -41,6 +42,10 @@ source:
     už se asi nosí někde v Mexiku.
 
 [repeat Chorus]
+     D                         A
+    Všichni jsou už v Mexiku, Buenos Dias já taky jdu,
+     Bm.                       E.     A.          A7.
+    aspoň si poslechnu pěknou muziku, co se hraje v Mexiku.
 
 [Verse 3]
     Kde je můj pes, co mě hlídat měl,
@@ -54,6 +59,10 @@ source:
     a už jsou někde dole v Mexiku.
 
 [repeat Chorus]
+     D                         A
+    Všichni jsou už v Mexiku, Buenos Dias já taky jdu,
+     Bm.                       E.     A.          A7.
+    aspoň si poslechnu pěknou muziku, co se hraje v Mexiku.
 
 [Verse 4]
     Kam šel barman, teď tu stál
@@ -67,3 +76,7 @@ source:
     asi jsem měl bejt už taky v Mexiku.
 
 [repeat Chorus]
+     D                         A
+    Všichni jsou už v Mexiku, Buenos Dias já taky jdu,
+     Bm.                       E.     A.          A7.
+    aspoň si poslechnu pěknou muziku, co se hraje v Mexiku.

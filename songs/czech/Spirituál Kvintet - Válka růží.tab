@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2], [Verse 3], [Verse 4] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://www.youtube.com/watch?v=rSSdewM6oY4
 ---
@@ -26,23 +27,35 @@ source:
     je válka růží, derry, derry, derry down-a-down.
 
 [Verse 2]
+             Dm        G            Dm                     A
     Nečekej soucit od rváče, derry down, hej, down-a-down,
+          Dm        Gm             Dm  A
     kdo zabíjí ten nepláče, derry down,
+        F          C.  A.     Dm          Bb.    A.
     na těle mrtvé krajiny se mečem píšou dějiny,
+              Dm    Gm            A       Dm
     je válka růží, derry, derry, derry down, a-down.
 
 [Verse 3]
+         Dm           G              Dm                     A
     Dva erby, dvojí korouhev, derry down, hej, down-a-down,
+         Dm        Gm          Dm  A
     dva rody živí jeden hněv, derry down,
+         F         C. A.      Dm       Bb. A.
     kdo změří, kam se nahnul trůn, zda k Yorkům nebo k Lancastrům,
+              Dm    Gm            A       Dm
     je válka růží, derry, derry, derry down, a-down.
 
 [Solo] Dm G Dm A Dm G Dm A
 
 [Verse 4]
+         Dm           G              Dm                     A
     Dva erby, dvojí korouhev, derry down, hej, down-a-down,
+          Dm         Gm          Dm  A
     však hlína pije jednu krev, derry down,
+        F      C. A.          Dm          Bb.   A.
     ať ten či druhý přežije, vždy nejvíc ztratí Anglie,   [pause]
+              Dm    Gm            A       Dm
     je válka růží, derry, derry, derry down, a-down.
 
 

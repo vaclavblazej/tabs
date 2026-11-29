@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of [Verse 2] (no chords written there; put "-" on the chord line where no chords play)
+    - add chords above the lyric lines without a chord line in [Verse 1], [Bridge] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/mig-21/chci-ti-rict
 ---
@@ -44,8 +46,20 @@ source:
     Nechce se z objetí, když je poslední
 
 [repeat pre-Chorus]
-[repeat Chorus]
+           Dm.           C.           Gm
+    Chystá se prej konec světa, tramtadá
+    Gm                    Bb7
+    mě jen jedna věta napadá (pojď s tim ven!)
 
+[repeat Chorus]
+    F.               C.             Gm
+    Chci ti říct, že mám tě rád, že miluju tě jako blázen
+    F.             C.          Gm
+    Chci si nechat tetovat jen jméno tvé, chci vypít bazén
+    F.           C.           Gm
+    vody, kterou plavala jsi, zasadit si tvoje vlasy,
+    F.           C.           Gm                     Bb7
+    rozfoukat je do ulic chci ti říct, že rád tě mám víc
 +   F  C  Gm  [4x]
 
 [Bridge]
@@ -57,6 +71,13 @@ source:
     Mít tak promyšlenej plán, ale nemám ho, nemám ho, nemám (a tak!)
 
 [repeat Chorus]
-
+    F.               C.             Gm
+    Chci ti říct, že mám tě rád, že miluju tě jako blázen
+    F.             C.          Gm
+    Chci si nechat tetovat jen jméno tvé, chci vypít bazén
+    F.           C.           Gm
+    vody, kterou plavala jsi, zasadit si tvoje vlasy,
+    F.           C.           Gm                     Bb7
+    rozfoukat je do ulic chci ti říct, že rád tě mám víc
 +   F  C  Gm  [4x]
 +   F

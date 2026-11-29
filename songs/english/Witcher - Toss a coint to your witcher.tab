@@ -10,6 +10,8 @@ status:
     - missing some chords
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of 2nd [Verse] (no chords written there; put "-" on the chord line where no chords play)
+    - add chords above the lyric lines without a chord line in 1st [Verse], 1st [Chorus], [repeat Chorus] (put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/misc-television/the-witcher-toss-a-coin-to-your-witcher-chords-2935904
     used: [chords]
@@ -86,6 +88,18 @@ media:
     Now pour him some ale
 
 [repeat Chorus]  [3x]
+    Em        B            G
+      Toss a coin to your Witcher
+    A            Em
+    O’ Valley of Plenty
+      Em         Em
+    O’ Valley of Plenty
+    O’
+
+    Em       B            G
+      Toss a coin to Your Witcher
+       A         Bsus4    B
+    O’ Valley of Plenty
 
 
 [Fingerstyle]

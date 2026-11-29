@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of 2nd [Verse], 2nd [Chorus] (no chords written there; put "-" on the chord line where no chords play)
+    - add chords above the lyric lines without a chord line in 1st [Chorus], [repeat Chorus] (put "-" on the chord line where no chords play)
 ---
 
 [Chorus]
@@ -38,6 +40,20 @@ status:
     nabídne los stírací ať uklidní se hazardem
 
 [repeat Chorus]
+    G          D
+    Rád chodím na poštu,
+    C              G
+    nejsem tam jen do počtu
+    C                 G
+    jsem tam důležitý člen 
+    Am             D
+    fronty která trčí ven
+
+    vždy když se cítím sám,
+    rád na poštu zavítám
+    tam je tolik lidí, že
+    Am             D   G
+    pohnout se mám potíže
 
 [Verse]
     proč je vždy jen jedna z pěti přepážek otevřená

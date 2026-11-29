@@ -9,6 +9,8 @@ status:
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 3] copied automatically from [Verse 2] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyrics of [Outro] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://www.youtube.com/watch?v=DkLmj4-t34U
     note: video
@@ -33,7 +35,10 @@ media:
     Little darling, it's been a long cold lonely winter
     Little darling, it feels like years since it's been here
 
-[repeat Chorus]
+[repeat Chorus] D G E7 D
+    Here comes the sun, doo da doo doo
+    Here comes the sun, and I say
+    It's all right
 
 [Break 1]
 
@@ -41,7 +46,10 @@ media:
     Little darling, the smile's returning to their faces
     Little darling, it seems like years since it's been here
 
-[repeat Chorus]
+[repeat Chorus] D G E7 D
+    Here comes the sun, doo da doo doo
+    Here comes the sun, and I say
+    It's all right
 
 [Break 2]
 
@@ -53,11 +61,14 @@ media:
     Sun, sun, sun, here it comes
     Sun, sun, sun, here it comes
 
-[Verse 3]
+[Verse 3] D D G A7
     Little darling, I feel that ice is slowly melting
     Little darling, it seems like years since it's been clear
 
-[repeat Chorus]
+[repeat Chorus] D G E7 D
+    Here comes the sun, doo da doo doo
+    Here comes the sun, and I say
+    It's all right
 
 [Outro]
     Here comes the sun, doo da doo doo

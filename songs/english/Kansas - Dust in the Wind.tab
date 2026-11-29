@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of 1st [Verse 1], 1st [Chorus], 1st [Verse 2], 2nd [Chorus], 1st [Verse 3], 3rd [Chorus] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://assos.utc.fr/acoustic/partitions/tablatures/kansas-dust_in_the_wind.pdf
 media:

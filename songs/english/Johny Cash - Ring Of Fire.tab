@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyrics of [Outro] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/johnny-cash/ring-of-fire
 media:
@@ -41,17 +43,46 @@ media:
    G'   D7/A'   G.
     The ring of fire  [2x]
 
-[repeat Intro]
+[repeat Intro]  G G C G G G G  [4x]
 [repeat Chorus]
+    D7            C.              G.
+    I fell into a burning ring of fire
+           D7                 C.          G.
+    I went down, down, down   and the flames went higher.
+           G
+    And it burns, burns, burns
+   G'   D7/A'   G.
+    The ring of fire  [2x]
 
 [Verse 2]
+    G,           C'   G.  C' G
     The taste of Love is sweet
+                G,        C'   G. C' G
     When hearts like ours meet
+    G,     C'  G.  C' G
     I fell for you like a child
+    G.               D7        G
     Oh, but the fire went wild
 
 [repeat Chorus]
+    D7            C.              G.
+    I fell into a burning ring of fire
+           D7                 C.          G.
+    I went down, down, down   and the flames went higher.
+           G
+    And it burns, burns, burns
+   G'   D7/A'   G.
+    The ring of fire  [2x]
+
 [repeat Chorus]
+    D7            C.              G.
+    I fell into a burning ring of fire
+           D7                 C.          G.
+    I went down, down, down   and the flames went higher.
+           G
+    And it burns, burns, burns
+   G'   D7/A'   G.
+    The ring of fire  [2x]
 
 [Outro]
     And it burns, burns, burns

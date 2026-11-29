@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of [Verse male], [Verse female], [Verse] (no chords written there; put "-" on the chord line where no chords play)
 ---
 
 [Chords]

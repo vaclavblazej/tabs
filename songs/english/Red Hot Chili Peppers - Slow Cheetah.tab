@@ -9,6 +9,7 @@ status:
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in 2nd [Verse], 3rd [Verse], 4th [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/slow-cheetah-tabs-368421
 media:
@@ -29,7 +30,7 @@ media:
 
 [Melody]
 
-[Verse]
+[Verse]  Em G Asus2 C
     It's so bad it's got to be good
     Mysterious girl misunderstood
     Dressed like a wedding cake
@@ -45,7 +46,7 @@ media:
     Slow cheetah come  it's so euphoric
     No matter what they say
 
-[Verse]
+[Verse]  Em G Asus2 C
     I know a girl  she worked in a store
     She knew not what  her life was for
     She barely knew her name
@@ -54,9 +55,14 @@ media:
     As happy as the  girl in the magazine
     She bought it with her pay
 
-[repeat Chorus]
+[repeat Chorus]  C G Asus2 Asus2
+    Slow cheetah come  before my forest
+    Looks like it's on today
 
-[Verse]
+    Slow cheetah come  it's so euphoric
+    No matter what they say
+
+[Verse]  Em G Asus2 C
     Everyone has  so much to say
     They talk talk talk  their lives away
     Don't even hesitate
@@ -67,8 +73,19 @@ media:
 
 [Instrumental]
 
-[repeat Chorus]
-[repeat Chorus]
+[repeat Chorus]  C G Asus2 Asus2
+    Slow cheetah come  before my forest
+    Looks like it's on today
+
+    Slow cheetah come  it's so euphoric
+    No matter what they say
+
+[repeat Chorus]  C G Asus2 Asus2
+    Slow cheetah come  before my forest
+    Looks like it's on today
+
+    Slow cheetah come  it's so euphoric
+    No matter what they say
 
 [weird Outro]
 

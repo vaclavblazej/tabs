@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of [Verse 2], [Verse 3] (no chords written there; put "-" on the chord line where no chords play)
+    - add chords above the lyric lines without a chord line in [Verse 1], 2nd [Chorus] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/jarek-nohavica/jdou-po-mne-jdou
 media:
@@ -53,6 +55,14 @@ media:
        Tak jsem na cestě a chudý jak veš.: ]
 
 [repeat Chorus]
+    -            D     G     D
+    Jdou po mně, jdou, jdou, jdou,
+    D         F#m    Bm       A
+    na každým rohu mají fotku mou.
+    G        D       A          Bm
+    Kdyby mě chytli, jó, byl by ring,
+    G          D          C           G     A   D  G  D -
+    tma jako v pytli je v celách Sing-Sing, jé, jé ...
 
 [Verse 3]
     Teď ve státě Utah žiju spokojen,

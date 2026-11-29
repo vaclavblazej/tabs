@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of [Verse 1], [Verse 2], 1st [Bridge], [Verse 3], [repeat Verse 1] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/eric-clapton/tears-in-heaven-tabs-16131
 media:
@@ -46,6 +47,12 @@ media:
 
 [Motive]
 [repeat Verse 1]
+    Would you know my name
+    If I saw you in heaven?
+    Would it be the same
+    If I saw you in heaven?
+    I must be strong   and carry on
+    'Cause I know  I don't belong  here in heaven
 
 [outro Motive]
 

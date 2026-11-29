@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of [Verse 4] (no chords written there; put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/eiffel-65/blue-chords-1069218
 media:
@@ -64,11 +65,37 @@ media:
     Blue are the feelings that live inside me
 
 [repeat Chorus]  [2x]
+        Gm         F         Eb        Cm
+    I'm blue da ba dee da ba daa da ba dee
+          Gm        F         Eb        Cm        Gm
+    Da ba daa da ba dee da ba daa da ba dee da ba daa
+          F         Eb        Cm
+    Da ba dee da ba daa da ba dee
+          Gm        F         Eb
+    Da ba daa da ba dee da ba daa
+
 [repeat Instrumental]
 
-[repeat Verse 2]
+[repeat Verse 2] Dm Dm Dm Bb  [8x]
+    I have a blue house with a blue window
+    Blue is the colour of all that I wear
+    Blue are the streets and all the trees are too
+    I have a girlfriend and she is so blue
+
+    Blue are the people here that walk around
+    Blue like my Corvette, it's standing outside
+    Blue are the words I say and what I think
+    Blue are the feelings that live inside me
 
 [repeat Chorus]  [2x]
+        Gm         F         Eb        Cm
+    I'm blue da ba dee da ba daa da ba dee
+          Gm        F         Eb        Cm        Gm
+    Da ba daa da ba dee da ba daa da ba dee da ba daa
+          F         Eb        Cm
+    Da ba dee da ba daa da ba dee
+          Gm        F         Eb
+    Da ba daa da ba dee da ba daa
 
 [Solo] Gm F Eb Cm  [3x]
        Gm F Eb
@@ -82,6 +109,15 @@ media:
     Cause he ain't got nobody to listen
 
 [repeat Chorus]  [2x]
+        Gm         F         Eb        Cm
+    I'm blue da ba dee da ba daa da ba dee
+          Gm        F         Eb        Cm        Gm
+    Da ba daa da ba dee da ba daa da ba dee da ba daa
+          F         Eb        Cm
+    Da ba dee da ba daa da ba dee
+          Gm        F         Eb
+    Da ba daa da ba dee da ba daa
+
 [repeat Instrumental]
 
 

@@ -11,6 +11,7 @@ status:
     - review the whole tab against the recording
     - check the lowercase chord g in the last line (D7 g)
     - check G4 in Verse 1, it probably means Gsus4
+    - add chords above the lyric lines without a chord line in [Verse 1] (put "-" on the chord line where no chords play)
 source:
   - url: https://pisnicky-akordy.cz/vaclav-neckar/znam-jednu-starou-zahradu
 media:

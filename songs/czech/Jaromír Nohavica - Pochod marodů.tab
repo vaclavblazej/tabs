@@ -9,6 +9,8 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - chords in [Verse 2], [Verse 3], [Verse 4] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+    - chords in 2nd [Chorus] copied automatically from 1st [Chorus] (same number of lines, placed by word position); check them against the recording
 source:
   - url: https://pisnicky-akordy.cz/jarek-nohavica/pochod-marodu
 media:
@@ -31,9 +33,13 @@ media:
     my jsme kámoši řidičů sanitek, -tek, -tek.
 
 [Verse 2]
+      Am Am Am         C      G    F        Am      Am
     Měli jsme ledviny, ale už jsou nadranc, -dranc, -dranc,
+      Am    Am      Am                C      G      F Am Am
     i tělní dutiny už ztratily glanc, glanc, glanc,
+    Dm        F    Am      Dm     F E7
     u srdce divný zvuk, co je to, nemám šajn,
+    Am    Am   Am    C   G    F     Am  Am
     je to vlastně fuk, žijem fajn, žijem fajn, fajn, fajn.
 
 [Chorus]
@@ -51,21 +57,35 @@ media:
     žijem vesele, juchuchuchuchu!
 
 [Verse 3]
+     Am Am Am    C           G        F    Am   Am
     Už kolem nás chodí pepka mrtvice, -ce, -ce,
+        Am     Am       Am            C    G    F Am Am
     tak pozor, marodi, je zlá velice, -ce, -ce,
+      Dm        F   Am   Dm          F E7
     zná naše adresy a je to čiperka,
+    Am         Am Am   C   G  F       Am   Am
     koho chce, najde si, ten natáhne perka, -rka, -rka.
 
 [Verse 4]
+      Am  Am Am        C            G    F    Am Am
     Zítra nás odvezou, bude veselo, -lo, -lo,
+           Am      Am   Am            C    G F Am Am
     medici vylezou na naše tělo, -lo, -lo,
+       Dm        F   Am      Dm         F E7
     budou nám řezati ty naše vnitřnosti
+    Am       Am   Am  C   G    F       Am  Am
     a přitom zpívati ze samé radosti, -sti, -sti.
 
 [Chorus]
+    Am       C        G         C
     Zpívati: cirhóza, trombóza, dávivý kašel,
+    Dm      Am         E          Am
     tuberkulóza, hele, já jsem to našel!
+    Am       C         G        C
     Neuróza, skleróza, křivičná záda,
+    Dm     Am       E       Am
     paradentóza, no to je paráda!
+         Dm         Am      G          C
     Byli slabí na těle, ale silní na duchu,
+      Dm       Am E Am
     žili vesele, než měli poruchu.

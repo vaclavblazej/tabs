@@ -9,6 +9,8 @@ status:
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - add chords above the lyrics of [Verse 1], 2nd [Chorus], [Verse 3], [repeat Chorus] (no chords written there; put "-" on the chord line where no chords play)
+    - add chords above the lyric lines without a chord line in 1st [Chorus], [Verse 2], [Outro] (put "-" on the chord line where no chords play)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/jason-mraz/im-yours-chords-373896
 media:
@@ -103,6 +105,20 @@ media:
     Our name is our virtue
 
 [repeat Chorus] no chords
+       |           |
+    So I won't hesitate
+                |
+    No more, no more
+              |
+    It cannot wait, I'm sure
+               |             |
+    There's no need to complicate
+                |
+    Our time is short
+                |
+    This is our fate,
+             |
+    I'm yours
 
 [Outro]
     But I won't hesitate

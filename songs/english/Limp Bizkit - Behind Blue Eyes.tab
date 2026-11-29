@@ -10,6 +10,8 @@ status:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - check the chord Cad2 (probably Cadd2 or Cadd9)
+    - add chords above the lyrics of [Verse 4 (end)] (no chords written there; put "-" on the chord line where no chords play)
+    - add chords above the lyric lines without a chord line in [Verse 1], [Verse 2] (put "-" on the chord line where no chords play)
 notes:
   - Inspired by tabs by Brandon B. (ronicskater06@yahoo.com)
 ---
@@ -54,6 +56,14 @@ notes:
     Can show through
 
 [repeat Chorus]
+             C.D.                  G
+    But my dre-ams they aren't as empty
+           C.        D.       E5  [throw in Esus4]
+    As my conscience seems to be
+            Bm            C
+    i have hours, only lonely
+                D                       A
+    My love is vengeance  that's never free
 
 [Verse 3]  Em G D D  C C A A
     No one knows what it's like
@@ -67,6 +77,14 @@ notes:
     I'm not telling lies
 
 [repeat Chorus]
+             C.D.                  G
+    But my dre-ams they aren't as empty
+           C.        D.       E5  [throw in Esus4]
+    As my conscience seems to be
+            Bm            C
+    i have hours, only lonely
+                D                       A
+    My love is vengeance  that's never free
 
 [Verse 4 (end)]
     No one knows what it's like

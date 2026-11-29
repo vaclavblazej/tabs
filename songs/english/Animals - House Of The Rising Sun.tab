@@ -10,6 +10,8 @@ status:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "[Verse] first line: chords look about 2 columns left of the syllables; check against the recording"
+    - add chords above the lyrics of 2nd [Verse], [alternative] (no chords written there; put "-" on the chord line where no chords play)
+    - add chords above the lyric lines without a chord line in 1st [Verse] (put "-" on the chord line where no chords play)
 media:
   - url: https://www.youtube.com/watch?v=4-43lLKaqBQ
     type: video
