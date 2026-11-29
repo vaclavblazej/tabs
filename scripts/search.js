@@ -10,7 +10,7 @@
 
   // case- and diacritics-insensitive: "Tři kříže" -> "tri krize"
   function fold(text) {
-    return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   }
 
   var items = Array.prototype.map.call(list.children, function (li) {
