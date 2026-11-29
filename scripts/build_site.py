@@ -26,6 +26,7 @@ REPO_URL = 'https://github.com/vaclavblazej/tabs'
 CONVERT = ROOT / 'scripts' / 'code' / 'convert.py'
 SCRIPTS = ROOT / 'scripts'
 SONG_SCRIPTS = ('transpose.js', 'textsize.js')
+LIST_SCRIPTS = ('search.js',)
 MARKER = '.build_site'
 
 CATEGORIES = [
@@ -68,8 +69,13 @@ pre { overflow-x: auto; font-size: .875rem; }
 pre.tab { line-height: 1.4; font-size: calc(clamp(10px, 100cqi / (var(--cols) + 1) / .61, .95rem) * var(--text-size, 1)); }
 table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 th, td { border: 1px solid var(--border); padding: .25rem .5rem; text-align: left; vertical-align: top; }
-ul.songs { list-style: none; padding: 0; }
+ul.songs, ul.categories { list-style: none; padding: 0; }
 ul.songs a { display: block; padding: .4rem 0; }
+ul.categories { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+ul.categories a { display: inline-block; padding: .4rem 0; }
+.search { position: sticky; top: 0; padding: .5rem 0; background: var(--bg); }
+.search input { box-sizing: border-box; width: 100%; max-width: 30rem; font: inherit; padding: .6rem .75rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--bg); color: var(--fg); }
+.count, .empty { color: var(--muted); margin: .25rem 0; }
 .same-as { margin-top: 0; }
 .song-head { margin-bottom: 1.5rem; font-size: .95rem; }
 .song-head ul { margin: 0; padding-left: 1.25rem; }
@@ -120,6 +126,18 @@ def link_list(items, cls=''):
     lis = '\n'.join(f'<li><a href="{href}">{escape(label)}</a></li>' for href, label in items)
     attr = f' class="{cls}"' if cls else ''
     return f'<ul{attr}>\n{lis}\n</ul>'
+
+
+def song_list(items):
+    """The song links with a search box that search.js shows and uses to filter them."""
+    items = list(items)
+    count = f'{len(items)} song' + ('' if len(items) == 1 else 's')
+    return f"""<form class="search" role="search" hidden>
+<input type="search" placeholder="Search title or artist" aria-label="Search songs by title or artist" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" enterkeyhint="go">
+</form>
+<p class="count" aria-live="polite">{count}</p>
+{link_list(items, 'songs')}
+<p class="empty" hidden>No song matches the search.</p>"""
 
 
 def fit_tabs(fragment):
@@ -190,28 +208,27 @@ def build_songs(out):
 
 def build_lists(out, songs):
     for slug, _, label in CATEGORIES:
-        body = f'<h1>{escape(label)}</h1>\n' + link_list(
-            ((quote(stem) + '.html', stem) for stem in songs[slug]), 'songs')
-        (out / slug / 'index.html').write_text(page(label, body, 1), encoding='utf-8')
+        body = f'<h1>{escape(label)}</h1>\n' + song_list((quote(stem) + '.html', stem) for stem in songs[slug])
+        (out / slug / 'index.html').write_text(page(label, body, 1, LIST_SCRIPTS), encoding='utf-8')
 
     everything = sorted(((slug, stem) for slug in songs for stem in songs[slug]),
                         key=lambda s: sort_key(s[1]))
-    body = '<h1>All songs</h1>\n' + link_list(((song_href(slug, stem), stem) for slug, stem in everything), 'songs')
-    (out / 'all.html').write_text(page('All songs', body, 0), encoding='utf-8')
+    all_songs = song_list((song_href(slug, stem), stem) for slug, stem in everything)
+    (out / 'all.html').write_text(page('All songs', '<h1>All songs</h1>\n' + all_songs, 0, LIST_SCRIPTS),
+                                  encoding='utf-8')
 
-    categories = link_list((f'{slug}/index.html', f'{label} ({len(songs[slug])})')
-                           for slug, _, label in CATEGORIES)
+    categories = link_list(((f'{slug}/index.html', f'{label} ({len(songs[slug])})')
+                            for slug, _, label in CATEGORIES), 'categories')
     body = f"""<h1>Tabs</h1>
 <p>Guitar chords, lyrics and melodies.</p>
-<h2>Songs</h2>
 {categories}
-<p><a href="all.html">All songs</a></p>
+{all_songs}
 <h2>Documentation</h2>
 <p><a href="docs/index.html">Tab format and header reference</a></p>
 <h2>Source</h2>
 <p>The tabs and this website are maintained in the <a href="{REPO_URL}">GitHub repository</a>.</p>
 """
-    (out / 'index.html').write_text(page('Tabs', body, 0), encoding='utf-8')
+    (out / 'index.html').write_text(page('Tabs', body, 0, LIST_SCRIPTS), encoding='utf-8')
 
 
 def build_docs(out):
@@ -241,7 +258,7 @@ def main(argv):
     out = Path(argv[0]).resolve() if argv else ROOT / '_site'
     prepare(out)
     songs = build_songs(out)
-    for name in SONG_SCRIPTS:
+    for name in SONG_SCRIPTS + LIST_SCRIPTS:
         shutil.copy(SCRIPTS / name, out / name)
     build_lists(out, songs)
     build_docs(out)
