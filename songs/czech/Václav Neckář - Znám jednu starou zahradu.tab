@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check the lowercase chord g in the last line (D7 g)
 source:
   - url: https://pisnicky-akordy.cz/vaclav-neckar/znam-jednu-starou-zahradu
 media:
@@ -21,17 +22,17 @@ notes:
 [Verse 1]
          A
     Znám jednu starou zahradu,
-        Emi
+        Em
     kde hedvábná je tráva,
        A
     Má vrátka na pět západů
-      Emi
+      Em
     a mně se o ní zdává.
         D
     Tam žije krásná princezna,
        G  G4  G   D
     má opá  lenou pleť.
-        Hmi     E      G   G7
+        Bm      E      G   G7
     Jen já vím, jak je líbezná,
         C          D
     tak neblázni a seď.
@@ -40,9 +41,9 @@ notes:
     Ná, ná, na-na-na-ná,
     G7              C
     na-na-na-ná, na-ná, ná.
-    B
+    Bb
     Ná, ná, na-na-na-ná,
-                    Es
+                    Eb
     na-na-na-ná, na-ná, ná.
     G
     Ná, ná, na-na-na-ná,
@@ -59,7 +60,7 @@ notes:
     a zpívej, to co já.
 
     Ná, ná...
-        C     Cmaj7 Ami
+        C     Cmaj7 Am
     a-a-a-a-a-a-a-a-á
     D7 g
     a -á.
