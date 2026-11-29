@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "[Chorus alt end]: check the chords of the last line (the source wrote it as \"... tak kopni do tý bedny.\" with A and D)"
 media:
   - url: https://www.youtube.com/watch?v=bDSNVdsHbqA
     type: audio
@@ -85,6 +86,12 @@ notes:
     Am            C       Am.    E.  A A A A
     má to smutnej konec a whisky ani lok.
 
-[repeat Chorus alt end]
-           A                   D
-    ... tak kopni do tý bedny.
+[Chorus alt end]
+        A          D         E           A
+    Tak kopni do tý bedny, ať panstvo nečeká,
+     A                 D           E        A
+    jsou dlouhý schody do nebe a štreka daleká
+     A          D        E            A
+    do nebeskýho baru, já sucho v krku mám,
+       A                   D
+    tak kopni do tý bedny.
