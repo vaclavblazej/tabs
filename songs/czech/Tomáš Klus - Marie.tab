@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check whether B means Bb (Czech B = Bb)
 source:
   - url: https://pisnicky-akordy.cz/tomas-klus/marie
 media:
@@ -70,6 +71,6 @@ media:
     Jen prosté. Spříznění duší.
     Aniž by kdokoli. Cokoli tušil.
 
-[repeat Verse] na na na...
+[Verse]  (na na na...)
 
 [repeat Chorus]

@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "[Ending]: write out the real order of the interlaced Chorus and Verse 1 lines"
 source:
   - url: https://pisnicky-akordy.cz/divokej-bill/pocit
 media:
@@ -67,4 +68,4 @@ media:
     A ještě ti zbydou volný, ale to každej zná!
 
 [repeat Verse 1]
-[repeat interlace Chorus and Verse 1]
+[Ending]  (Chorus and Verse 1 interlaced)
