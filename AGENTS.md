@@ -84,6 +84,9 @@ reference, is built by CI on every push to `main`. Python deps:
   header block from `song_header.py`,
   category/all-song lists, and `docs/` rendered from Markdown plus the schema
   reference. Runs from any directory.
+- `transpose.js` — transpose buttons on song pages; rewrites the
+  `<span class="chord">` that `convert.py` puts around the chords of chord
+  lines and label patterns (not above ASCII tab or in `[Fingerstyle]`).
 - `preview.sh [PORT]` — builds the site with `uv` and serves it at
   http://localhost:8000/. Use it to check how the site looks before pushing.
 - `check_headers.py PATH...` — validates headers against the schema; prints
