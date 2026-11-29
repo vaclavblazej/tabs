@@ -232,7 +232,7 @@ A few files embed `|` characters inside lyric lines to mark where chord changes 
 
 Use English notation throughout: **A B C D E F G**.
 
-> **Note on H and mi:** Some files (especially Czech/Slovak) use `H` for B-natural following the German/Czech convention, `B` for B-flat, and `mi` for minor (`Ami`, `Hmi`). Convert them to English notation when touching a file: `H` → `B`, `mi` → `m` (`Ami` → `Am`, `Hmi` → `Bm`). A plain `B` in a Czech file may mean B flat. Convert it to `Bb` only when the key shows it; otherwise keep it and add a `todo` to check it.
+> **Note on H and mi:** Czech/Slovak sources use `H` for B-natural following the German/Czech convention, `B` for B-flat, and `mi` for minor (`Ami`, `Hmi`). Convert them to English notation when adding a tab: `H` → `B`, `mi` → `m` (`Ami` → `Am`, `Hmi` → `Bm`). A plain `B` in a Czech file may mean B flat. Convert it to `Bb` only when the key shows it; otherwise keep it and add a `todo` to check it.
 
 A chord rename keeps the columns of the later chords on the same line; pad with spaces:
 
@@ -425,7 +425,7 @@ E|---|--3-|----|--1-|
 
 ## Known Format Issues / Migration Notes
 
-- **`H` and `mi` notation:** All tabs use English chord names. A tab copied from a Czech source may use `H`, `B` and `mi`; convert it as described in [Root notes](#root-notes) before adding it.
+- **`H` and `mi` notation:** All tabs use English chord names (see [Root notes](#root-notes)).
 - **Build warnings:** `scripts/build_site.py` prints a warning with the file and line for:
     - a tab it cannot parse or convert (shown raw on the site);
     - an unmarked line after `[repeat X]`;

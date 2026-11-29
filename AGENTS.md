@@ -55,10 +55,10 @@ If a new category directory is added, also register it in `scripts/build_site.py
   the label line as a pattern for the whole section (`[Verse] Am G C F  [2x]`),
   never as an aligned chord line there.
 - Use English chord names (`B` = B natural, `Bb` = B flat); convert `H` to
-  `B` and `mi` to `m` (`Hmi` → `Bm`) when touching a file, padding with spaces
-  so later chords keep their columns. A plain `B` in a Czech file may mean B
-  flat: convert it to `Bb` only when the key shows it; otherwise keep it and
-  add a todo to check it.
+  `B` and `mi` to `m` (`Hmi` → `Bm`) when adding or touching a file, padding
+  with spaces so later chords keep their columns. A plain `B` in a Czech file
+  may mean B flat: convert it to `Bb` only when the key shows it; otherwise
+  keep it and add a todo to check it.
 - `?` = unknown chord, `X?` = uncertain chord, `[3x]` = repeat count (only this
   spelling, after the label or after a chord sequence:
   `[repeat Chorus]  [2x]`).
