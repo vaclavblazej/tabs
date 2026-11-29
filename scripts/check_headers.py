@@ -7,6 +7,7 @@ Prints warnings only, each with a suggested fix; always exits 0.
 """
 
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -41,6 +42,10 @@ class Checker:
         if expected and not self.has_type(value, expected):
             self.warn(path, f'should be {expected}, got {type(value).__name__} {value!r}', fix, 'bad type')
             return
+        if node.get('format') == 'uri' and not re.match(r'https?://', value):
+            self.warn(path, f'{value!r} is not a link',
+                      'write the full link starting with https:// (or http://), or move the text to "note:"',
+                      'bad url')
         if expected == 'integer' and 'minimum' in node and value < node['minimum']:
             self.warn(path, f'{value} is below {node["minimum"]}', fix, 'bad value')
         if expected == 'array':
@@ -59,9 +64,10 @@ class Checker:
             if key not in value:
                 fix = self.resolve(props.get(key, {})).get('x-fix', '')
                 self.warn(f'{prefix}{key}', f'missing{label}', fix, f'missing {key}')
-        one_of = node.get('x-require-one-of')
+        one_of = required_one_of(node)
         if one_of and not any(k in value for k in one_of):
-            self.warn(path, f'needs one of: {", ".join(one_of)}', node.get('x-fix', ''), 'missing url/note')
+            self.warn(path, f'needs one of: {", ".join(one_of)}', node.get('x-fix', ''),
+                      f'missing {"/".join(one_of)}')
         for key, item in value.items():
             if key in props:
                 self.check(item, props[key], f'{prefix}{key}')
@@ -78,6 +84,14 @@ class Checker:
             'array': isinstance(value, list),
             'object': isinstance(value, dict),
         }[expected]
+
+
+def required_one_of(node):
+    """Keys from an 'anyOf: [{required: [a]}, {required: [b]}]' rule: at least one must be present."""
+    alts = node.get('anyOf', [])
+    if alts and all(set(a) == {'required'} and len(a['required']) == 1 for a in alts):
+        return [a['required'][0] for a in alts]
+    return []
 
 
 def split_name(stem):

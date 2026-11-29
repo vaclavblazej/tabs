@@ -50,7 +50,7 @@ def cell(text):
 def describe_object(schema, node, heading, level, out, nested):
     node = resolve(schema, node)
     required = set(node.get('required', []))
-    one_of = node.get('x-require-one-of')
+    one_of = [alt['required'][0] for alt in node.get('anyOf', []) if len(alt.get('required', [])) == 1]
     out.append(f'{"#" * level} {heading}\n')
     if node.get('description'):
         out.append(node['description'] + '\n')

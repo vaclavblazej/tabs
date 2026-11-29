@@ -144,9 +144,17 @@
       "type": "object",
       "title": "Source",
       "additionalProperties": false,
-      "x-require-one-of": [
-        "url",
-        "note"
+      "anyOf": [
+        {
+          "required": [
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "note"
+          ]
+        }
       ],
       "x-fix": "give the source a \"url:\", or a \"note:\" describing it if there is no link",
       "properties": {
