@@ -24,7 +24,8 @@ import song_header
 ROOT = Path(__file__).resolve().parent.parent
 REPO_URL = 'https://github.com/vaclavblazej/tabs'
 CONVERT = ROOT / 'scripts' / 'code' / 'convert.py'
-TRANSPOSE = ROOT / 'scripts' / 'transpose.js'
+SCRIPTS = ROOT / 'scripts'
+SONG_SCRIPTS = ('transpose.js', 'textsize.js')
 MARKER = '.build_site'
 
 CATEGORIES = [
@@ -85,15 +86,15 @@ ul.songs a { display: block; padding: .4rem 0; }
 .about { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .75rem 0 0; }
 .about dt { font-weight: 600; }
 .about dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.transpose { margin: 0 0 1rem; }
-.transpose button { font: inherit; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .5rem; }
+.transpose, .textsize { display: inline-block; margin: 0 1.5rem 1rem 0; }
+.transpose button, .textsize button { font: inherit; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .5rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 """
 
 
-def page(title, body, depth, script=''):
+def page(title, body, depth, scripts=()):
     up = '../' * depth
-    script_tag = f'<script src="{up}{script}" defer></script>\n' if script else ''
+    script_tag = ''.join(f'<script src="{up}{name}" defer></script>\n' for name in scripts)
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -182,7 +183,7 @@ def build_songs(out):
             else:
                 fragment = f'<p>Could not convert this tab; showing it raw.</p>\n<pre>\n{escape(text)}</pre>'
             body = f'<h1>{escape(stem)}</h1>\n{same_as(path, pages)}{fit_tabs(fragment)}'
-            (out / slug / f'{stem}.html').write_text(page(stem, body, 1, TRANSPOSE.name), encoding='utf-8')
+            (out / slug / f'{stem}.html').write_text(page(stem, body, 1, SONG_SCRIPTS), encoding='utf-8')
     print(f'{counts["error"]} songs rendered raw, {counts["warning"]} warnings in {counts["songs"]} songs')
     return songs
 
@@ -240,7 +241,8 @@ def main(argv):
     out = Path(argv[0]).resolve() if argv else ROOT / '_site'
     prepare(out)
     songs = build_songs(out)
-    shutil.copy(TRANSPOSE, out / TRANSPOSE.name)
+    for name in SONG_SCRIPTS:
+        shutil.copy(SCRIPTS / name, out / name)
     build_lists(out, songs)
     build_docs(out)
     print(f'built {sum(map(len, songs.values()))} songs and {len(DOCS)} docs into {out}')
