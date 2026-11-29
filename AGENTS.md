@@ -82,7 +82,8 @@ reference, is built by CI on every push to `main`. Python deps:
   per song via `code/convert.py` (tab on stdin → HTML fragment on stdout,
   `warning: LINE: msg` lines on stderr, exit 24 on a parse error) with the
   header block from `song_header.py`,
-  song lists (home, all songs, one per category), and `docs/` rendered from
+  song lists (home with all songs, one per category, and the
+  unlinked `all.html` kept for old links), and `docs/` rendered from
   Markdown plus the schema reference. Marks each tab `<pre>` with its longest
   line (`--cols`) so CSS shrinks the font to fit narrow screens (tabs never
   wrap). Runs from any directory.

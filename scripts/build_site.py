@@ -117,7 +117,7 @@ def page(title, body, depth, scripts=()):
 <style>{STYLE}</style>
 {script_tag}</head>
 <body>
-<nav><a href="{up}index.html">Home</a><a href="{up}all.html">All songs</a><a href="{up}docs/index.html">Docs</a></nav>
+<nav><a href="{up}index.html">Home</a><a href="{up}docs/index.html">Docs</a></nav>
 {body}
 </body>
 </html>
@@ -220,6 +220,7 @@ def build_lists(out, songs):
     everything = sorted(((slug, stem) for slug in songs for stem in songs[slug]),
                         key=lambda s: sort_key(s[1]))
     all_songs = song_list((song_href(slug, stem), stem) for slug, stem in everything)
+    # not linked any more (home lists all songs); kept so old links work
     (out / 'all.html').write_text(page('All songs', '<h1>All songs</h1>\n' + all_songs, 0, LIST_SCRIPTS),
                                   encoding='utf-8')
 
