@@ -63,12 +63,13 @@ h1 { margin-bottom: .25rem; }
 .about dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .transpose { margin: 0 0 1rem; }
 .transpose button { font: inherit; min-width: 2.75rem; padding: .25rem .5rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 """
 
 
 def page(title, body, depth, script=''):
     up = '../' * depth
-    script = f'<script src="{up}{script}" defer></script>\n' if script else ''
+    script_tag = f'<script src="{up}{script}" defer></script>\n' if script else ''
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -76,7 +77,7 @@ def page(title, body, depth, script=''):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <style>{STYLE}</style>
-{script}</head>
+{script_tag}</head>
 <body>
 <nav><a href="{up}index.html">Home</a><a href="{up}all.html">All songs</a><a href="{up}docs/index.html">Docs</a></nav>
 {body}

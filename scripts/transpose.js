@@ -44,10 +44,9 @@
     return m[3] ? out + '/' + name(step(m[3]) + offset, names) : out;
   }
 
-  var nodes = [];
-  pres.forEach(function (pre) {
-    Array.prototype.forEach.call(pre.childNodes, function (node) {
-      nodes.push({ node: node, text: node.textContent });
+  var blocks = pres.map(function (pre) {
+    return Array.prototype.map.call(pre.childNodes, function (node) {
+      return { node: node, text: node.textContent };
     });
   });
 
@@ -66,18 +65,20 @@
 
   function render(offset) {
     var names = namesFor(offset);
-    var drift = 0;
-    nodes.forEach(function (item) {
-      var node = item.node;
-      if (node.nodeType === 1 && node.classList.contains('chord')) {
-        var text = offset ? transpose(item.text, offset, names) : item.text;
-        node.textContent = text;
-        drift += text.length - item.text.length;
-      } else if (node.nodeType === 3) {
-        var r = absorb(item.text, drift);
-        node.textContent = r.text;
-        drift = r.drift;
-      }
+    blocks.forEach(function (nodes) {
+      var drift = 0;
+      nodes.forEach(function (item) {
+        var node = item.node;
+        if (node.nodeType === 1 && node.classList.contains('chord')) {
+          var text = offset ? transpose(item.text, offset, names) : item.text;
+          node.textContent = text;
+          drift += text.length - item.text.length;
+        } else if (node.nodeType === 3) {
+          var r = absorb(item.text, drift);
+          node.textContent = r.text;
+          drift = r.drift;
+        }
+      });
     });
   }
 
@@ -102,30 +103,42 @@
     b.type = 'button';
     b.textContent = label;
     b.title = title;
+    b.setAttribute('aria-label', title);
     return b;
   }
 
   var offset = load();
   var box = document.createElement('p');
   box.className = 'transpose';
+  box.setAttribute('role', 'group');
+  box.setAttribute('aria-label', 'Transpose');
   var down = button('−1', 'Transpose down a semitone');
   var reset = button('0', 'Back to the original key');
   var up = button('+1', 'Transpose up a semitone');
-  box.append('Transpose ', down, ' ', reset, ' ', up);
+  var status = document.createElement('span');
+  status.className = 'visually-hidden';
+  status.setAttribute('aria-live', 'polite');
+  box.append('Transpose ', down, ' ', reset, ' ', up, status);
 
-  function set(value) {
+  function set(value, announce) {
     offset = Math.max(-MAX, Math.min(MAX, value));
     reset.textContent = offset > 0 ? '+' + offset : offset < 0 ? '−' + -offset : '0';
+    var state = offset ? 'transposed ' + reset.textContent + (Math.abs(offset) > 1 ? ' semitones' : ' semitone') : 'original key';
+    reset.setAttribute('aria-label', 'Back to the original key' + (offset ? ', now ' + state : ''));
+    if (announce) status.textContent = state[0].toUpperCase() + state.slice(1);
+    var focused = document.activeElement;
     reset.disabled = !offset;
     down.disabled = offset <= -MAX;
     up.disabled = offset >= MAX;
+    // a button disabled under keyboard focus would drop the focus to the page
+    if (focused && focused.disabled) (focused === reset ? up : reset).focus();
     render(offset);
     save(offset);
   }
 
-  down.addEventListener('click', function () { set(offset - 1); });
-  up.addEventListener('click', function () { set(offset + 1); });
-  reset.addEventListener('click', function () { set(0); });
+  down.addEventListener('click', function () { set(offset - 1, true); });
+  up.addEventListener('click', function () { set(offset + 1, true); });
+  reset.addEventListener('click', function () { set(0, true); });
 
   var head = document.querySelector('.song-head');
   if (head) head.after(box);
