@@ -101,12 +101,34 @@ built (not stored in the repository; run `scripts/schema_docs.py` to view it loc
 
 ### Sections
 
-Each section starts with a label in square brackets at column 0. Content is indented with 4 spaces.
+Each section starts with a label in square brackets at column 0. Chord and lyric
+lines are indented with 4 spaces. ASCII tab lines start at column 0 (see
+[Tab Lines and Melodies](#tab-lines-and-melodies)).
 
 ```
 [Verse 1]
     Am               G
     Here come the words
+```
+
+A line that starts with `[` at column 0 always starts a new section, so bracketed
+text inside a section (`[silence]`, `[: ... :]`) must be indented. Every body line
+belongs to a section: text before the first label is a parse error.
+
+Old songbook labels such as `1.`, `R:`, `REF:` or `*:` are not part of the format;
+use `[Verse 1]`, `[Chorus]`, `[repeat Chorus]` and so on.
+
+### Label line
+
+After the closing `]` a label line may carry chords (a pattern for the whole
+section, see [B](#b-chords-on-the-section-header-line-compact)), repeat counts
+`[Nx]` and notes in parentheses. The website shows the label line as written.
+
+```
+[Intro] A7 D7 E A7
+[Solo]  Am F C G  [3x]
+[Chorus]  (quietly)
+[repeat Chorus]  [2x]
 ```
 
 **Standard section names:**
@@ -139,10 +161,24 @@ Each section starts with a label in square brackets at column 0. Content is inde
 
 ```
 [repeat Chorus]
-[repeat Verse 1]
+[repeat Verse 1]  [2x]
 ```
 
-Means: play the named section again (no content follows — the label is the instruction).
+Means: play the named section again, word for word, with its chords. The section
+must appear earlier in the file under exactly that name. The label line may carry
+chords, `[Nx]` and notes like any label. The website shows the label line, not a
+copy of the section.
+
+Lines after `[repeat X]` are allowed only as extras marked with `+` (see "The `+`
+prefix" below):
+
+```
+[repeat Chorus]
++   and one more line at the end
+```
+
+A repeat that is not word for word (a different ending, a part only) is written
+as its own section, e.g. `[Chorus end]`.
 
 ---
 
@@ -167,6 +203,10 @@ When the chord pattern is simple and uniform throughout the section:
     Second line of lyrics
 ```
 
+Label-line chords are a pattern for the whole section. Do not use the label line
+as an aligned chord line for the first lyric line; put such chords on their own
+line (A).
+
 ### C. Chord-only section (no lyrics)
 
 For instrumental passages, solos, or intros:
@@ -189,7 +229,13 @@ A few files embed `|` characters inside lyric lines to mark where chord changes 
 
 Use English notation throughout: **A B C D E F G**.
 
-> **Note on H:** Some files (especially Czech/Slovak) use `H` for B-natural following the German/Czech convention, and `B` for B-flat. Convert them to English notation (`B` = B-natural, `Bb` = B-flat) when touching a file.
+> **Note on H and mi:** Some files (especially Czech/Slovak) use `H` for B-natural following the German/Czech convention, `B` for B-flat, and `mi` for minor (`Ami`, `Hmi`). Convert them to English notation when touching a file: `H` → `B`, `B` → `Bb`, `mi` → `m` (`Ami` → `Am`, `Hmi` → `Bm`).
+
+A chord rename keeps the columns of the later chords on the same line; pad with spaces:
+
+```
+    Ami    C      Hmi        becomes        Am     C      Bm
+```
 
 ### Modifiers
 
@@ -238,13 +284,17 @@ Am.C.       ← half-beat Am, half-beat C (two chords in one beat)
 
 ## Repeat Markers
 
-`[Nx]` inline after a chord sequence or at the end of a section header line means "repeat this N times":
+`[Nx]` means "repeat this N times". It goes after a chord sequence or at the end of
+a label line, including a repeat label:
 
 ```
 [Chorus] Am G C F  [4x]
-
-[Solo]  E A D A  [2x]
+[repeat Chorus]  [2x]
+    F  C  Gm  [4x]
 ```
+
+This is the only spelling of a count. Do not write `[2x repeat Chorus]`,
+`[repeat Chorus 2x]`, `[Chorus 2x]` or `(4x)`.
 
 `[: ... :]` around one or more lines marks a repeated passage:
 
@@ -257,21 +307,38 @@ Am.C.       ← half-beat Am, half-beat C (two chords in one beat)
 - **2–3 spaces** within a lyric line mark a medium or large break in singing.
 - **`-` inside a word** marks a prolonged or emphasized syllable: `sta-á-á-le`, `con-ta-in`.
 - **A lone `-` line** (indented) represents a silent beat or measure before lyrics resume.
-- **`[silence]`** marks an explicit silent measure.
+- **`[silence]`** (indented) marks an explicit silent measure.
 - **`(text)`** inline = performance notes, background vocals, or spoken cues.
+- **`...`** has no special meaning; it is plain text.
 
 ### The `+` prefix
 
-A `+` at the start of a line marks content that does not fit the standard repeating pattern — it is something extra.
+A `+` marks a line that differs from the usual: an extra lyric line, or extra
+chords compared to the other occurrences of the section. The `+` goes at column 0
+in place of the first indent character, so the text stays at column 4:
 
 ```
+[Verse 2]
+    Am               G
+    Here come the words
++   and a line the other verses do not have
+
 [repeat Chorus]
-+   but this extra line only plays at the end
++   D  A7  D
 ```
 
-When used inside a section (not after a `[repeat ...]`), it marks a lyric or chord line that has additional content compared to the parallel line in other occurrences of the section.
+`+` is allowed in any section, and it is the only way to add lines after a
+`[repeat X]`. Do not write it inside the indent (`    + text`).
 
-> **INCOMPLETE:** The exact rules for when `+` appears mid-section vs. only after `[repeat ...]` need more examples and clarification.
+---
+
+## Tab Lines and Melodies
+
+ASCII tab lines (`e|---`) start at column 0; the 4-space indent is for chord and
+lyric lines only. A chord line above tab lines is aligned to the tab columns.
+
+A melody file puts its tab under a normal section label, e.g. `[Melody]` for a
+single part, or `[Intro]`, `[Part 1]`, `[Part 2]`.
 
 ---
 
@@ -352,6 +419,7 @@ E|---|--3-|----|--1-|
 
 ## Known Format Issues / Migration Notes
 
-- **`H` notation:** Files in `songs/czech/` and some in `songs/english/` still use `H` for B-natural. These should be converted to `B` (and `B` → `Bb`).
+- **`H` and `mi` notation:** Files in `songs/czech/` and some in `songs/english/` still use `H` for B-natural and `mi` for minor. These should be converted (`H` → `B`, `B` → `Bb`, `mi` → `m`).
+- **Build warnings:** `scripts/build_site.py` prints a warning with the file and line for: a tab it cannot parse (shown raw on the site), an unmarked line after `[repeat X]`, a `[repeat X]` with no earlier section X, `+` not at column 0, a repeat count not written as `[Nx]` after the label, and label-line chords that look aligned above the first lyric line.
 - **Pipe `|` markers:** A small number of files (e.g. Radiohead - Creep, Jason Mraz - I'm Yours) use embedded `|` to mark chord positions without naming chords. These should be converted to standard chord-above-lyrics format.
 - **Old `key: value` headers:** All tabs in the repository use YAML. A song written with free-form `key: value` lines followed by two blank lines can be converted with `scripts/migrate_header.py PATH...`. It adds the defaults and a `review` status; run `scripts/check_headers.py` afterwards to see what still needs filling in.

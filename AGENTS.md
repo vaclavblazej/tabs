@@ -47,15 +47,21 @@ If a new category directory is added, also register it in `scripts/build_site.py
   `complete` = checked, with no `todo`.
 - Each `source` entry needs a `url` or a `note` (e.g.
   `note: by ear from the studio recording`); its other fields are optional.
-- Body: each section label is `[Name]` at column 0 and its content is indented
-  with 4 spaces. An optional `[Fingerstyle]` block with ASCII tablature goes at
-  the very end.
+- Body: each section label is `[Name]` at column 0 (any line starting with `[`
+  starts a section) and its chord/lyric lines are indented with 4 spaces; ASCII
+  tab lines start at column 0. An optional `[Fingerstyle]` block with ASCII
+  tablature goes at the very end.
 - Chords sit on their own line aligned above the syllable they change on, or on
-  the section header line for simple sections (`[Verse] Am G C F  [2x]`).
+  the label line as a pattern for the whole section (`[Verse] Am G C F  [2x]`),
+  never as an aligned chord line there.
 - Use English chord names (`B` = B natural, `Bb` = B flat); convert `H` to
-  `B` when touching a file.
-- `?` = unknown chord, `X?` = uncertain chord, `[repeat Chorus]` = replay a
-  section, `[3x]` = repeat count.
+  `B` and `mi` to `m` (`Hmi` → `Bm`) when touching a file, padding with spaces
+  so later chords keep their columns.
+- `?` = unknown chord, `X?` = uncertain chord, `[3x]` = repeat count (only this
+  spelling, after the label: `[repeat Chorus]  [2x]`).
+- `[repeat Chorus]` = play an earlier section again word for word; lines after
+  it only as extras marked `+` at column 0 (`+   extra line`). `+` marks an
+  extra line or extra chords in any section. Details: `docs/tab_format.md`.
 - Whitespace is meaningful: chord alignment depends on exact column positions,
   and 2–3 spaces in lyrics mark singing pauses. Never reflow, trim or
   re-indent song content, and don't convert spaces to tabs.
@@ -70,9 +76,10 @@ reference, is built by CI on every push to `main`. Python deps:
 `pip install -r scripts/requirements.txt`.
 
 - `build_site.py [OUT]` — builds the site into `_site/` (gitignored): one page
-  per song via `code/convert.py` (tab on stdin → HTML fragment on stdout, exit
-  24 on a parse error), category/all-song lists, and `docs/` rendered from
-  Markdown plus the schema reference. Runs from any directory.
+  per song via `code/convert.py` (tab on stdin → HTML fragment on stdout,
+  `warning: LINE: msg` lines on stderr, exit 24 on a parse error),
+  category/all-song lists, and `docs/` rendered from Markdown plus the schema
+  reference. Runs from any directory.
 - `preview.sh [PORT]` — builds the site with `uv` and serves it at
   http://localhost:8000/. Use it to check how the site looks before pushing.
 - `check_headers.py PATH...` — validates headers against the schema; prints
@@ -84,10 +91,12 @@ reference, is built by CI on every push to `main`. Python deps:
   defaults and a `review` status with todo items; skips symlinks and files
   that already have YAML. All tabs in the repo already use YAML.
 
-There are no tests. `convert.py` is a minimal, strict parser that reads both
-YAML and legacy headers (needs PyYAML); a tab it can't parse is rendered as a
-raw `<pre>` page and reported by the build. A parse failure is not necessarily
-a bug in the tab, but don't introduce new ones. To check a file:
+There are no tests. `convert.py` is a minimal, strict parser of the YAML header
+(needs PyYAML) and the body; a tab it can't parse is rendered as a raw `<pre>`
+page. The build log lists parse failures and format warnings with file and
+line, then a summary count. A parse failure or warning is not necessarily a bug
+in the tab, but don't introduce new ones. To check a file (warnings and errors
+on stderr):
 `python3 scripts/code/convert.py < "songs/english/Some - Song.tab" > /dev/null; echo $?`
 
 ## Conventions
