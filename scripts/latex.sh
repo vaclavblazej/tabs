@@ -5,6 +5,6 @@ if [ $# -ne 0 ]; then
     exit
 fi
 
-python3 latex.py
+uv run --no-project --with-requirements requirements.txt python -B latex.py
 cd latex
 latexmk -pdf main.tex

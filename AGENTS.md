@@ -70,7 +70,8 @@ reference, is built by CI on every push to `main`. Python deps:
   http://localhost:8000/. Use it to check how the site looks before pushing.
 - `./latex.sh` (run from `scripts/`) — runs `latex.py` (builds `latex/main.tex` from
   `latex/template.tex` using songs in `songs/czech` only, dropping each song's
-  `[Fingerstyle]` part) and then `latexmk -pdf`. Requires a TeX distribution.
+  YAML header except `capo`/`pitch`/`tuning`, and its `[Fingerstyle]` part)
+  and then `latexmk -pdf`. Requires `uv` and a TeX distribution.
   If a song introduces a new non-ASCII character, it may need adding to the
   `literate` mapping in `latex/template.tex`.
 

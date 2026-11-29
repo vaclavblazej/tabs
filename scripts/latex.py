@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 
 import os
+import yaml
+
+PLAYING_FIELDS = ('capo', 'pitch', 'tuning')
 
 def read_file_str(path):
     template_file = open(path, 'r')
@@ -22,6 +25,17 @@ def split_name(name):
     song_name = name[idx:-4]
     return (interpret, song_name)
 
+def strip_front_matter(lines):
+    if not lines or lines[0] != '---\n':
+        return lines
+    end = lines.index('---\n', 1)
+    header = yaml.safe_load(''.join(lines[1:end])) or {}
+    body = lines[end + 1:]
+    while body and body[0].strip() == '':
+        body = body[1:]
+    playing = [f'{key}: {header[key]}\n' for key in PLAYING_FIELDS if key in header]
+    return playing + ['\n'] + body if playing else body
+
 # load tabs
 song_content = dict()
 song_id = 0
@@ -39,7 +53,7 @@ for root, dirs, files in os.walk('../songs/czech'):
             (interpret,song_name) = split_name(name)
             song_list.append((song_name,interpret,song_id))
             interpret_list.append((interpret,song_name,song_id))
-            tab_file_content = read_file_str(tab_file)
+            tab_file_content = strip_front_matter(read_file_str(tab_file))
             width = 0
             for t in tab_file_content:
                 width = max(width,len(t))
