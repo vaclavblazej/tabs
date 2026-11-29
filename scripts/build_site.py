@@ -93,7 +93,8 @@ ul.categories a { display: inline-block; padding: .4rem 0; }
 .about dt { font-weight: 600; }
 .about dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .transpose, .textsize { display: inline-block; margin: 0 1.5rem 1rem 0; }
-.transpose button, .textsize button { font: inherit; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .5rem; }
+.transpose button, .textsize button { font: inherit; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .5rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--badge); color: var(--fg); }
+.transpose button:disabled, .textsize button:disabled { opacity: .45; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 """
 
@@ -133,7 +134,7 @@ def song_list(items):
     items = list(items)
     count = f'{len(items)} song' + ('' if len(items) == 1 else 's')
     return f"""<form class="search" role="search" hidden>
-<input type="search" placeholder="Search title or artist" aria-label="Search songs by title or artist" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" enterkeyhint="go">
+<input type="search" name="q" placeholder="Search title or artist" aria-label="Search songs by title or artist" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" enterkeyhint="go">
 </form>
 <p class="count" aria-live="polite">{count}</p>
 {link_list(items, 'songs')}
