@@ -4,9 +4,10 @@
 
 - Website builds and deploys in CI (`.github/workflows/pages.yml`) to
   https://vaclavblazej.github.io/tabs/.
-- All 186 tabs use YAML headers. Each has status `review` (6 `incomplete`)
-  with todo items; capo/pitch/tuning not stated before are defaults to check.
-- `check_headers.py`: 30 tabs miss `source`; 5 Czech tabs without an artist
+- All 186 tabs use YAML headers: 180 have status `review`, 6 `incomplete`,
+  each with todo items; capo/pitch/tuning not stated before are defaults to
+  check.
+- `check_headers.py`: 31 tabs miss `source`; 5 Czech tabs without an artist
   in the filename (Bláznova ukolébavka, Montgomery, Niagára, Okoř, Řekni, kde
   ty kytky jsou) miss `artist` (owner to decide: real artist or
   `traditional`).
@@ -26,4 +27,5 @@
 ## Later
 
 - Website features: transpose, search, mobile layout.
+- Site: show the todo as a list and mark default (unchecked) header values.
 - Maybe the songbook again.
