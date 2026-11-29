@@ -55,7 +55,7 @@ STYLE = """
     --bad-bg: #4d1d15; --bad-fg: #ffb4a3;
   }
 }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
 body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 60rem; margin: 0 auto; padding: 0 1rem 2rem; line-height: 1.5; background: var(--bg); color: var(--fg); container-type: inline-size; }
 a { color: var(--link); }
 a:visited { color: var(--visited); }
