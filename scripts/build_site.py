@@ -229,6 +229,7 @@ def build_lists(out, songs):
     body = f"""<h1>Tabs</h1>
 <p>Guitar chords, lyrics and melodies.</p>
 {categories}
+<h2>Songs</h2>
 {all_songs}
 <h2>Documentation</h2>
 <p><a href="docs/index.html">Tab format and header reference</a></p>
