@@ -159,26 +159,31 @@ section, see [B](#b-chords-on-the-section-header-line-compact)), repeat counts
 [Chorus 2]
 ```
 
-**Repeat reference:**
+**Repeat:**
 
 ```
-[repeat Chorus]
-[repeat Verse 1]  [2x]
-```
+[Chorus]
+    Am               G
+    Here come the words
 
-Means: play the named section again, word for word, with its chords. The section
-must appear earlier in the file under exactly that name. The label line may carry
-chords, `[Nx]` and notes like any label. A note may change how the section is
-played (dynamics, strumming, transposition), not the notes or the lyrics. The
-website shows the label line, not a copy of the section.
-
-Lines after `[repeat X]` are allowed only as extras marked with `+` (see "The `+`
-prefix" below):
-
-```
-[repeat Chorus]
+[repeat Chorus]  [2x]
+    Am               G
+    Here come the words
++   F                C
 +   and one more line at the end
 ```
+
+`[repeat X]` says the section is played again exactly as the earlier section X,
+and its lyrics and chords are still written out in full below the label, so the
+player reads the song top to bottom without jumping back. The text must equal X
+word for word; extra lines are allowed only marked with `+` (see "The `+`
+prefix" below). The label line may carry chords, `[Nx]` and notes like any
+label; a note may change how the section is played (dynamics, strumming,
+transposition), not the notes or the lyrics. The build warns about a repeat
+whose text differs from X or that has no earlier X.
+
+ASCII tab is the exception: it is wide, so it is not copied. When X contains
+tab lines, `[repeat X]` is only the label (plus any `+` lines).
 
 A repeat that is not word for word (a different ending, a part only) is written
 as its own section, e.g. `[Chorus end]`.
@@ -201,6 +206,19 @@ a lone run of `|` or `-`, and notes in `()`, `[]` or `{}` such as `[2x]` or
 `(quietly)`. The website transposes the chords of chord lines and label lines;
 a line with any other word is not transposed. Chords above ASCII tab lines and
 in the `[Fingerstyle]` block are not transposed, as they name the frets below.
+
+Every lyric line has a chord line directly above it, unless the section has
+chords on its label line (B). Where a lyric line is sung with no chords playing,
+its chord line is a lone `-`:
+
+```
+    -
+    sung without the guitar
+    Am               G
+    Here come the words
+```
+
+The build warns about a lyric line with no chord line above.
 
 ### B. Chords on the section header line (compact)
 
@@ -318,7 +336,9 @@ This is the only spelling of a count. Do not write `[2x repeat Chorus]`,
 
 - **2–3 spaces** within a lyric line mark a medium or large break in singing.
 - **`-` inside a word** marks a prolonged or emphasized syllable: `sta-á-á-le`, `con-ta-in`.
-- **A lone `-` line** (indented) represents a silent beat or measure before lyrics resume.
+- **A lone `-` line** (indented) directly above a lyric line means no chords play
+  under it (see [A](#a-chords-above-lyrics-standard)); elsewhere it represents a
+  silent beat or measure before lyrics resume.
 - **`[silence]`** (indented) marks an explicit silent measure.
 - **`(text)`** inline = performance notes, background vocals, or spoken cues.
 - **`...`** has no special meaning; it is plain text.
@@ -333,13 +353,11 @@ in place of the first indent character, so the text stays at column 4:
 [Verse 2]
     Am               G
     Here come the words
++   C                G
 +   and a line the other verses do not have
-
-[repeat Chorus]
-+   D  A7  D
 ```
 
-`+` is allowed in any section, and it is the only way to add lines after a
+`+` is allowed in any section, and it is the only way to add lines to a
 `[repeat X]`. Do not write it inside the indent (`    + text`).
 
 ---
@@ -434,9 +452,9 @@ E|---|--3-|----|--1-|
 - **`H` and `mi` notation:** All tabs use English chord names (see [Root notes](#root-notes)).
 - **Build warnings:** `scripts/build_site.py` prints a warning with the file and line for:
     - a tab it cannot parse or convert (shown raw on the site);
-    - an unmarked line after `[repeat X]`;
-    - a `[repeat X]` with no earlier section X;
-    - `Repeat` not written in lowercase, or a label whose first word looks like a misspelled `repeat`;
+    - a `[repeat X]` whose text differs from X, that copies the ASCII tab of X, or with no earlier section X;
+    - `Repeat` not written in lowercase;
+    - lyric lines without a chord line above (once per section);
     - `+` not at column 0, or not followed by 3 spaces;
     - a repeat count inside the label (`[Chorus 2x]`, `[Chorus x2]`) or in parentheses (`(2x)`);
     - label-line chords that look aligned above the first lyric line;

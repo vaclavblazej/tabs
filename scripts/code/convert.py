@@ -150,17 +150,66 @@ def check_chords(song):
         if token:
             song.warn(no, f'chord line not transposed: unknown token "{token}"')
 
+def is_chord_line(text):
+    # a lone "-" means no chords play over the lyric line below
+    spans = chord_spans(text)
+    if spans is None:
+        return bool(unknown_chord(text))
+    return bool(spans) or bool(re.search(r'(?<!\S)(?:-+|\?)(?!\S)', GROUP.sub(' ', text)))
+
+def check_lyrics(song):
+    for section in song.sections:
+        if section.label == FINGERSTYLE:
+            return
+        if is_chord_line(section.rest):
+            continue
+        missing, prev = [], None
+        for i, line in enumerate(section.lines):
+            if not line.strip():
+                kind = None
+            elif TAB_LINE.search(line) or above_tab(section.lines, i):
+                kind = 'tab'
+            elif is_chord_line(line):
+                kind = 'chord'
+            elif chord_spans(line) is not None:
+                kind = 'note'
+            else:
+                kind = 'lyric' if prev in ('chord', 'tab') else 'missing'
+                if kind == 'missing':
+                    missing.append(section.line_no + 1 + i)
+            prev = kind
+        if missing:
+            song.warn(missing[0], f'{section.label}: {len(missing)} lyric line(s) without a chord line above; add the chords, or "-" where no chords play')
+
+def content(lines):
+    lines = [line for line in lines if not line.startswith('+')]
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return lines
+
+def check_repeats(song):
+    sections = {}
+    for section in song.sections:
+        name = section.label[1:-1].strip()
+        if not name.startswith(REPEAT):
+            sections[name] = section
+            continue
+        target = name[len(REPEAT):].strip()
+        if target not in sections:
+            song.warn(section.line_no, f'[{name}]: no section [{target}] before this line')
+        elif any(TAB_LINE.search(line) for line in sections[target].lines):
+            if content(section.lines):
+                song.warn(section.line_no, f'[{name}]: [{target}] has ASCII tab, which is not copied; leave only the label (and "+" lines)')
+        elif content(section.lines) != content(sections[target].lines):
+            song.warn(section.line_no, f'[{name}]: the text differs from [{target}]; repeat it word for word with its chords (extra lines marked "+"), or name the section differently')
+
 def check_line(song, no, line):
     if COUNT_IN_PARENS.search(line):
         song.warn(no, 'write the repeat count as [Nx], not (Nx)')
     if re.match(r' +\+', line):
         song.warn(no, 'write "+" at column 0 in place of the indent: "+   text"')
-        return True
-    if line.startswith('+'):
-        if not line.startswith('+   '):
-            song.warn(no, 'put 3 spaces after "+" so the text stays at column 4: "+   text"')
-        return True
-    return False
+    elif line.startswith('+') and not line.startswith('+   '):
+        song.warn(no, 'put 3 spaces after "+" so the text stays at column 4: "+   text"')
 
 def parse_label(song, no, line):
     end = line.find(']')
@@ -173,56 +222,30 @@ def parse_label(song, no, line):
     song.sections.append(Section(no, line[:end + 1], line[end + 1:]))
     return name
 
-def edit_distance(a, b):
-    row = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        prev, row[0] = row[0], i
-        for j, cb in enumerate(b, 1):
-            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (ca != cb))
-    return row[-1]
-
-def repeat_target(song, no, name):
-    if REPEAT_ANY_CASE.match(name):
-        if not name.startswith(REPEAT):
-            song.warn(no, 'write "repeat" in lowercase: "[repeat Chorus]"')
-        return name[len(REPEAT):].strip()
-    first = name.split(' ', 1)[0].lower()
-    if len(first) >= 5 and 0 < edit_distance(first, REPEAT.strip()) <= 2:
-        song.warn(no, f'"{name.split(" ", 1)[0]}" looks like a misspelled "repeat"; write "[repeat Chorus]"')
-    return None
-
 def looks_aligned(rest):
     # chords spread out to sit above lyric syllables
     return (bool(chord_spans(rest))
             and bool(re.match(r' {4}', rest) or re.search(r'\S {4,}\S', rest)))
 
 def parse_body(song, lines, start):
-    names = set()
-    repeat_of = None
     aligned_at = None
     for no, line in enumerate(lines[start:], start + 1):
         if line.startswith('['):
             name = parse_label(song, no, line)
             check_line(song, no, line)
             aligned_at = no if looks_aligned(song.sections[-1].rest) else None
-            repeat_of = repeat_target(song, no, name)
-            if repeat_of is not None:
-                if repeat_of not in names:
-                    song.warn(no, f'[{name}]: no section [{repeat_of}] before this line')
-            else:
-                names.add(name)
+            if REPEAT_ANY_CASE.match(name) and not name.startswith(REPEAT):
+                song.warn(no, 'write "repeat" in lowercase: "[repeat Chorus]"')
             continue
         if not song.sections:
             if line.strip():
                 raise ParseError(no, 'text before the first section label')
             continue
-        marked = check_line(song, no, line)
+        check_line(song, no, line)
         if aligned_at is not None and line.strip():
             if '|' not in line:
                 song.warn(aligned_at, 'chords on the label line seem aligned above the first lyric line; put them on their own line (label chords are a pattern for the whole section)')
             aligned_at = None
-        if repeat_of is not None and line.strip() and not marked:
-            song.warn(no, f'line after [{REPEAT}{repeat_of}] without "+"; a repeat is played as written, so mark an extra line with "+" or write a new section')
         song.sections[-1].lines.append(line)
     if song.sections:
         last = song.sections[-1].lines
@@ -251,6 +274,8 @@ def parse_song_from_tab():
     try:
         parse_body(song, lines, parse_header(lines))
         check_chords(song)
+        check_lyrics(song)
+        check_repeats(song)
     except ParseError as e:
         song.error = e
     return song

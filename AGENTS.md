@@ -53,7 +53,14 @@ If a new category directory is added, also register it in `scripts/build_site.py
   tablature goes at the very end.
 - Chords sit on their own line aligned above the syllable they change on, or on
   the label line as a pattern for the whole section (`[Verse] Am G C F  [2x]`),
-  never as an aligned chord line there.
+  never as an aligned chord line there. Every lyric line has chords: a chord
+  line directly above it (a lone `-` where no chords play) or label-line
+  chords.
+- `[repeat Chorus]` = the section is played again exactly as the earlier
+  `[Chorus]`; its text and chords are still written out in full below the label
+  (word for word, checked by the build), so the player never jumps back.
+  Exception: a section with ASCII tab is not copied; its `[repeat X]` is only
+  the label.
 - Use English chord names (`B` = B natural, `Bb` = B flat); convert `H` to
   `B` and `mi` to `m` (`Hmi` → `Bm`) when adding or touching a file, padding
   with spaces so later chords keep their columns. A plain `B` in a Czech file
@@ -62,9 +69,9 @@ If a new category directory is added, also register it in `scripts/build_site.py
 - `?` = unknown chord, `X?` = uncertain chord, `[3x]` = repeat count (only this
   spelling, after the label or after a chord sequence:
   `[repeat Chorus]  [2x]`).
-- `[repeat Chorus]` = play an earlier section again word for word; lines after
-  it only as extras marked `+` at column 0 (`+   extra line`). `+` marks an
-  extra line or extra chords in any section. Details: `docs/tab_format.md`.
+- `+` at column 0 (`+   extra line`) marks an extra line or extra chords
+  compared to the other occurrences of a section, and is the only way to add
+  lines to a `[repeat X]`. Details: `docs/tab_format.md`.
 - Whitespace is meaningful: chord alignment depends on exact column positions,
   and 2–3 spaces in lyrics mark singing pauses. Never reflow, trim or
   re-indent song content, and don't convert spaces to tabs.
