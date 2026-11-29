@@ -150,6 +150,8 @@ class Header:
         if m:
             rest = m.group(1).strip()
         base = {k: v for k, v in attrs.items() if k != 'note'}
+        if field == 'media':
+            rest = self.media_qualifier(rest, base)
         note = join_notes(attrs.get('note'), extra_note, rest)
         targets = urls or [None]
         for url in targets:

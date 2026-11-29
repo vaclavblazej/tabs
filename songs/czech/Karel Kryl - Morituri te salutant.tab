@@ -14,7 +14,7 @@ source:
 media:
   - url: https://www.youtube.com/watch?v=nrM_tMSctlg
     type: audio
-    note: tuning -1
+    pitch: -1
   - url: https://www.youtube.com/watch?v=vp7WNjlmMTs
     type: video
     setting: live

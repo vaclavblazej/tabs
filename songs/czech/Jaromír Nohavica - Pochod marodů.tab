@@ -14,10 +14,10 @@ source:
 media:
   - url: https://www.youtube.com/watch?v=yr9O26FGcY4
     type: video
-    note: capo 5
+    capo: 5
   - url: https://www.youtube.com/watch?v=1_3DDRUIDNg
     type: audio
-    note: capo 3
+    capo: 3
 ---
 
 [Verse 1]
