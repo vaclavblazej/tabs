@@ -232,6 +232,8 @@ def parse_header(song, lines):
         data = yaml.safe_load('\n'.join(lines[1:end])) or {}
     except yaml.YAMLError as e:
         raise ParseError(1, 'header is not valid YAML: ' + ' '.join(str(e).split()))
+    if not isinstance(data, dict):
+        raise ParseError(1, 'header is not a YAML mapping')
     add_front_matter(song, data)
     return end + 1
 
