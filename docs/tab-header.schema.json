@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "tab-header.schema.json",
   "title": "Tab header",
-  "description": "YAML front matter at the top of a .tab file. A field that is omitted means 'unknown' - no value is ever assumed. Required fields produce a warning when missing.",
+  "description": "YAML front matter at the top of a .tab file. Required fields produce a warning when missing. An optional field that is omitted means 'unknown'. capo, pitch and tuning may hold a default value (0, 0, standard) only while status.state is 'review' or 'incomplete' and a todo item says to check them.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,7 +11,8 @@
     "capo",
     "pitch",
     "tuning",
-    "status"
+    "status",
+    "source"
   ],
   "properties": {
     "title": {
@@ -23,8 +24,12 @@
     "artist": {
       "type": "string",
       "title": "Artist",
-      "description": "Performer the song is credited to. Must match the part of the filename before ' - '.",
-      "x-fix": "add \"artist: <name>\" and rename the file to \"<artist> - <title>.tab\""
+      "description": "Performer the song is credited to. Must match the part of the filename before ' - '. 'traditional' marks a folk song with no known author; its filename has no artist part.",
+      "x-fix": "add \"artist: <name>\" and rename the file to \"<artist> - <title>.tab\", or \"artist: traditional\" for a folk song",
+      "examples": [
+        "Guns N' Roses",
+        "traditional"
+      ]
     },
     "composer": {
       "type": "string",
@@ -42,19 +47,19 @@
       "type": "integer",
       "minimum": 0,
       "title": "Capo",
-      "description": "Capo fret the tab is written for. 0 = no capo.",
+      "description": "Capo fret the tab is written for. 0 = no capo. The default 0 is allowed only with status 'review' or 'incomplete' and a todo item to check it.",
       "x-fix": "add \"capo: N\" with the fret number, or \"capo: 0\" if played without capo"
     },
     "pitch": {
       "type": "integer",
       "title": "Pitch",
-      "description": "Semitone offset of the whole guitar relative to the tuning, as if the capo were at this fret. -1 = every string one semitone down (e.g. Eb standard). 0 = no offset.",
+      "description": "Semitone offset of the whole guitar relative to the tuning, as if the capo were at this fret. -1 = every string one semitone down (e.g. Eb standard). 0 = no offset. The default 0 is allowed only with status 'review' or 'incomplete' and a todo item to check it.",
       "x-fix": "add \"pitch: 0\" if the song sounds as written, or \"pitch: -1\" etc. if all strings must be tuned down/up to match the recording"
     },
     "tuning": {
       "type": "string",
       "title": "Tuning",
-      "description": "Tuning of the strings relative to each other, before applying pitch: 'standard', 'drop D', 'DADGAD', ...",
+      "description": "Tuning of the strings relative to each other, before applying pitch: 'standard', 'drop D', 'DADGAD', ... The default 'standard' is allowed only with status 'review' or 'incomplete' and a todo item to check it.",
       "examples": [
         "standard",
         "drop D",
@@ -65,12 +70,12 @@
     "status": {
       "type": "object",
       "title": "Status",
-      "description": "Whether the tab is finished. 'incomplete' must list the remaining work in todo; 'complete' must have an empty todo (the checker warns otherwise).",
+      "description": "How far the tab is checked. 'review' and 'incomplete' must list the remaining work in todo; 'complete' must have an empty todo (the checker warns otherwise).",
       "additionalProperties": false,
       "required": [
         "state"
       ],
-      "x-fix": "add \"status:\" with \"state: complete\", or \"state: incomplete\" and a \"todo:\" list",
+      "x-fix": "add \"status:\" with \"state: review\" and a \"todo:\" list (or \"state: complete\" once a human checked the whole tab)",
       "properties": {
         "state": {
           "title": "State",
@@ -78,21 +83,26 @@
             {
               "const": "complete",
               "title": "Complete",
-              "description": "Nothing known to be missing or wrong."
+              "description": "Checked by a human; nothing known to be missing or wrong."
             },
             {
               "const": "incomplete",
               "title": "Incomplete",
               "description": "Parts are missing or uncertain; listed in todo."
+            },
+            {
+              "const": "review",
+              "title": "Review",
+              "description": "Filled with default values or not yet checked by a human; what to check is listed in todo."
             }
           ],
-          "x-fix": "set \"state: complete\" or \"state: incomplete\"",
-          "description": "Whether anything is known to be missing or wrong."
+          "x-fix": "set \"state: complete\", \"state: incomplete\" or \"state: review\"",
+          "description": "Whether the tab is checked and whether anything is known to be missing or wrong."
         },
         "todo": {
           "type": "array",
           "title": "To do",
-          "description": "What has to be done for the tab to be complete.",
+          "description": "What has to be done or checked for the tab to be complete.",
           "items": {
             "type": "string"
           },
@@ -103,11 +113,12 @@
     "source": {
       "type": "array",
       "title": "Sources",
-      "description": "References the tab is based on - its source of truth.",
-      "x-fix": "write sources as a list of entries starting with \"- url: ...\"",
+      "description": "References the tab is based on - its source of truth. At least one entry; use a note (e.g. 'by ear from the studio recording') when there is no link.",
+      "x-fix": "add \"source:\" with an entry \"- url: <link>\", or \"- note: by ear from <recording>\" if there is no link",
       "items": {
         "$ref": "#/$defs/source"
-      }
+      },
+      "minItems": 1
     },
     "media": {
       "type": "array",
@@ -133,10 +144,6 @@
       "type": "object",
       "title": "Source",
       "additionalProperties": false,
-      "required": [
-        "used",
-        "changes"
-      ],
       "x-require-one-of": [
         "url",
         "note"
@@ -159,7 +166,7 @@
         "used": {
           "type": "array",
           "title": "Used",
-          "description": "Which parts of this source the tab uses.",
+          "description": "Which parts of this source the tab uses, if known.",
           "minItems": 1,
           "x-fix": "open the source and list what you took from it, e.g. \"used: [chords, lyrics]\" (values: chords, lyrics, tab, solo, structure, inspiration)",
           "items": {
@@ -200,7 +207,7 @@
         },
         "changes": {
           "title": "Changes",
-          "description": "How much the used parts were changed compared to this source.",
+          "description": "How much the used parts were changed compared to this source, if known.",
           "oneOf": [
             {
               "const": "none",
@@ -227,20 +234,12 @@
           "description": "Free text about the source; describes it when there is no link."
         }
       },
-      "description": "One reference the tab is based on: what was taken from it and how much it was changed."
+      "description": "One reference the tab is based on. Needs a url or a note; the other fields are optional."
     },
     "media": {
       "type": "object",
       "title": "Media",
       "additionalProperties": false,
-      "required": [
-        "url",
-        "type",
-        "setting",
-        "performer",
-        "release",
-        "content"
-      ],
       "properties": {
         "url": {
           "type": "string",
@@ -360,7 +359,7 @@
           "description": "Free text, e.g. how this recording differs from the tab."
         }
       },
-      "description": "One recording or tutorial. capo, pitch and tuning are set only when stated for this recording; omitted means unknown, not 'same as the tab'."
+      "description": "One recording or tutorial. All fields are optional. capo, pitch and tuning are set only when stated for this recording; omitted means unknown, not 'same as the tab'."
     }
   }
 }

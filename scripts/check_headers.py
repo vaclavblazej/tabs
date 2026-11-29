@@ -109,17 +109,18 @@ def check_file(path, schema):
     if 'title' in data and data['title'] != title:
         checker.warn('title', f'{data["title"]!r} does not match filename title {title!r}',
                      'make the title and the filename agree (rename the file or fix the title)', 'name mismatch')
-    if 'artist' in data and data['artist'] != artist:
+    if 'artist' in data and data['artist'] != artist and not (artist is None and data['artist'] == 'traditional'):
         checker.warn('artist', f'{data["artist"]!r} does not match filename artist {artist!r}',
                      'make the artist and the filename agree (rename the file or fix the artist)', 'name mismatch')
     status = data.get('status')
     if isinstance(status, dict):
-        if status.get('state') == 'incomplete' and not status.get('todo'):
-            checker.warn('status.todo', 'incomplete but nothing listed',
-                         'list what is missing under "todo:"', 'incomplete without todo')
+        if status.get('state') in ('incomplete', 'review') and not status.get('todo'):
+            checker.warn('status.todo', f'{status["state"]} but nothing listed',
+                         'list what is missing or must be checked under "todo:"', f'{status["state"]} without todo')
         if status.get('state') == 'complete' and status.get('todo'):
             checker.warn('status.state', 'complete but todo is not empty',
-                         'set "state: incomplete" or remove the finished todo items', 'complete with todo')
+                         'set "state: review" or "state: incomplete", or remove the finished todo items',
+                         'complete with todo')
     return checker.warnings
 
 
