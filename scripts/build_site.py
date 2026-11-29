@@ -66,7 +66,10 @@ h1 { margin-bottom: .25rem; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.
 pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
 pre { overflow-x: auto; font-size: .875rem; }
 /* tabs never wrap: shrink the font until the longest line (--cols) fits, then scroll inside */
-pre.tab { line-height: 1.4; font-size: calc(clamp(10px, 100cqi / (var(--cols) + 1) / .61, .95rem) * var(--text-size, 1)); }
+pre.tab { line-height: 1.4; font-size: calc(.875rem * var(--text-size, 1)); }
+@supports (width: 1cqi) {
+  pre.tab { font-size: calc(clamp(10px, 100cqi / (var(--cols) + 1) / .61, .95rem) * var(--text-size, 1)); }
+}
 table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 th, td { border: 1px solid var(--border); padding: .25rem .5rem; text-align: left; vertical-align: top; }
 ul.songs, ul.categories { list-style: none; padding: 0; }
