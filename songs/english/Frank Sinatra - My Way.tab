@@ -1,7 +1,22 @@
-source: https://tabs.ultimate-guitar.com/tab/frank-sinatra/my-way-chords-1017398
-lyrics: https://genius.com/Frank-sinatra-my-way-lyrics
-audio: https://www.youtube.com/watch?v=qQzdAsjWGPg
-
+---
+title: My Way
+artist: Frank Sinatra
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/frank-sinatra/my-way-chords-1017398
+  - url: https://genius.com/Frank-sinatra-my-way-lyrics
+    used: [lyrics]
+media:
+  - url: https://www.youtube.com/watch?v=qQzdAsjWGPg
+    type: audio
+---
 
 [Intro]  D D
 [Verse 1]

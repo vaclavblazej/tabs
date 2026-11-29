@@ -1,5 +1,15 @@
+---
+title: Zejtra Je Taky Den
+artist: Voxel & Pokáč
 capo: 2
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+---
 
 [Verse 1] C E Am Am  F G C C
     Vim o tom že by svědčilo mi necivět furt na sitcomy

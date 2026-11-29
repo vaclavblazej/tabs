@@ -1,8 +1,23 @@
-source: https://pisnicky-akordy.cz/spiritual-kvintet/batalion
-audio: https://www.youtube.com/watch?v=jMTYMnMfD3w
-video live: https://www.youtube.com/watch?v=wds3QHhCSuE
+---
+title: Batalion
+artist: Spirituál Kvintet
 capo: 3
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/spiritual-kvintet/batalion
+media:
+  - url: https://www.youtube.com/watch?v=jMTYMnMfD3w
+    type: audio
+  - url: https://www.youtube.com/watch?v=wds3QHhCSuE
+    type: video
+    setting: live
+---
 
 [Intro]
     Am   C     G    Am     C      C.  G' Am' E. Am

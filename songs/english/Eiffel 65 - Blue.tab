@@ -1,7 +1,22 @@
-audio: https://www.youtube.com/watch?v=zA52uNzx7Y4
-video: https://www.youtube.com/watch?v=68ugkg9RePc
-source: https://tabs.ultimate-guitar.com/tab/eiffel-65/blue-chords-1069218
-
+---
+title: Blue
+artist: Eiffel 65
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/eiffel-65/blue-chords-1069218
+media:
+  - url: https://www.youtube.com/watch?v=zA52uNzx7Y4
+    type: audio
+  - url: https://www.youtube.com/watch?v=68ugkg9RePc
+    type: video
+---
 
 [Verse 1]
        Gm     F           Eb

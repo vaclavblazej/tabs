@@ -1,7 +1,25 @@
-source: https://tabs.ultimate-guitar.com/tab/misc-computer-games/hades-good-riddance-tabs-3363956
-tutorial & source video: https://www.youtube.com/watch?v=dnq8dZYH_tg
-audio: https://www.youtube.com/watch?v=Yco-B4BSaj4
-
+---
+title: Good Riddance (Darren Korb)
+artist: Hades
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/misc-computer-games/hades-good-riddance-tabs-3363956
+  - url: https://www.youtube.com/watch?v=dnq8dZYH_tg
+    note: tutorial video
+media:
+  - url: https://www.youtube.com/watch?v=dnq8dZYH_tg
+    type: video
+    content: tutorial
+  - url: https://www.youtube.com/watch?v=Yco-B4BSaj4
+    type: audio
+---
 
 [Verse 1]
     Cm     Bb

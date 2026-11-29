@@ -1,4 +1,17 @@
-https://www.youtube.com/watch?v=QwVjTlTdIDQ
+---
+title: Piano Man
+artist: Billy Joel
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=QwVjTlTdIDQ
+---
 
 [Intro]
     C G F C F C D7 G

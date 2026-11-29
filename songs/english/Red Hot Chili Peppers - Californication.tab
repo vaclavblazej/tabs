@@ -1,8 +1,22 @@
-source: https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/californication-tabs-202766
-video: https://www.youtube.com/watch?v=YlUKcNNmywk
-lyrics: https://genius.com/Red-hot-chili-peppers-californication-lyrics
-
-
+---
+title: Californication
+artist: Red Hot Chili Peppers
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/californication-tabs-202766
+  - url: https://genius.com/Red-hot-chili-peppers-californication-lyrics
+    used: [lyrics]
+media:
+  - url: https://www.youtube.com/watch?v=YlUKcNNmywk
+    type: video
+---
 
 [Verse]
     Psychic spies from China try to steal your mind's elation

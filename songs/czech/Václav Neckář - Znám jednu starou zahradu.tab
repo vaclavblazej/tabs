@@ -1,7 +1,22 @@
-source: https://pisnicky-akordy.cz/vaclav-neckar/znam-jednu-starou-zahradu
-video: https://www.youtube.com/watch?v=DF_rsaGjqwM
-note: z pohádky Šíleně smutná princezna
-
+---
+title: Znám jednu starou zahradu
+artist: Václav Neckář
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/vaclav-neckar/znam-jednu-starou-zahradu
+media:
+  - url: https://www.youtube.com/watch?v=DF_rsaGjqwM
+    type: video
+notes:
+  - z pohádky Šíleně smutná princezna
+---
 
 [Verse 1]
          A

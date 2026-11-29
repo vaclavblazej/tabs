@@ -1,6 +1,18 @@
-source: https://www.youtube.com/watch?v=TWkn5LKqonA&list=PLonpEi8qBgAePcyXFO_wvZ05E0FP5DAoF
-source page: https://www.guitartabmaker.com/2015/04/the-lord-of-rings-rohan-theme-tab.html
-
+---
+title: Rohan
+artist: LOTR
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://www.youtube.com/watch?v=TWkn5LKqonA&list=PLonpEi8qBgAePcyXFO_wvZ05E0FP5DAoF
+  - url: https://www.guitartabmaker.com/2015/04/the-lord-of-rings-rohan-theme-tab.html
+---
 
 [Chords] C Dsus4 Em G
 

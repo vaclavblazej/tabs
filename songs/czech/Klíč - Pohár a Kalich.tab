@@ -1,7 +1,24 @@
-source: https://pisnicky-akordy.cz/klic/pohar-a-kalich
-video (capo 2): https://www.youtube.com/watch?v=Q6SA2UkXQPU
-live (capo 3): https://www.youtube.com/watch?v=gytHkv_O_VI&t=10s
-
+---
+title: Pohár a Kalich
+artist: Klíč
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/klic/pohar-a-kalich
+media:
+  - url: https://www.youtube.com/watch?v=Q6SA2UkXQPU
+    type: video
+    capo: 2
+  - url: https://www.youtube.com/watch?v=gytHkv_O_VI&t=10s
+    setting: live
+    capo: 3
+---
 
 [Intro]
     Em Em Em Em

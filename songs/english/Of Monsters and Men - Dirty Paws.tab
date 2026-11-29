@@ -1,7 +1,20 @@
-source: https://tabs.ultimate-guitar.com/tab/of-monsters-and-men/dirty-paws-chords-1104999
-video: https://www.youtube.com/watch?v=mCHUw7ACS8o
+---
+title: Dirty Paws
+artist: Of Monsters and Men
 capo: 3
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/of-monsters-and-men/dirty-paws-chords-1104999
+media:
+  - url: https://www.youtube.com/watch?v=mCHUw7ACS8o
+    type: video
+---
 
 [Verse]
     Am                      C

@@ -1,9 +1,26 @@
-source video: https://www.youtube.com/watch?v=DkLmj4-t34U
-video tutorial: https://www.youtube.com/watch?v=MR85mz_-_y0
-audio: https://www.youtube.com/watch?v=xUNqsfFUwhY
-lyrics: https://genius.com/The-beatles-here-comes-the-sun-lyrics
+---
+title: Here Comes The Sun
+artist: Beatles
 capo: 7
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://www.youtube.com/watch?v=DkLmj4-t34U
+    note: video
+  - url: https://genius.com/The-beatles-here-comes-the-sun-lyrics
+    used: [lyrics]
+media:
+  - url: https://www.youtube.com/watch?v=MR85mz_-_y0
+    type: video
+    content: tutorial
+  - url: https://www.youtube.com/watch?v=xUNqsfFUwhY
+    type: audio
+---
 
 [Intro] D D G A7  [2x]
 

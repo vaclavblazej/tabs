@@ -1,8 +1,25 @@
-source: https://pisnicky-akordy.cz/traband/sara
-audio: https://www.youtube.com/watch?v=rrtThz7taFA
-live video: https://www.youtube.com/watch?v=yP-H9sb75XU
-note: skipped the minor chorus variation
-
+---
+title: Sára
+artist: Traband
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/traband/sara
+media:
+  - url: https://www.youtube.com/watch?v=rrtThz7taFA
+    type: audio
+  - url: https://www.youtube.com/watch?v=yP-H9sb75XU
+    type: video
+    setting: live
+notes:
+  - skipped the minor chorus variation
+---
 
 [Chorus]
     Am    Em    F             C

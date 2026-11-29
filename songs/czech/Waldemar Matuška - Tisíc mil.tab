@@ -1,6 +1,20 @@
-source: https://pisnicky-akordy.cz/waldemar-matuska/tisic-mil
-audio: https://www.youtube.com/watch?v=ESNFWiGVnO8
-
+---
+title: Tisíc mil
+artist: Waldemar Matuška
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/waldemar-matuska/tisic-mil
+media:
+  - url: https://www.youtube.com/watch?v=ESNFWiGVnO8
+    type: audio
+---
 
 [Intro]  G Em Am C Am D7 G G
 

@@ -1,7 +1,23 @@
-audio: https://www.youtube.com/watch?v=XOrygf_iLhw
-inspiration: https://www.youtube.com/watch?v=gZjpW8pewQo
-source: custom but inspired by the arrangement of Riebeck (https://drive.google.com/file/d/1u24vlBHm8Cyq-MZwhpmfIG-XUwuAfgT0/view)
-
+---
+title: 14.3 Billion Years
+artist: Outer Wilds
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://www.youtube.com/watch?v=gZjpW8pewQo
+    used: [inspiration]
+  - url: https://drive.google.com/file/d/1u24vlBHm8Cyq-MZwhpmfIG-XUwuAfgT0/view
+    note: custom but inspired by the arrangement of Riebeck ( )
+media:
+  - url: https://www.youtube.com/watch?v=XOrygf_iLhw
+    type: audio
+---
 
 [Intro]
 e|---3---3---3---3---3---3---3---3-|

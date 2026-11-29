@@ -1,7 +1,24 @@
-source: https://pisnicky-akordy.cz/jarek-nohavica/pochod-marodu
-video: capo 5 https://www.youtube.com/watch?v=yr9O26FGcY4
-audio: capo 3 https://www.youtube.com/watch?v=1_3DDRUIDNg
-
+---
+title: Pochod marodů
+artist: Jaromír Nohavica
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/jarek-nohavica/pochod-marodu
+media:
+  - url: https://www.youtube.com/watch?v=yr9O26FGcY4
+    type: video
+    note: capo 5
+  - url: https://www.youtube.com/watch?v=1_3DDRUIDNg
+    type: audio
+    note: capo 3
+---
 
 [Verse 1]
        Am    Am   Am    C       G    F    Am   Am

@@ -1,6 +1,20 @@
-source: https://pisnicky-akordy.cz/ivan-hlas/jednou-mi-fotr-povida
-audio: https://www.youtube.com/watch?v=E4Ci4FkKs9I
-
+---
+title: Jednou mi fotr povídá
+artist: Ivan Hlas
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/ivan-hlas/jednou-mi-fotr-povida
+media:
+  - url: https://www.youtube.com/watch?v=E4Ci4FkKs9I
+    type: audio
+---
 
 [Intro] A7 D7 E A7
 

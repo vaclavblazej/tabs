@@ -1,7 +1,21 @@
-source: https://pisnicky-akordy.cz/udg/kurtizana
-source: https://tabs.ultimate-guitar.com/tab/2694582
-audio: https://www.youtube.com/watch?v=xYaa1_g2nag
-
+---
+title: Kurtizána
+artist: UDG
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/udg/kurtizana
+  - url: https://tabs.ultimate-guitar.com/tab/2694582
+media:
+  - url: https://www.youtube.com/watch?v=xYaa1_g2nag
+    type: audio
+---
 
 [Intro]  Em C D D  [4x]
 

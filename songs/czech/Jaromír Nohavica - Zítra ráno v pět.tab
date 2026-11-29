@@ -1,6 +1,20 @@
-original tabs: https://pisnicky-akordy.cz/jarek-nohavica/zitra-rano-v-pet
-audio: https://www.youtube.com/watch?v=dqZKSJ-2yfc&t=38s
-
+---
+title: Zítra ráno v pět
+artist: Jaromír Nohavica
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/jarek-nohavica/zitra-rano-v-pet
+media:
+  - url: https://www.youtube.com/watch?v=dqZKSJ-2yfc&t=38s
+    type: audio
+---
 
 [Verse 1]
           Em           Em    G           G

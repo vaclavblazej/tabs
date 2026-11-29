@@ -1,3 +1,16 @@
+---
+title: Hurt
+artist: Johny Cash
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+---
+
 [Verse] Am C D
     I hurt myself today
     To see if I still feel

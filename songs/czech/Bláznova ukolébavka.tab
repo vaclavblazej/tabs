@@ -1,6 +1,19 @@
-source: https://pisnicky-akordy.cz/taborove-pisne/blaznova-ukolebavka
-audio: https://www.youtube.com/watch?v=pPV6uMQYIFI
-
+---
+title: Bláznova ukolébavka
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/taborove-pisne/blaznova-ukolebavka
+media:
+  - url: https://www.youtube.com/watch?v=pPV6uMQYIFI
+    type: audio
+---
 
 [Verse 1]
     D               A              G           D

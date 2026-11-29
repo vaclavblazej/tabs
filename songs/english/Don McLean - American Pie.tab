@@ -1,6 +1,20 @@
-source: https://tabs.ultimate-guitar.com/tab/don-mclean/american-pie-chords-1089421
-audio: https://www.youtube.com/watch?v=PRpiBpDy7MQ
-
+---
+title: American Pie
+artist: Don McLean
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/don-mclean/american-pie-chords-1089421
+media:
+  - url: https://www.youtube.com/watch?v=PRpiBpDy7MQ
+    type: audio
+---
 
 [Verse 1]
       G.    D.   Em

@@ -1,7 +1,21 @@
-source: https://pisnicky-akordy.cz/olympic/okno-me-lasky
-source: https://supermusic.cz/skupina.php?idpiesne=161749
-audio: https://www.youtube.com/watch?v=0Tbl0EWUDUU
-
+---
+title: Okno mé lásky
+artist: Olympic
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/olympic/okno-me-lasky
+  - url: https://supermusic.cz/skupina.php?idpiesne=161749
+media:
+  - url: https://www.youtube.com/watch?v=0Tbl0EWUDUU
+    type: audio
+---
 
 [Verse 1]
     C                     F

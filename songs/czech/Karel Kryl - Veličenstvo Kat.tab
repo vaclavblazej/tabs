@@ -1,7 +1,24 @@
-source: https://pisnicky-akordy.cz/karel-kryl/velicenstvo-kat
-audio: tuning -1 https://www.youtube.com/watch?v=CJ81xkUnfUY
-video live: https://www.youtube.com/watch?v=HRNg4sGVeJo
-
+---
+title: Veličenstvo Kat
+artist: Karel Kryl
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/karel-kryl/velicenstvo-kat
+media:
+  - url: https://www.youtube.com/watch?v=CJ81xkUnfUY
+    type: audio
+    note: tuning -1
+  - url: https://www.youtube.com/watch?v=HRNg4sGVeJo
+    type: video
+    setting: live
+---
 
 [Intro]  Em Am Em H7  [2x]
 [Verse 1]

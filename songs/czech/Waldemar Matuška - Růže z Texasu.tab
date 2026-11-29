@@ -1,5 +1,17 @@
-source: https://pisnicky-akordy.cz/waldemar-matuska/ruze-z-texasu
-
+---
+title: Růže z Texasu
+artist: Waldemar Matuška
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/waldemar-matuska/ruze-z-texasu
+---
 
 [Verse 1]
      C             C7          F            C

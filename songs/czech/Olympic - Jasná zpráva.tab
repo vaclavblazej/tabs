@@ -1,7 +1,21 @@
-source: https://pisnicky-akordy.cz/olympic/jasna-zprava
-source: https://supermusic.cz/skupina.php?idpiesne=53215
-audio: https://www.youtube.com/watch?v=iZhLqDh-lVY
-
+---
+title: Jasná zpráva
+artist: Olympic
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/olympic/jasna-zprava
+  - url: https://supermusic.cz/skupina.php?idpiesne=53215
+media:
+  - url: https://www.youtube.com/watch?v=iZhLqDh-lVY
+    type: audio
+---
 
 [Intro Solo]  G Em.C. D Am.C. G  [2x]
 

@@ -1,7 +1,20 @@
-source: https://tabs.ultimate-guitar.com/tab/mike-oldfield/moonlight-shadow-chords-969267
-video: https://www.youtube.com/watch?v=e80qhyovOnA
+---
+title: Moonlight Shadow
+artist: Mike Oldfield ft. Maggie Reilly
 capo: 4
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/mike-oldfield/moonlight-shadow-chords-969267
+media:
+  - url: https://www.youtube.com/watch?v=e80qhyovOnA
+    type: video
+---
 
 [Verse 1]
         Am                   F

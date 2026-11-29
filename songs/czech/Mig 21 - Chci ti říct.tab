@@ -1,5 +1,17 @@
-source: https://pisnicky-akordy.cz/mig-21/chci-ti-rict
-
+---
+title: Chci ti říct
+artist: Mig 21
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/mig-21/chci-ti-rict
+---
 
 [Intro]  Gm C Gm C  [2x]
 

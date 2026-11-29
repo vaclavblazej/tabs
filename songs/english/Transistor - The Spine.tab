@@ -1,7 +1,20 @@
-source: https://tabs.ultimate-guitar.com/tab/darren-korb/the-spine-chords-1726351
-audio: https://www.youtube.com/watch?v=41tIUr_ex3g
+---
+title: The Spine
+artist: Transistor
 capo: 4
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/darren-korb/the-spine-chords-1726351
+media:
+  - url: https://www.youtube.com/watch?v=41tIUr_ex3g
+    type: audio
+---
 
 [Intro] Em  Cmaj7  Em6/C#   Cmaj7
 

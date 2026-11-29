@@ -1,7 +1,23 @@
-source: https://pisnicky-akordy.cz/buty/jednou-rano
-source cover: https://www.youtube.com/watch?v=k3xFvP38LiU
-audio (tuning -1): https://www.youtube.com/watch?v=Ixm411vCAhU
-
+---
+title: Jednou Ráno
+artist: Buty
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/buty/jednou-rano
+  - url: https://www.youtube.com/watch?v=k3xFvP38LiU
+    note: cover
+media:
+  - url: https://www.youtube.com/watch?v=Ixm411vCAhU
+    type: audio
+    pitch: -1
+---
 
 [Intro]  Gm A Dm Gm Bb A Dm Dm  [2x]
 

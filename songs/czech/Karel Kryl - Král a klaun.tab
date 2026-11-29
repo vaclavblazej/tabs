@@ -1,6 +1,18 @@
-video: https://www.youtube.com/watch?v=Wj8BuvEj56I
-tuning: -1
-
+---
+title: Král a klaun
+artist: Karel Kryl
+capo: 0
+pitch: -1
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=Wj8BuvEj56I
+    type: video
+---
 
 [Intro] G H C G A7
 

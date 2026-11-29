@@ -1,8 +1,21 @@
-source: https://tabs.ultimate-guitar.com/tab/john-lennon/imagine-tabs-113438
-source: https://www.youtube.com/watch?v=UbybB9Cayvk
-lyrics: https://genius.com/John-lennon-imagine-lyrics
-
-!missing some chords
+---
+title: Imagine
+artist: John Lennon
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: incomplete
+  todo:
+    - missing some chords
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/john-lennon/imagine-tabs-113438
+  - url: https://www.youtube.com/watch?v=UbybB9Cayvk
+  - url: https://genius.com/John-lennon-imagine-lyrics
+    used: [lyrics]
+---
 
 [Verse] C F
     Imagine there's no heaven

@@ -1,6 +1,21 @@
-original: https://tabs.ultimate-guitar.com/tab/pink-floyd/high-hopes-chords-1407550
-original: https://www.bigchords.com/pink_floyd_chords/high_hopes_tab.html
-audio: https://www.youtube.com/watch?v=BGBM5vWiBLo
+---
+title: High Hopes
+artist: Pink Floyd
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/pink-floyd/high-hopes-chords-1407550
+  - url: https://www.bigchords.com/pink_floyd_chords/high_hopes_tab.html
+media:
+  - url: https://www.youtube.com/watch?v=BGBM5vWiBLo
+    type: audio
+---
 
 [Motive]
 [Verse]

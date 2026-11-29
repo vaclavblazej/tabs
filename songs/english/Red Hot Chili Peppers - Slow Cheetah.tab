@@ -1,8 +1,20 @@
-source: https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/slow-cheetah-tabs-368421
-video: https://www.youtube.com/watch?v=cXKdPY33X5E
-
-capo 6
-
+---
+title: Slow Cheetah
+artist: Red Hot Chili Peppers
+capo: 6
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/slow-cheetah-tabs-368421
+media:
+  - url: https://www.youtube.com/watch?v=cXKdPY33X5E
+    type: video
+---
 
 [Melody]  Em G Asus2 C
 

@@ -1,7 +1,20 @@
-video: https://www.youtube.com/watch?v=bx1Bh8ZvH84
-tutorial: https://www.youtube.com/watch?v=o8wM8inaqmo
+---
+title: Wonderwall
+artist: Oasis
 capo: 2
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=bx1Bh8ZvH84
+    type: video
+  - url: https://www.youtube.com/watch?v=o8wM8inaqmo
+    content: tutorial
+---
 
 [Intro] Em G D A7
 

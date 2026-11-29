@@ -1,8 +1,26 @@
-source: https://pisnicky-akordy.cz/karel-kryl/morituri-te-salutant
-audio: tuning -1 https://www.youtube.com/watch?v=nrM_tMSctlg
-video live: https://www.youtube.com/watch?v=vp7WNjlmMTs
-note: G and H are played on 3th and 7th fret
-
+---
+title: Morituri te salutant
+artist: Karel Kryl
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/karel-kryl/morituri-te-salutant
+media:
+  - url: https://www.youtube.com/watch?v=nrM_tMSctlg
+    type: audio
+    note: tuning -1
+  - url: https://www.youtube.com/watch?v=vp7WNjlmMTs
+    type: video
+    setting: live
+notes:
+  - G and H are played on 3th and 7th fret
+---
 
 [Intro] Em D Em D
 

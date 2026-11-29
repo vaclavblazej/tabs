@@ -1,6 +1,23 @@
-original: https://tabs.ultimate-guitar.com/tab/amaranthe/hunger_chords_1472393
-video live: https://www.youtube.com/watch?v=kDI7TQIfFHI
-audio: https://www.youtube.com/watch?v=bz3b7JbeP00
+---
+title: Hunger
+artist: Amaranthe
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/amaranthe/hunger_chords_1472393
+media:
+  - url: https://www.youtube.com/watch?v=kDI7TQIfFHI
+    type: video
+    setting: live
+  - url: https://www.youtube.com/watch?v=bz3b7JbeP00
+    type: audio
+---
 
 [Intro]
     Em, D'  [3x]

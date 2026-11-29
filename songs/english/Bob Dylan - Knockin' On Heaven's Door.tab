@@ -1,6 +1,20 @@
-source: https://pisnicky-akordy.cz/bob-dylan/knockin-on-heaven-s-door
-audio: https://www.youtube.com/watch?v=rm9coqlk8fY
-
+---
+title: Knockin' On Heaven's Door
+artist: Bob Dylan
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/bob-dylan/knockin-on-heaven-s-door
+media:
+  - url: https://www.youtube.com/watch?v=rm9coqlk8fY
+    type: audio
+---
 
 [Intro]  G D Am Am  G D C C  [2x]
     oo oo-oo oo

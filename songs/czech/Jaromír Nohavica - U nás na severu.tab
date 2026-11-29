@@ -1,6 +1,20 @@
-original: https://pisnicky-akordy.cz/jarek-nohavica/u-nas-na-severu
-audio: https://www.youtube.com/watch?v=vxjpS2zrxPI
-
+---
+title: U nás na severu
+artist: Jaromír Nohavica
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/jarek-nohavica/u-nas-na-severu
+media:
+  - url: https://www.youtube.com/watch?v=vxjpS2zrxPI
+    type: audio
+---
 
 [Verse]
     Em             Am         H7    Em

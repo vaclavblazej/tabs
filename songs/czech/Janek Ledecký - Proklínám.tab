@@ -1,6 +1,20 @@
-original: https://pisnicky-akordy.cz/janek-ledecky/proklinam
-video: https://www.youtube.com/watch?v=osXhFxZoqc0
-
+---
+title: Proklínám
+artist: Janek Ledecký
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/janek-ledecky/proklinam
+media:
+  - url: https://www.youtube.com/watch?v=osXhFxZoqc0
+    type: video
+---
 
 [Verse]
     Am             F          Dm       C' G'

@@ -1,7 +1,21 @@
-source: https://pisnicky-akordy.cz/karel-gott/byt-stale-mlad
-video live: https://www.youtube.com/watch?v=iy19qNYjOis
+---
+title: Být stále mlád
+artist: Karel Gott
 capo: 2
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/karel-gott/byt-stale-mlad
+media:
+  - url: https://www.youtube.com/watch?v=iy19qNYjOis
+    type: video
+    setting: live
+---
 
 [Verse 1]
     G          D             Em

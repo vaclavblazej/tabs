@@ -1,7 +1,24 @@
-lyrics: https://genius.com/System-of-a-down-toxicity-lyrics
-video: https://www.youtube.com/watch?v=iywaBOMvYLI
-video cover: https://www.youtube.com/watch?v=Q-MUs_OE3mQ
-
+---
+title: Toxicity
+artist: System of a Down
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://genius.com/System-of-a-down-toxicity-lyrics
+    used: [lyrics]
+media:
+  - url: https://www.youtube.com/watch?v=iywaBOMvYLI
+    type: video
+  - url: https://www.youtube.com/watch?v=Q-MUs_OE3mQ
+    type: video
+    performer: other
+---
 
 [Verse] Cm Cm D# D#  [4x]
     Conversion, software version 7.0

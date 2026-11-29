@@ -1,6 +1,20 @@
-source: https://supermusic.cz/skupina.php?idpiesne=328100&sid=
-video: https://www.youtube.com/watch?v=ql9-82oV2JE
-
+---
+title: You're Gonna Go Far, Kid
+artist: The Offspring
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://supermusic.cz/skupina.php?idpiesne=328100&sid=
+media:
+  - url: https://www.youtube.com/watch?v=ql9-82oV2JE
+    type: video
+---
 
 [Intro] Am F C G [2x]
     Show me how to lie, you're getting better all the time

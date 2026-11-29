@@ -1,5 +1,20 @@
-source: https://supermusic.cz/skupina.php?idpiesne=903351
-video: https://www.youtube.com/watch?v=Gyk6FMPlvTE
+---
+title: Na vodě
+artist: Xindl X
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://supermusic.cz/skupina.php?idpiesne=903351
+media:
+  - url: https://www.youtube.com/watch?v=Gyk6FMPlvTE
+    type: video
+---
 
 [Intro] C G/B Ami.Ami/G F.F/G  [2x]
 

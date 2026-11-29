@@ -1,5 +1,19 @@
-audio: with capo 2, or D Hm D A7 https://www.youtube.com/watch?v=jIPwzMgPVqE
-
+---
+title: Anděl
+artist: Karel Kryl
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=jIPwzMgPVqE
+    type: audio
+    note: with capo 2, or D Hm D A7
+---
 
 [Verse 1]
     C         Am           C         G7

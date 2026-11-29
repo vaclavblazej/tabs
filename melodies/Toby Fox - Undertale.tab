@@ -1,9 +1,24 @@
-live audio: https://www.youtube.com/watch?v=WQTPxrDeqTg
-source: lovely guitar Arrangement by Justin Ly for the audio above: http://www.mediafire.com/file/7keaqqdqgkq8tnq/Undertale_Tab_%2528Arrangement_by_Justin_Ly%2529.pdf/file
-change: the tab tempo was completely fixed, and the terrible bass choice at 2:38 is also changed
-
-capo 1
-
+---
+title: Undertale
+artist: Toby Fox
+capo: 1
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: http://www.mediafire.com/file/7keaqqdqgkq8tnq/Undertale_Tab_%2528Arrangement_by_Justin_Ly%2529.pdf/file
+    note: lovely guitar Arrangement by Justin Ly for the audio above
+media:
+  - url: https://www.youtube.com/watch?v=WQTPxrDeqTg
+    type: audio
+    setting: live
+notes:
+  - "change: the tab tempo was completely fixed, and the terrible bass choice at 2:38 is also changed"
+---
 
 [Intro]
 e|---0-----------------------------|---0-------------------2-0-----0-|

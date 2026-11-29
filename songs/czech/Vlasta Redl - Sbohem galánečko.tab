@@ -1,5 +1,20 @@
-source: https://pisnicky-akordy.cz/vlasta-redl/sbohem-galanecko
-live: https://www.youtube.com/watch?v=ravx37dBHhU
+---
+title: Sbohem galánečko
+artist: Vlasta Redl
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/vlasta-redl/sbohem-galanecko
+media:
+  - url: https://www.youtube.com/watch?v=ravx37dBHhU
+    setting: live
+---
 
 [Verse 1]
     G           Em     Am          D7 G G'A7'

@@ -1,7 +1,21 @@
-source: https://www.youtube.com/watch?v=OoCNvcBMP8E
-video live: https://www.youtube.com/watch?v=OoCNvcBMP8E
+---
+title: Podvod
+artist: Nedvědi
 capo: 2
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://www.youtube.com/watch?v=OoCNvcBMP8E
+media:
+  - url: https://www.youtube.com/watch?v=OoCNvcBMP8E
+    type: video
+    setting: live
+---
 
 [Verse 1]
     Em                                    Am

@@ -1,7 +1,20 @@
-source: https://pisnicky-akordy.cz/karel-plihal/rada-se-miluje
-video: https://www.youtube.com/watch?v=WCoPysFfhz4
+---
+title: Ráda se miluje
+artist: Karel Plíhal
 capo: 2
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/karel-plihal/rada-se-miluje
+media:
+  - url: https://www.youtube.com/watch?v=WCoPysFfhz4
+    type: video
+---
 
 [Chorus]
     Am             G.    C.  F.      Em.       Am

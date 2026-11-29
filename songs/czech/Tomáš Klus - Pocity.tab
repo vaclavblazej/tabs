@@ -1,6 +1,20 @@
-source: https://pisnicky-akordy.cz/tomas-klus/pocity
-audio: https://www.youtube.com/watch?v=WNYQrwP0KC8
-
+---
+title: Pocity
+artist: Tomáš Klus
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/tomas-klus/pocity
+media:
+  - url: https://www.youtube.com/watch?v=WNYQrwP0KC8
+    type: audio
+---
 
 C G Am F
 

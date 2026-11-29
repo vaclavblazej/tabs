@@ -1,5 +1,20 @@
-video: https://www.youtube.com/watch?v=xwtdhWltSIg
-lyrics phrasing is very arbitrary, so they are writen synced with beats
+---
+title: Losing My Religion
+artist: R.E.M.
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=xwtdhWltSIg
+    type: video
+notes:
+  - lyrics phrasing is very arbitrary, so they are writen synced with beats
+---
 
 [Intro]
     F. Dm' G'  Am' Am/B' Am/C' Am/D'

@@ -1,8 +1,24 @@
-source: https://pisnicky-akordy.cz/klic/omnia-vincit-amor
-audio: https://www.youtube.com/watch?v=Hu5Ns0e2a7Q
-video: https://www.youtube.com/watch?v=xj_f8Soafrc
-live: https://www.youtube.com/watch?v=FS1h7j46Bp4
-
+---
+title: Omnia Vincit Amor
+artist: Klíč
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/klic/omnia-vincit-amor
+media:
+  - url: https://www.youtube.com/watch?v=Hu5Ns0e2a7Q
+    type: audio
+  - url: https://www.youtube.com/watch?v=xj_f8Soafrc
+    type: video
+  - url: https://www.youtube.com/watch?v=FS1h7j46Bp4
+    setting: live
+---
 
 [Intro]  F. C. Dm. Am. B. C. Dm
 

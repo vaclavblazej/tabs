@@ -1,6 +1,20 @@
-source: https://pisnicky-akordy.cz/jiri-schelinger/jahody-mrazeny
-video: https://www.youtube.com/watch?v=LAzx_z7N6YE
-
+---
+title: Jahody mražený
+artist: Jiří Schelinger
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/jiri-schelinger/jahody-mrazeny
+media:
+  - url: https://www.youtube.com/watch?v=LAzx_z7N6YE
+    type: video
+---
 
 [Verse 1]
     A               A     D               A

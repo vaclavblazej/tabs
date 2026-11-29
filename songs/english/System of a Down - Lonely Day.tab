@@ -1,9 +1,23 @@
-source: https://tabs.ultimate-guitar.com/tab/system-of-a-down/lonely-day-tabs-975288
-video: https://www.youtube.com/watch?v=DnGdoEa1tPg
-tuning: -1
-low voice capo: 4+
-note: ! missing solo
-
+---
+title: Lonely Day
+artist: System of a Down
+capo: 0
+pitch: -1
+tuning: standard
+status:
+  state: incomplete
+  todo:
+    - missing solo
+    - check capo and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/system-of-a-down/lonely-day-tabs-975288
+media:
+  - url: https://www.youtube.com/watch?v=DnGdoEa1tPg
+    type: video
+notes:
+  - "low voice capo: 4+"
+---
 
 [Verse] Am F6 C E7
     Such a lonely day

@@ -1,7 +1,23 @@
-audio: https://www.youtube.com/watch?v=bDSNVdsHbqA
-live video: https://www.youtube.com/watch?v=pLj6qmsICQY
-note: early releases did not have Verse 4
-
+---
+title: Bedna vod whisky
+artist: Miki Ryvola
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=bDSNVdsHbqA
+    type: audio
+  - url: https://www.youtube.com/watch?v=pLj6qmsICQY
+    type: video
+    setting: live
+notes:
+  - early releases did not have Verse 4
+---
 
 [Verse 1]
     Am           C        Am             E

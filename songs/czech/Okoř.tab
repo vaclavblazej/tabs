@@ -1,6 +1,19 @@
-source: https://pisnicky-akordy.cz/taborove-pisne/okor
-audio: https://www.youtube.com/watch?v=44tj8qChW10
-
+---
+title: Okoř
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/taborove-pisne/okor
+media:
+  - url: https://www.youtube.com/watch?v=44tj8qChW10
+    type: audio
+---
 
 [Verse 1]
     D                D

@@ -1,7 +1,21 @@
-source: https://tabs.ultimate-guitar.com/tab/darren-korb/the-pantheon-chords-1404777
-lyrics: https://genius.com/Darren-korb-the-pantheon-aint-gonna-catch-you-lyrics
-singing capo: 3+
-
+---
+title: The Pantheon (Ain't Gonna Catch You)
+artist: Bastion
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/darren-korb/the-pantheon-chords-1404777
+  - url: https://genius.com/Darren-korb-the-pantheon-aint-gonna-catch-you-lyrics
+    used: [lyrics]
+notes:
+  - "singing capo: 3+"
+---
 
 [Intro]  E5 E5 'G  [2x]
 

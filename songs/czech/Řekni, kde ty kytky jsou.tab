@@ -1,6 +1,20 @@
-source: https://pisnicky-akordy.cz/taborove-pisne/rekni-kde-ty-kytky-jsou
-audio (tunining -2): https://www.youtube.com/watch?v=yZQ4FtRJEkQ
-
+---
+title: Řekni, kde ty kytky jsou
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/taborove-pisne/rekni-kde-ty-kytky-jsou
+media:
+  - url: https://www.youtube.com/watch?v=yZQ4FtRJEkQ
+    type: audio
+    pitch: -2
+---
 
 [Verse 1]
     G             Em          C            D

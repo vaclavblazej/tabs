@@ -1,6 +1,20 @@
-source: https://tabs.ultimate-guitar.com/tab/randy-newman/short-people-chords-77996
-video: https://www.youtube.com/watch?v=8bfyS-S-IJs
-
+---
+title: Short People
+artist: Randy Newman
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/randy-newman/short-people-chords-77996
+media:
+  - url: https://www.youtube.com/watch?v=8bfyS-S-IJs
+    type: video
+---
 
 [Intro]  A F#m7 B7 E7sus4  [x2]
 

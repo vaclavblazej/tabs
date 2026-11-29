@@ -1,5 +1,17 @@
-source: https://pisnicky-akordy.cz/tomas-klus/nina
-
+---
+title: Nina
+artist: Tomáš Klus
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/tomas-klus/nina
+---
 
   D
 Dnes v noci jsem ze spaní křičela tvoje jméno,

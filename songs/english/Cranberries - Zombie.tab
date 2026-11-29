@@ -1,7 +1,21 @@
-video: https://www.youtube.com/watch?v=6Ejga4kJUts
-source: https://tabs.ultimate-guitar.com/tab/the-cranberries/zombie-tabs-38148
-note: missing solo
-
+---
+title: Zombie
+artist: Cranberries
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: incomplete
+  todo:
+    - missing solo
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/the-cranberries/zombie-tabs-38148
+media:
+  - url: https://www.youtube.com/watch?v=6Ejga4kJUts
+    type: video
+---
 
 [Intro]
 

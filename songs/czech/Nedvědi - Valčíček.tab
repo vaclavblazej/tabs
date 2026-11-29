@@ -1,6 +1,21 @@
-source: https://pisnicky-akordy.cz/nedvedi/valcicek
-video live: https://www.youtube.com/watch?v=7v37eJnb9J0
-
+---
+title: Valčíček
+artist: Nedvědi
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/nedvedi/valcicek
+media:
+  - url: https://www.youtube.com/watch?v=7v37eJnb9J0
+    type: video
+    setting: live
+---
 
 [Chorus]
           C                       G7

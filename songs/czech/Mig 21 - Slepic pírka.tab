@@ -1,6 +1,20 @@
-source: https://pisnicky-akordy.cz/mig-21/slepic-pirka
-video: https://www.youtube.com/watch?v=vYz-i7re2Zo
-
+---
+title: Slepic pírka
+artist: Mig 21
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/mig-21/slepic-pirka
+media:
+  - url: https://www.youtube.com/watch?v=vYz-i7re2Zo
+    type: video
+---
 
 [Verse 1]
     F#m                   D

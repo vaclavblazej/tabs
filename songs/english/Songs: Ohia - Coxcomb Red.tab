@@ -1,6 +1,18 @@
-audio: https://www.youtube.com/watch?v=fJby2fs0SQI
+---
+title: Coxcomb Red
+artist: "Songs: Ohia"
 capo: 1
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=fJby2fs0SQI
+    type: audio
+---
 
 [Intro] Am G Dm Am [2x]
 

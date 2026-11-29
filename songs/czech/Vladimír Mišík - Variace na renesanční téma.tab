@@ -1,6 +1,19 @@
-audio: https://www.youtube.com/watch?v=dw-Tz255GFg
-text: Václav Hrabě
-
+---
+title: Variace na renesanční téma
+artist: Vladimír Mišík
+lyricist: Václav Hrabě
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=dw-Tz255GFg
+    type: audio
+---
 
 [Intro + Solo]
     Am F G Am  [8x]

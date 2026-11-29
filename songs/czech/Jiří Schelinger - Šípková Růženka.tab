@@ -1,8 +1,23 @@
-source: https://pisnicky-akordy.cz/jiri-schelinger/sipkova-ruzenka
-audio: weird tuning https://www.youtube.com/watch?v=gpnYdXV4uxs
-tutorial: https://www.youtube.com/watch?v=ZaWcl6dVm_U
+---
+title: Šípková Růženka
+artist: Jiří Schelinger
 capo: 3
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/jiri-schelinger/sipkova-ruzenka
+media:
+  - url: https://www.youtube.com/watch?v=gpnYdXV4uxs
+    type: audio
+    note: weird tuning
+  - url: https://www.youtube.com/watch?v=ZaWcl6dVm_U
+    content: tutorial
+---
 
 [Intro] Em D Hm Em
 

@@ -1,6 +1,20 @@
-audio: https://www.youtube.com/watch?v=Jz8c17upEwM
-note: originally is played starting with Cm and low E tuned down to C
-
+---
+title: Build That Wall
+artist: Bastion
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=Jz8c17upEwM
+    type: audio
+notes:
+  - originally is played starting with Cm and low E tuned down to C
+---
 
 [Intro humming]
      - - Dm Dm  Dm Dm Gm Gm  Dm Am Dm -

@@ -1,6 +1,20 @@
-source: https://pisnicky-akordy.cz/tomas-klus/marie
-audio: https://www.youtube.com/watch?v=56r7X9YF8kQhttps://www.youtube.com/watch?v=56r7X9YF8kQ&t=37s
-
+---
+title: Marie
+artist: Tomáš Klus
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/tomas-klus/marie
+media:
+  - url: https://www.youtube.com/watch?v=56r7X9YF8kQhttps://www.youtube.com/watch?v=56r7X9YF8kQ&t=37s
+    type: audio
+---
 
 [Verse 1]
        F         A

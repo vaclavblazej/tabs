@@ -1,8 +1,25 @@
-original: https://pisnicky-akordy.cz/mnaga-zdorp/nagasaki-hirosima
-video live: https://www.youtube.com/watch?v=2vIIih6P_jc Plíhal hraje capo 2 od C, sedí tab bez capo
-video live: https://www.youtube.com/watch?v=wc02I9LuNLs
+---
+title: Nagasaki Hirošima
+artist: Karel Plíhal
 capo: 1
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/mnaga-zdorp/nagasaki-hirosima
+media:
+  - url: https://www.youtube.com/watch?v=2vIIih6P_jc
+    type: video
+    setting: live
+    note: Plíhal hraje capo 2 od C, sedí tab bez capo
+  - url: https://www.youtube.com/watch?v=wc02I9LuNLs
+    type: video
+    setting: live
+---
 
 [Intro]
     D A G A D A G A

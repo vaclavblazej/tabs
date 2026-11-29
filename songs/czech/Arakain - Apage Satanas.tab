@@ -1,7 +1,22 @@
-source: https://pisnicky-akordy.cz/arakain/apage-satanas
-source (tutorial): https://youtu.be/oOtoSHttBRo?t=330
-audio: https://www.youtube.com/watch?v=KA3siElTmLs
-tuning: -1
+---
+title: Apage Satanas
+artist: Arakain
+capo: 0
+pitch: -1
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/arakain/apage-satanas
+  - url: https://youtu.be/oOtoSHttBRo?t=330
+    note: tutorial
+media:
+  - url: https://www.youtube.com/watch?v=KA3siElTmLs
+    type: audio
+---
 
 [Intro]  Em D G G  Am Em D D
 

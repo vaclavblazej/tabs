@@ -1,6 +1,21 @@
-source: https://pisnicky-akordy.cz/pisnicky-z-muzikalu/balada-pro-banditu-zabili-zabili
-live audio: https://www.youtube.com/watch?v=FjHC2bRcFcI
-
+---
+title: Zabili, zabili
+artist: Balada pro banditu
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/pisnicky-z-muzikalu/balada-pro-banditu-zabili-zabili
+media:
+  - url: https://www.youtube.com/watch?v=FjHC2bRcFcI
+    type: audio
+    setting: live
+---
 
 [Verse 1]
     C         F        Dm           Dm.   C.

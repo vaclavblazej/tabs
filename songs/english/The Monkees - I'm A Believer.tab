@@ -1,8 +1,19 @@
-audio: https://www.youtube.com/watch?v=_DQBtCW_1i8
-
-!missing interplay
-
-tone -1
+---
+title: I'm A Believer
+artist: The Monkees
+capo: 0
+pitch: -1
+tuning: standard
+status:
+  state: incomplete
+  todo:
+    - missing interplay
+    - check capo and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=_DQBtCW_1i8
+    type: audio
+---
 
 [Verse 1]
     G                  D            G          G

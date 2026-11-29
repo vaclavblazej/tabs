@@ -1,6 +1,20 @@
-source: https://pisnicky-akordy.cz/traband/cernej-pasazer
-video: https://www.youtube.com/watch?v=naT9Gp4bVr4&t=12s
-
+---
+title: Černej Pasažér
+artist: Traband
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/traband/cernej-pasazer
+media:
+  - url: https://www.youtube.com/watch?v=naT9Gp4bVr4&t=12s
+    type: video
+---
 
 [Intro]  Dm Dm Dm Dm 
 

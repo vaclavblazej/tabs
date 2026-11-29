@@ -1,5 +1,20 @@
-source: https://tabs.ultimate-guitar.com/tab/pink-floyd/is-there-anybody-out-there-tabs-5243
-audio: https://youtu.be/fNLhxKpfCnA?t=65
+---
+title: Is There Anybody Out There
+artist: Pink Floyd
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/pink-floyd/is-there-anybody-out-there-tabs-5243
+media:
+  - url: https://youtu.be/fNLhxKpfCnA?t=65
+    type: audio
+---
 
 e|-----------------|
 B|-----------------| [8x]

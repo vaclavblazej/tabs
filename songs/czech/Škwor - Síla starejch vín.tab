@@ -1,6 +1,21 @@
-source: https://pisnicky-akordy.cz/skwor/sila-starejch-vin
-video (tuned -1): https://www.youtube.com/watch?v=WybFA3lZCSA
-
+---
+title: Síla starejch vín
+artist: Škwor
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/skwor/sila-starejch-vin
+media:
+  - url: https://www.youtube.com/watch?v=WybFA3lZCSA
+    type: video
+    pitch: -1
+---
 
 [Intro] A E F#m D  F#m D F#m E
         A A

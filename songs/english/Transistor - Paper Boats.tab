@@ -1,8 +1,22 @@
-audio: https://www.youtube.com/watch?v=vFrjMq4aL-g
-author: Darren Krob
-awesome original tab: https://store.supergiantgames.com/products/transistor-sheet-music
+---
+title: Paper Boats
+artist: Transistor
+composer: Darren Krob
 capo: 5
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://store.supergiantgames.com/products/transistor-sheet-music
+    note: awesome original tab
+media:
+  - url: https://www.youtube.com/watch?v=vFrjMq4aL-g
+    type: audio
+---
 
 [Intro]
 

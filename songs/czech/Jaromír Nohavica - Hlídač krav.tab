@@ -1,6 +1,20 @@
-source: https://pisnicky-akordy.cz/jarek-nohavica/hlidac-krav
-audio: https://www.youtube.com/watch?v=eQ6qdGmGbNA
-
+---
+title: Hlídač krav
+artist: Jaromír Nohavica
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/jarek-nohavica/hlidac-krav
+media:
+  - url: https://www.youtube.com/watch?v=eQ6qdGmGbNA
+    type: audio
+---
 
 [Intro]  D D G. A7. D  [2x]
 

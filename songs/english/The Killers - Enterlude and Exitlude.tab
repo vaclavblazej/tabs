@@ -1,10 +1,30 @@
-original audio: https://www.youtube.com/watch?v=KhR7ihjERqc and https://www.youtube.com/watch?v=vNLHDJ-aEBk
-mixed audio: https://www.youtube.com/watch?v=vihIROC1Keg
-source: https://tabs.ultimate-guitar.com/tab/the-killers/enterlude-and-exitlude-chords-3350180
-note: These are two songs which are very similar, the mixed audio joins them into one.
-note: starts with piano, guitar joins at [+]
+---
+title: Enterlude and Exitlude
+artist: The Killers
 capo: 4
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/the-killers/enterlude-and-exitlude-chords-3350180
+media:
+  - url: https://www.youtube.com/watch?v=KhR7ihjERqc
+    type: audio
+    note: original
+  - url: https://www.youtube.com/watch?v=vNLHDJ-aEBk
+    type: audio
+    note: original
+  - url: https://www.youtube.com/watch?v=vihIROC1Keg
+    type: audio
+    note: mixed
+notes:
+  - These are two songs which are very similar, the mixed audio joins them into one.
+  - starts with piano, guitar joins at [+]
+---
 
 [Intro]
        Em           G         C    C

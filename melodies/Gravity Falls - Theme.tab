@@ -1,5 +1,17 @@
-source: https://tabs.ultimate-guitar.com/tab/misc-cartoons/gravity-falls-theme-tabs-1173850
-
+---
+title: Theme
+artist: Gravity Falls
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/misc-cartoons/gravity-falls-theme-tabs-1173850
+---
 
 [Intro]
     Dm.F A.A

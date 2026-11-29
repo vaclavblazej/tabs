@@ -1,7 +1,22 @@
-source: https://tabs.ultimate-guitar.com/tab/3262286
-video: https://youtu.be/Xte4FqM2zcc?t=34
-note: plays only top 4 strings except E7
-
+---
+title: Píseň proti trudomyslnosti
+artist: Cimrman
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/3262286
+media:
+  - url: https://youtu.be/Xte4FqM2zcc?t=34
+    type: video
+notes:
+  - plays only top 4 strings except E7
+---
 
 [Verse]
     D                                                   A7

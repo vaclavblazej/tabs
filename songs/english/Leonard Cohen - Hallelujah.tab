@@ -1,4 +1,18 @@
-audio: https://www.youtube.com/watch?v=ttEMYvpoR-k
+---
+title: Hallelujah
+artist: Leonard Cohen
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=ttEMYvpoR-k
+    type: audio
+---
 
 [Verse]      C                 Am
     Now I've heard there was a secret chord

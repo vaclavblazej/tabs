@@ -1,8 +1,23 @@
-original tutorial: https://www.youtube.com/watch?v=xOfzjCV4QlI
-original chords: https://tabs.ultimate-guitar.com/tab/misc-television/the-witcher-toss-a-coin-to-your-witcher-chords-2935904
+---
+title: Toss a coint to your witcher
+artist: Witcher
 capo: 6
-note: ! missing some chords
-
+pitch: 0
+tuning: standard
+status:
+  state: incomplete
+  todo:
+    - missing some chords
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/misc-television/the-witcher-toss-a-coin-to-your-witcher-chords-2935904
+    used: [chords]
+media:
+  - url: https://www.youtube.com/watch?v=xOfzjCV4QlI
+    content: tutorial
+    note: original
+---
 
 [Verse intro]
     Em              A

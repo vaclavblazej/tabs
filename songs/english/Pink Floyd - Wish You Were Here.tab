@@ -1,5 +1,18 @@
-audio: https://www.youtube.com/watch?v=IXdNnw99-Ic
-
+---
+title: Wish You Were Here
+artist: Pink Floyd
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=IXdNnw99-Ic
+    type: audio
+---
 
 [Intro + Solo] G
 

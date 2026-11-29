@@ -1,7 +1,20 @@
-source: https://pisnicky-akordy.cz/kabat/burlaci
-video: https://www.youtube.com/watch?v=H0zC_juYGLs
-tuning: -1
-
+---
+title: Burlaci
+artist: Kabát
+capo: 0
+pitch: -1
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/kabat/burlaci
+media:
+  - url: https://www.youtube.com/watch?v=H0zC_juYGLs
+    type: video
+---
 
 [Verse 1]
     Em                                Hm

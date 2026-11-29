@@ -1,8 +1,23 @@
-source: https://pisnicky-akordy.cz/janek-ledecky/na-ptaky-jsme-kratky
-audio: https://www.youtube.com/watch?v=SHkdBou7ZnQ
-live video: https://www.youtube.com/watch?v=gIoNNPkdtnY
+---
+title: Na ptáky jsme krátký
+artist: Janek Ledecký
 capo: 2
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://pisnicky-akordy.cz/janek-ledecky/na-ptaky-jsme-kratky
+media:
+  - url: https://www.youtube.com/watch?v=SHkdBou7ZnQ
+    type: audio
+  - url: https://www.youtube.com/watch?v=gIoNNPkdtnY
+    type: video
+    setting: live
+---
 
 [Chorus]
     Na ptáky jsme krátký,

@@ -1,6 +1,17 @@
-source: https://pisnicky-akordy.cz/karel-kryl/bratricku-zavirej-vratka#
+---
+title: Bratříčku Zavírej Vrátka
+artist: Karel Kryl
 capo: 4
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: "https://pisnicky-akordy.cz/karel-kryl/bratricku-zavirej-vratka#"
+---
 
 [Verse 1]  Em, G' D, H'  C H7
     Bratříčku, nevzlykej, to nejsou bubáci,

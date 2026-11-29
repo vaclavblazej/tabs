@@ -1,6 +1,20 @@
-source: https://akordy.kytary.cz/song/aromaticke-leto
-video: https://www.youtube.com/watch?v=Ntb6dWNtY5M
-
+---
+title: Aromatické léto
+artist: Pokáč
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://akordy.kytary.cz/song/aromaticke-leto
+media:
+  - url: https://www.youtube.com/watch?v=Ntb6dWNtY5M
+    type: video
+---
 
 [Intro]  C G F C
 

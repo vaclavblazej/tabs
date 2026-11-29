@@ -1,6 +1,20 @@
-source: https://www.brnkni.cz/b/blue-effect/slunecny-hrob/
-audio: https://www.youtube.com/watch?v=zWwyyf2PWsI&t=104s
-
+---
+title: Slunečný hrob
+artist: Blue Effect
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://www.brnkni.cz/b/blue-effect/slunecny-hrob/
+media:
+  - url: https://www.youtube.com/watch?v=zWwyyf2PWsI&t=104s
+    type: audio
+---
 
 [Intro Recitative]  E F#m G#m F#m
     Usínám a chtěl bych se vrátit o nějakej ten rok zpátky

@@ -1,8 +1,22 @@
-Inspired by transcription of John McGann
-howto: https://www.youtube.com/watch?v=HeBOZ_eXHtY
-note: original capo on 6 (hard to sing)
-capo: 2 or 0
-
+---
+title: The Sound Of Silence
+artist: Simon and Garfunkel
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+media:
+  - url: https://www.youtube.com/watch?v=HeBOZ_eXHtY
+    content: tutorial
+notes:
+  - Inspired by transcription of John McGann
+  - original capo on 6 (hard to sing)
+  - "capo: 2 or 0"
+---
 
 [Verse]
     Hello darkness, my old friend,

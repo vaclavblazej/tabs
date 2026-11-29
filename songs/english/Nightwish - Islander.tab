@@ -1,11 +1,31 @@
-original chords: https://tabs.ultimate-guitar.com/tab/nightwish/the-islander-chords-692447
-original motive: https://tabs.ultimate-guitar.com/tab/nightwish/the-islander-chords-705680
-video: https://www.youtube.com/watch?v=--tFFz44zvc
-live video (played halftone higher): https://www.youtube.com/watch?v=Zo8ncK_5kzc
-tutorial: https://www.youtube.com/watch?v=6x-5bUX-Wkc
-cover: https://www.youtube.com/watch?v=nlMOJEtfkfw
+---
+title: Islander
+artist: Nightwish
 capo: 1
-
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+source:
+  - url: https://tabs.ultimate-guitar.com/tab/nightwish/the-islander-chords-692447
+    used: [chords]
+  - url: https://tabs.ultimate-guitar.com/tab/nightwish/the-islander-chords-705680
+    note: motive
+media:
+  - url: https://www.youtube.com/watch?v=--tFFz44zvc
+    type: video
+  - url: https://www.youtube.com/watch?v=Zo8ncK_5kzc
+    type: video
+    setting: live
+    note: played halftone higher
+  - url: https://www.youtube.com/watch?v=6x-5bUX-Wkc
+    content: tutorial
+  - url: https://www.youtube.com/watch?v=nlMOJEtfkfw
+    performer: other
+---
 
 [intro Motive] Bm Bm Bm Bm A G Em Em [4x]
 
