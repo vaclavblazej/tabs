@@ -76,8 +76,24 @@ def song_href(slug, stem, prefix=''):
     return f'{prefix}{slug}/{quote(stem)}.html'
 
 
+def report(name, result, counts):
+    lines = result.stderr.decode('utf-8').splitlines()
+    if any(line.startswith('warning: ') for line in lines):
+        counts['songs'] += 1
+    for line in lines:
+        m = re.match(r'(warning|error): (\d+): (.*)', line)
+        if m:
+            kind, no, msg = m.groups()
+            counts[kind] += 1
+            print(f'warning: {name}:{no}: {msg}' + (' (rendered raw)' if kind == 'error' else ''))
+    if result.returncode not in (0, 24):
+        counts['error'] += 1
+        print(f'warning: {name}: convert.py failed: {"".join(lines[-1:])}')
+
+
 def build_songs(out):
     songs = {}
+    counts = {'warning': 0, 'error': 0, 'songs': 0}
     for slug, src, _ in CATEGORIES:
         (out / slug).mkdir(parents=True)
         stems = sorted((p.stem for p in src.glob('*.tab')), key=sort_key)
@@ -86,12 +102,11 @@ def build_songs(out):
             with open(src / f'{stem}.tab', 'rb') as f:
                 result = subprocess.run([sys.executable, str(CONVERT)], stdin=f,
                                         capture_output=True, check=False)
-            if result.returncode:
-                reason = result.stderr.decode('utf-8').splitlines()[:1]
-                print(f'warning: {src.name}/{stem}.tab rendered raw: {"".join(reason)}')
+            report(f'{src.name}/{stem}.tab', result, counts)
             fragment = result.stdout.decode('utf-8')
             body = f'<h1>{escape(stem)}</h1>\n{fragment}'
             (out / slug / f'{stem}.html').write_text(page(stem, body, 1), encoding='utf-8')
+    print(f'{counts["error"]} songs rendered raw, {counts["warning"]} warnings in {counts["songs"]} songs')
     return songs
 
 
