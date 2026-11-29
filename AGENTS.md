@@ -56,7 +56,9 @@ If a new category directory is added, also register it in `scripts/build_site.py
   never as an aligned chord line there.
 - Use English chord names (`B` = B natural, `Bb` = B flat); convert `H` to
   `B` and `mi` to `m` (`Hmi` → `Bm`) when touching a file, padding with spaces
-  so later chords keep their columns.
+  so later chords keep their columns. A plain `B` in a Czech file may mean B
+  flat: convert it to `Bb` only when the key shows it; otherwise keep it and
+  add a todo to check it.
 - `?` = unknown chord, `X?` = uncertain chord, `[3x]` = repeat count (only this
   spelling, after the label: `[repeat Chorus]  [2x]`).
 - `[repeat Chorus]` = play an earlier section again word for word; lines after

@@ -229,7 +229,7 @@ A few files embed `|` characters inside lyric lines to mark where chord changes 
 
 Use English notation throughout: **A B C D E F G**.
 
-> **Note on H and mi:** Some files (especially Czech/Slovak) use `H` for B-natural following the German/Czech convention, `B` for B-flat, and `mi` for minor (`Ami`, `Hmi`). Convert them to English notation when touching a file: `H` → `B`, `B` → `Bb`, `mi` → `m` (`Ami` → `Am`, `Hmi` → `Bm`).
+> **Note on H and mi:** Some files (especially Czech/Slovak) use `H` for B-natural following the German/Czech convention, `B` for B-flat, and `mi` for minor (`Ami`, `Hmi`). Convert them to English notation when touching a file: `H` → `B`, `mi` → `m` (`Ami` → `Am`, `Hmi` → `Bm`). A plain `B` in a Czech file may mean B flat. Convert it to `Bb` only when the key shows it; otherwise keep it and add a `todo` to check it.
 
 A chord rename keeps the columns of the later chords on the same line; pad with spaces:
 
@@ -419,7 +419,7 @@ E|---|--3-|----|--1-|
 
 ## Known Format Issues / Migration Notes
 
-- **`H` and `mi` notation:** Files in `songs/czech/` and some in `songs/english/` still use `H` for B-natural and `mi` for minor. These should be converted (`H` → `B`, `B` → `Bb`, `mi` → `m`).
+- **`H` and `mi` notation:** Files in `songs/czech/` and some in `songs/english/` still use `H` for B-natural and `mi` for minor. These should be converted (`H` → `B`, `mi` → `m`). A plain `B` in a Czech file may mean B flat: convert it to `Bb` only when the key shows it; otherwise keep it and add a `todo` to check it.
 - **Build warnings:** `scripts/build_site.py` prints a warning with the file and line for: a tab it cannot parse (shown raw on the site), an unmarked line after `[repeat X]`, a `[repeat X]` with no earlier section X, `+` not at column 0, a repeat count not written as `[Nx]` after the label, and label-line chords that look aligned above the first lyric line.
 - **Pipe `|` markers:** A small number of files (e.g. Radiohead - Creep, Jason Mraz - I'm Yours) use embedded `|` to mark chord positions without naming chords. These should be converted to standard chord-above-lyrics format.
 - **Old `key: value` headers:** All tabs in the repository use YAML. A song written with free-form `key: value` lines followed by two blank lines can be converted with `scripts/migrate_header.py PATH...`. It adds the defaults and a `review` status; run `scripts/check_headers.py` afterwards to see what still needs filling in.
