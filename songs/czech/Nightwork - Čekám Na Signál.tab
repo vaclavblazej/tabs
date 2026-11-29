@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "[Chorus 2] (1 tone up): chords B G#m C#7 F7 do not match the chorus A F#m Bm7 E moved up a tone (B G#m C#m7 F#); check"
 source:
   - url: https://pisnicky-akordy.cz/nightwork/cekam-na-signal
 media:
