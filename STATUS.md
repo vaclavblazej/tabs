@@ -15,17 +15,14 @@
   `docs/tab_format.md`; the site shows label lines as written.
 - All tabs parse. The build log lists 1 format warning (Jim Croce - Time in a
   bottle: `2x (1x)` after a tab line, meaning unclear, todo added).
-- About 25 tabs still use Czech chord names (`H`, `mi`); convert them when
-  touching the file.
 - The LaTeX songbook is archived. Restore it with
   `git checkout b04c20d -- scripts/latex.py scripts/latex.sh scripts/latex`.
 
 ## Next
 
-1. Convert Czech chord names (`H`, `mi`) in the remaining tabs.
-2. Site: show the todo as a list and mark default (unchecked) header values.
-3. Site: transpose buttons.
-4. Site: search and mobile layout.
+1. Site: show the todo as a list and mark default (unchecked) header values.
+2. Site: transpose buttons.
+3. Site: search and mobile layout.
 
 Owner reviews songs one by one alongside, driven by each song's `todo`.
 
