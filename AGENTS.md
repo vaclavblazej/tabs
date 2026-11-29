@@ -83,4 +83,8 @@ a bug in the tab, but don't introduce new ones. To check a file:
 
 ## Conventions
 
-- Commits are small and descriptive (`Add <song>`, `Fix <song>`).
+- Commits are small and use Conventional Commits: `type: desc`, imperative
+  lowercase (`feat: add <song>`, `fix: <song> chords`, `docs: ...`,
+  `chore: ...`).
+- Work directly on `main`; use a branch only for risky experiments. Push only
+  to test a big change on the live site.
