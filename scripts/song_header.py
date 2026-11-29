@@ -16,7 +16,7 @@ PLAIN = ('type', 'setting', 'release', 'content', 'note')
 
 
 def front_matter(text):
-    lines = text.splitlines()
+    lines = [line.rstrip('\r') for line in text.split('\n')]
     if not lines or lines[0] != '---' or '---' not in lines[1:]:
         return {}
     data = yaml.safe_load('\n'.join(lines[1:lines.index('---', 1)]))
@@ -32,12 +32,15 @@ def text(value):
     return ', '.join(map(str, value)) if isinstance(value, list) else str(value)
 
 
-def link(url, label=None):
+def link(url):
     url = str(url)
-    if not url.startswith(('http://', 'https://')):
+    try:
+        host = urlsplit(url).hostname
+    except ValueError:
+        host = None
+    if not url.startswith(('http://', 'https://')) or not host:
         return escape(url)
-    label = label or urlsplit(url).hostname.removeprefix('www.')
-    return f'<a href="{escape(url)}">{escape(label)}</a>'
+    return f'<a href="{escape(url)}">{escape(host.removeprefix("www."))}</a>'
 
 
 def entry(item):
