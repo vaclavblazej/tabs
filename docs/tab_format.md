@@ -423,7 +423,7 @@ E|---|--3-|----|--1-|
 
 ## Known Format Issues / Migration Notes
 
-- **`H` and `mi` notation:** Files in `songs/czech/` and some in `songs/english/` still use `H` for B-natural and `mi` for minor. These should be converted (`H` → `B`, `mi` → `m`). A plain `B` in a Czech file may mean B flat: convert it to `Bb` only when the key shows it; otherwise keep it and add a `todo` to check it.
+- **`H` and `mi` notation:** All tabs use English chord names. A tab copied from a Czech source may use `H`, `B` and `mi`; convert it as described in [Root notes](#root-notes) before adding it.
 - **Build warnings:** `scripts/build_site.py` prints a warning with the file and line for:
     - a tab it cannot parse or convert (shown raw on the site);
     - an unmarked line after `[repeat X]`;
