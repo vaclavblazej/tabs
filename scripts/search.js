@@ -34,6 +34,7 @@
     event.preventDefault();
     var shown = update();
     if (shown.length === 1) location.href = shown[0].li.querySelector('a').href;
+    else input.blur();
   });
   document.addEventListener('keydown', function (event) {
     var target = event.target;
