@@ -26,7 +26,7 @@ def front_matter(text):
 
 def unchecked_fields(data, todo):
     return {key for key in PLAYING if key in data
-            if any(re.search(rf'\b{re.escape(str(key))}\b', item, re.I) for item in todo)}
+            if any(re.search(rf'\b{re.escape(str(key))}\b', item, re.IGNORECASE) for item in todo)}
 
 
 def text(value):

@@ -6,6 +6,7 @@ import re
 import sys
 from html import escape
 
+
 class ParseError(Exception):
     def __init__(self, line_no, msg):
         super().__init__(line_no, msg)
@@ -26,7 +27,7 @@ class Input:
 inputstream = Input()
 
 REPEAT = 'repeat '
-REPEAT_ANY_CASE = re.compile(r'repeat\s', re.I)
+REPEAT_ANY_CASE = re.compile(r'repeat\s', re.IGNORECASE)
 COUNT_IN_LABEL = re.compile(r'(?<!\w)(\d+\s*[xX×]|[xX×]\s*\d+)(?!\w)')
 COUNT_IN_PARENS = re.compile(r'\(\s*(\d+\s*[xX×]|[xX×]\s*\d+)\s*\)')
 # a chord name: root, quality, optional bass ("C#m7", "Am(maj7)", "D6/9", "F#/C#")
@@ -106,7 +107,7 @@ class Section:
 class Song:
     def __init__(self):
         self.sections = []
-        self.error = None
+        self.error: ParseError | None = None
         self.warnings = []
 
     def warn(self, line_no, msg):
@@ -261,8 +262,8 @@ def main():
         print(warning, file=sys.stderr)
     if song.error is not None:
         print(f'error: {song.error.line_no}: {song.error.msg}', file=sys.stderr)
-        exit(24)
+        sys.exit()
 
 if __name__ == '__main__':
     main()
-    exit(0)
+    sys.exit()

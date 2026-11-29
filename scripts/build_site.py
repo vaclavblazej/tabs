@@ -17,7 +17,6 @@ from pathlib import Path
 from urllib.parse import quote
 
 import markdown
-
 import schema_docs
 import song_header
 
@@ -151,7 +150,7 @@ def fit_tabs(fragment):
     def mark(m):
         lines = unescape(re.sub(r'<[^>]*>', '', m.group(1))).split('\n')
         return f'<pre class="tab" style="--cols:{max(map(len, lines))}">{m.group(1)}</pre>'
-    return re.sub(r'<pre>(.*?)</pre>', mark, fragment, flags=re.S)
+    return re.sub(r'<pre>(.*?)</pre>', mark, fragment, flags=re.DOTALL)
 
 
 def song_href(slug, stem, prefix=''):
