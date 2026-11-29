@@ -142,13 +142,15 @@ class Header:
 
     def entries(self, field, attrs, value, extra_note):
         """Add one entry per URL in value; text around the URLs becomes the note."""
+        value = re.sub(r'\(\s*(https?://[^\s)]+)\s*\)', r' \1 ', value)
         urls = URL_RE.findall(value)
         rest = re.sub(r'\s+and\s+', ' ', URL_RE.sub(' ', value))
-        rest = re.sub(r'\s+', ' ', re.sub(r'^[\s:,(]+|[\s:,(]+$', '', rest)).strip()
-        if rest.endswith('(') or rest.count('(') > rest.count(')'):
-            rest = rest.rstrip(' (')
-        note = join_notes(attrs.get('note'), extra_note, rest)
+        rest = re.sub(r'\s+', ' ', re.sub(r'^[\s:,]+|[\s:,]+$', '', rest)).strip()
+        m = re.fullmatch(r'\(([^()]*)\)', rest)
+        if m:
+            rest = m.group(1).strip()
         base = {k: v for k, v in attrs.items() if k != 'note'}
+        note = join_notes(attrs.get('note'), extra_note, rest)
         targets = urls or [None]
         for url in targets:
             entry = dict(base)
