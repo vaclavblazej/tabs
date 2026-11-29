@@ -9,6 +9,7 @@ status:
   todo:
     - check capo and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - "[Instrumental]: check what the line \"Tak se mi zdá...\" means there (sung over the instrumental? where?)"
 source:
   - url: https://pisnicky-akordy.cz/kabat/burlaci
 media:
@@ -17,11 +18,11 @@ media:
 ---
 
 [Verse 1]
-    Em                                Hm
+    Em                                Bm
      Konopný lana, tak ty už něco vydrží,
                                      Em
     zkaženej dech a čtyry deci pod kůží,
-                               Hm
+                               Bm
     nebe rudý, břízy brzo pokvetou
                                         C
     a chlapi z nudy, baví se ruskou ruletou.
@@ -33,11 +34,11 @@ media:
     proč jenom touhy po čase vadnou.
 
 [Verse 2]
-    Em                                Hm
+    Em                                Bm
      Otroci řeky, prach a špína tvrdá zem,
                                        Em
     jediná výhra je tanec smrti s medvědem,
-                                       Hm
+                                       Bm
     a tak si žijou ze dne na den tisíc let.
                                       C
     Burlaci pijou, jak bylo by to naposled.
@@ -45,7 +46,7 @@ media:
     Když svoje lodě proti proudu táhnou,
                       C
     navzdory všem kamenům,
-                             H
+                             B
     proč jenom touhy po čase vadnou?
                      G.
     Otoč se a podívej...
@@ -68,7 +69,7 @@ media:
             F
     na lodě za tebou.
 
-[Verse 3]  Em Hm Em Hm  C Em C H
+[Verse 3]  Em Bm Em Bm  C Em C B
     Není to lehký ve světě lží a polopravd,
     na břehu řeky harmonika začla hrát
     a toho léta vítr stopy zahladil,
@@ -83,9 +84,9 @@ media:
 [Instrumental]
 
     Tak se mi zdá...
-[repeat Chorus]  E F#m D A  [4x]  [1 tone up]
+[repeat Chorus]  E F#m D A  [4x]  (1 tone up)
 
-    Tak se mi zdá...
++   Tak se mi zdá...
 [repeat Chorus]
-    Tak se mi zdá...
-    Tak se mi zdá...
++   Tak se mi zdá...
++   Tak se mi zdá...
