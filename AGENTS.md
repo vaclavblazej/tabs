@@ -80,7 +80,8 @@ reference, is built by CI on every push to `main`. Python deps:
 
 - `build_site.py [OUT]` — builds the site into `_site/` (gitignored): one page
   per song via `code/convert.py` (tab on stdin → HTML fragment on stdout,
-  `warning: LINE: msg` lines on stderr, exit 24 on a parse error),
+  `warning: LINE: msg` lines on stderr, exit 24 on a parse error) with the
+  header block from `song_header.py`,
   category/all-song lists, and `docs/` rendered from Markdown plus the schema
   reference. Runs from any directory.
 - `preview.sh [PORT]` — builds the site with `uv` and serves it at

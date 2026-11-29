@@ -76,25 +76,12 @@ class ChordLine:
 
 class Song:
     def __init__(self):
-        self.properties = {}
         self.sections = []
         self.error = None
         self.warnings = []
 
-    def add_property(self, key, value):
-        self.properties[key] = value
-
     def warn(self, line_no, msg):
         self.warnings.append(f'warning: {line_no}: {msg}')
-
-def is_link(line):
-    return line[:4] == 'http'
-
-def make_link(name, link):
-    return f'<a href="{escape(link)}">{escape(name)}</a>'
-
-def make_property(name, value):
-    return f'<span>{escape(name)}: {escape(value)}</span>'
 
 def print_parse_error(song):
     html_string = []
@@ -108,15 +95,6 @@ def song_to_html(song):
     if song.error:
         return print_parse_error(song)
     html_string = []
-    html_string.append('<ul>')
-    for (k,p) in song.properties.items():
-        html_string.append('<li>')
-        if is_link(p):
-            html_string.append(make_link(k,p))
-        else:
-            html_string.append(make_property(k,p))
-        html_string.append('</li>')
-    html_string.append('</ul>')
     html_string.append('<pre>')
     for section in song.sections:
         html_string.append(f'<b>{escape(section.label)}</b>{escape(section.rest)}')
@@ -124,39 +102,6 @@ def song_to_html(song):
             html_string.append(escape(line))
     html_string.append('</pre>')
     return '\n'.join(html_string)
-
-def entry_label(field, entry):
-    keys = ['type', 'setting', 'performer', 'release', 'content', 'used', 'changes',
-            'author', 'capo', 'pitch', 'tuning', 'note']
-    parts = []
-    for k in keys:
-        if k in entry:
-            v = entry[k]
-            v = ', '.join(map(str, v)) if isinstance(v, list) else str(v)
-            parts.append(v if k in ('type', 'setting', 'note', 'author') else f'{k} {v}')
-    return f'{field} ({"; ".join(parts)})' if parts else field
-
-def add_front_matter(song, data):
-    def put(key, value):
-        unique, n = key, 2
-        while unique in song.properties:
-            unique, n = f'{key} #{n}', n + 1
-        song.add_property(unique, value)
-    for key, value in data.items():
-        if key in ('title', 'artist'):
-            continue
-        if key == 'status' and isinstance(value, dict):
-            todo = value.get('todo') or []
-            put('status', str(value.get('state', '?')) + (': ' + '; '.join(todo) if todo else ''))
-        elif key in ('source', 'media') and isinstance(value, list):
-            for entry in value:
-                if isinstance(entry, dict):
-                    put(entry_label(key, entry), entry.get('url') or entry.get('note', ''))
-        elif isinstance(value, list):
-            for item in value:
-                put(key, str(item))
-        else:
-            put(key, str(value))
 
 def check_line(song, no, line):
     if COUNT_IN_PARENS.search(line):
@@ -238,7 +183,7 @@ def parse_body(song, lines, start):
         while last and not last[-1].strip():
             last.pop()
 
-def parse_header(song, lines):
+def parse_header(lines):
     if not lines or lines[0] != '---':
         return 0
     try:
@@ -252,14 +197,13 @@ def parse_header(song, lines):
         raise ParseError(1, 'header is not valid YAML: ' + ' '.join(str(e).split()))
     if not isinstance(data, dict):
         raise ParseError(1, 'header is not a YAML mapping')
-    add_front_matter(song, data)
     return end + 1
 
 def parse_song_from_tab():
     song = Song()
     lines = inputstream.lines
     try:
-        parse_body(song, lines, parse_header(song, lines))
+        parse_body(song, lines, parse_header(lines))
     except ParseError as e:
         song.error = e
     return song

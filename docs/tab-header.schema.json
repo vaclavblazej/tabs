@@ -102,7 +102,7 @@
         "todo": {
           "type": "array",
           "title": "To do",
-          "description": "What has to be done or checked for the tab to be complete.",
+          "description": "What has to be done or checked for the tab to be complete. A header field named as a word in an item (e.g. 'check capo and pitch') is shown as unchecked on the website.",
           "items": {
             "type": "string"
           },

@@ -19,6 +19,7 @@ from urllib.parse import quote
 import markdown
 
 import schema_docs
+import song_header
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO_URL = 'https://github.com/vaclavblazej/tabs'
@@ -42,6 +43,23 @@ nav a { margin-right: 1rem; }
 pre { overflow-x: auto; }
 table { border-collapse: collapse; }
 th, td { border: 1px solid #ccc; padding: .25rem .5rem; text-align: left; vertical-align: top; }
+h1 { margin-bottom: .25rem; }
+.same-as { margin-top: 0; }
+.song-head { margin-bottom: 1.5rem; font-size: .95rem; }
+.song-head ul { margin: 0; padding-left: 1.25rem; }
+.play { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: .5rem 0; font-size: 1.15rem; }
+.play .key { text-transform: capitalize; }
+.muted, .unchecked, .is-unchecked, .is-unchecked b { color: #777; font-weight: normal; }
+.unchecked { font-size: .85em; font-style: italic; }
+.state { margin: .5rem 0 .25rem; }
+.badge { display: inline-block; padding: 0 .5rem; border-radius: .75rem; font-size: .85rem; font-weight: 600; background: #eee; }
+.state-complete { background: #d7f0d7; color: #1b5e20; }
+.state-review { background: #fff1c2; color: #6d4c00; }
+.state-incomplete { background: #fbd9d3; color: #8a1c0a; }
+.todo { color: #555; }
+.about { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .75rem 0 0; }
+.about dt { font-weight: 600; }
+.about dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 """
 
 
@@ -91,24 +109,40 @@ def report(name, result, counts):
         print(f'warning: {name}: convert.py failed: {"".join(lines[-1:])}')
 
 
+def same_as(path, pages):
+    if not path.is_symlink():
+        return ''
+    target = pages.get(path.resolve())
+    if target is None:
+        return ''
+    slug, stem = target
+    return f'<p class="same-as">Same tab as <a href="{song_href(slug, stem, "../")}">{escape(stem)}</a>.</p>\n'
+
+
 def build_songs(out):
     songs = {}
     counts = {'warning': 0, 'error': 0, 'songs': 0}
     for slug, src, _ in CATEGORIES:
+        songs[slug] = sorted((p.stem for p in src.glob('*.tab')), key=sort_key)
+    pages = {(src / f'{stem}.tab').resolve(): (slug, stem)
+             for slug, src, _ in CATEGORIES for stem in songs[slug]
+             if not (src / f'{stem}.tab').is_symlink()}
+    for slug, src, _ in CATEGORIES:
         (out / slug).mkdir(parents=True)
-        stems = sorted((p.stem for p in src.glob('*.tab')), key=sort_key)
-        songs[slug] = stems
-        for stem in stems:
-            with open(src / f'{stem}.tab', 'rb') as f:
+        for stem in songs[slug]:
+            path = src / f'{stem}.tab'
+            with open(path, 'rb') as f:
                 result = subprocess.run([sys.executable, str(CONVERT)], stdin=f,
                                         capture_output=True, check=False)
             report(f'{src.name}/{stem}.tab', result, counts)
-            if result.returncode in (0, 24):
+            text = path.read_text(encoding='utf-8', errors='replace')
+            if result.returncode == 0:
+                fragment = song_header.render(song_header.front_matter(text)) + '\n' + result.stdout.decode('utf-8')
+            elif result.returncode == 24:
                 fragment = result.stdout.decode('utf-8')
             else:
-                raw = (src / f'{stem}.tab').read_text(encoding='utf-8', errors='replace')
-                fragment = f'<p>Could not convert this tab; showing it raw.</p>\n<pre>\n{escape(raw)}</pre>'
-            body = f'<h1>{escape(stem)}</h1>\n{fragment}'
+                fragment = f'<p>Could not convert this tab; showing it raw.</p>\n<pre>\n{escape(text)}</pre>'
+            body = f'<h1>{escape(stem)}</h1>\n{same_as(path, pages)}{fragment}'
             (out / slug / f'{stem}.html').write_text(page(stem, body, 1), encoding='utf-8')
     print(f'{counts["error"]} songs rendered raw, {counts["warning"]} warnings in {counts["songs"]} songs')
     return songs

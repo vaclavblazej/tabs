@@ -1,0 +1,103 @@
+"""Render the YAML header of a .tab file as the block on top of its song page.
+
+A header field is "unchecked" when a status.todo item names it as a word.
+"""
+
+import re
+from html import escape
+from urllib.parse import urlsplit
+
+import yaml
+
+PLAYING = ('capo', 'pitch', 'tuning')
+SKIP = ('title', 'artist', 'status') + PLAYING
+STATES = {'complete': 'complete', 'review': 'needs review', 'incomplete': 'incomplete'}
+PLAIN = ('type', 'setting', 'release', 'content', 'note')
+
+
+def front_matter(text):
+    lines = text.splitlines()
+    if not lines or lines[0] != '---' or '---' not in lines[1:]:
+        return {}
+    data = yaml.safe_load('\n'.join(lines[1:lines.index('---', 1)]))
+    return data if isinstance(data, dict) else {}
+
+
+def unchecked_fields(data, todo):
+    return {key for key in data
+            if any(re.search(rf'\b{re.escape(str(key))}\b', item, re.I) for item in todo)}
+
+
+def text(value):
+    return ', '.join(map(str, value)) if isinstance(value, list) else str(value)
+
+
+def link(url, label=None):
+    url = str(url)
+    if not url.startswith(('http://', 'https://')):
+        return escape(url)
+    label = label or urlsplit(url).hostname.removeprefix('www.')
+    return f'<a href="{escape(url)}">{escape(label)}</a>'
+
+
+def entry(item):
+    if not isinstance(item, dict):
+        return escape(text(item))
+    parts = []
+    for key, value in item.items():
+        if key == 'url':
+            continue
+        if key in PLAIN:
+            parts.append(text(value))
+        elif key == 'author':
+            parts.append(f'by {text(value)}')
+        else:
+            parts.append(f'{key} {text(value)}')
+    details = escape(', '.join(parts))
+    if 'url' not in item:
+        return details
+    return link(item['url']) + (f' <span class="muted">{details}</span>' if details else '')
+
+
+def value_html(value):
+    if not isinstance(value, list):
+        return escape(text(value))
+    items = [entry(item) for item in value]
+    if len(items) == 1:
+        return items[0]
+    return '<ul>' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>'
+
+
+def playing_value(key, value):
+    if key == 'pitch' and isinstance(value, int) and value > 0:
+        return f'+{value}'
+    return text(value)
+
+
+def render(data):
+    status = data.get('status') if isinstance(data.get('status'), dict) else {}
+    todo = [str(t) for t in status.get('todo') or []]
+    unchecked = unchecked_fields(data, todo)
+
+    def mark(key):
+        return ' <span class="unchecked">(unchecked)</span>' if key in unchecked else ''
+
+    out = ['<div class="song-head">']
+    play = [f'<span class="field{" is-unchecked" if k in unchecked else ""}">'
+            f'<span class="key">{k}</span> <b>{escape(playing_value(k, data[k]))}</b>{mark(k)}</span>'
+            for k in PLAYING if k in data]
+    if play:
+        out.append('<p class="play">' + '\n'.join(play) + '</p>')
+
+    state = str(status.get('state', 'unknown'))
+    out.append(f'<p class="state"><span class="badge state-{escape(state)}">'
+               f'{escape(STATES.get(state, state))}</span></p>')
+    if todo:
+        out.append('<ul class="todo">' + ''.join(f'<li>{escape(t)}</li>' for t in todo) + '</ul>')
+
+    rows = [f'<dt>{escape(str(k).capitalize())}{mark(k)}</dt><dd>{value_html(v)}</dd>'
+            for k, v in data.items() if k not in SKIP]
+    if rows:
+        out.append('<dl class="about">\n' + '\n'.join(rows) + '\n</dl>')
+    out.append('</div>')
+    return '\n'.join(out)

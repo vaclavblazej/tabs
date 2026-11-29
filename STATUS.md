@@ -11,6 +11,8 @@
   in the filename (Bláznova ukolébavka, Montgomery, Niagára, Okoř, Řekni, kde
   ty kytky jsou) miss `artist` (owner to decide: real artist or
   `traditional`).
+- A song page shows capo/pitch/tuning first (unchecked values muted), the
+  status badge with the todo list, then sources, media and notes.
 - Format rules for repeats, `+`, label lines and counts are settled in
   `docs/tab_format.md`; the site shows label lines as written.
 - All tabs parse. The build log lists 1 format warning (Jim Croce - Time in a
@@ -20,9 +22,8 @@
 
 ## Next
 
-1. Site: show the todo as a list and mark default (unchecked) header values.
-2. Site: transpose buttons.
-3. Site: search and mobile layout.
+1. Site: transpose buttons.
+2. Site: search and mobile layout.
 
 Owner reviews songs one by one alongside, driven by each song's `todo`.
 
