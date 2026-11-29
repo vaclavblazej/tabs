@@ -82,11 +82,17 @@ reference, is built by CI on every push to `main`. Python deps:
   per song via `code/convert.py` (tab on stdin → HTML fragment on stdout,
   `warning: LINE: msg` lines on stderr, exit 24 on a parse error) with the
   header block from `song_header.py`,
-  category/all-song lists, and `docs/` rendered from Markdown plus the schema
-  reference. Runs from any directory.
+  song lists (home, all songs, one per category), and `docs/` rendered from
+  Markdown plus the schema reference. Marks each tab `<pre>` with its longest
+  line (`--cols`) so CSS shrinks the font to fit narrow screens (tabs never
+  wrap). Runs from any directory.
 - `transpose.js` — transpose buttons on song pages; rewrites the
   `<span class="chord">` that `convert.py` puts around the chords of chord
   lines and label patterns (not above ASCII tab or in `[Fingerstyle]`).
+- `textsize.js` — A−/A+ buttons on song pages; scale only the tab's font
+  size, kept in the browser.
+- `search.js` — search box on song lists; filters by title and artist,
+  ignoring case and diacritics.
 - `preview.sh [PORT]` — builds the site with `uv` and serves it at
   http://localhost:8000/. Use it to check how the site looks before pushing.
 - `check_headers.py PATH...` — validates headers against the schema; prints

@@ -15,6 +15,9 @@
   status badge with the todo list, then sources, media and notes.
 - Song pages have transpose buttons (`scripts/transpose.js`); the offset is
   kept per song in the browser.
+- The home page lists all songs; it, all.html and the category pages have a
+  search box. The site has a phone layout and dark mode; tabs shrink to fit
+  the screen (down to 10px, then scroll inside) and have A−/A+ buttons.
 - Format rules for repeats, `+`, label lines and counts are settled in
   `docs/tab_format.md`; the site shows label lines as written.
 - All tabs parse. The build log lists 7 format warnings, each with a todo:
@@ -27,10 +30,11 @@
 
 ## Next
 
-1. Site: search and mobile layout.
-
 Owner reviews songs one by one alongside, driven by each song's `todo`.
 
 ## Later
 
 - Maybe the songbook again.
+- Keep the screen awake on song pages (Wake Lock API) and/or auto-scroll.
+- Show chords in a color (light and dark) so they stand out from lyrics.
+- Search the lyrics too (needs a small index built with the site).
