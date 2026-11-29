@@ -42,7 +42,7 @@ DOCS = [
 STYLE = """
 :root {
   color-scheme: light dark;
-  --bg: #fff; --fg: #000; --muted: #777; --soft: #555; --border: #ccc;
+  --bg: #fff; --fg: #000; --muted: #6b6b6b; --soft: #555; --border: #ccc;
   --link: #00e; --visited: #551a8b; --badge: #eee;
   --ok-bg: #d7f0d7; --ok-fg: #1b5e20; --review-bg: #fff1c2; --review-fg: #6d4c00;
   --bad-bg: #fbd9d3; --bad-fg: #8a1c0a;
@@ -65,6 +65,8 @@ nav a { display: inline-block; padding: .6rem 0; }
 h1 { margin-bottom: .25rem; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; overflow-wrap: anywhere; }
 pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
 pre { overflow-x: auto; font-size: .875rem; }
+code { font-size: .875em; }
+pre code { font-size: inherit; }
 /* tabs never wrap: shrink the font until the longest line (--cols) fits, then scroll inside */
 pre.tab { line-height: 1.4; font-size: calc(.875rem * var(--text-size, 1)); }
 @supports (width: 1cqi) {
