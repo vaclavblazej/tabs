@@ -4,10 +4,13 @@
 
 Usage: migrate_header.py [--dry-run] PATH...   (files or directories)
 
-Only facts stated by the old header are written; anything not stated is left
-out so that check_headers.py flags it. title/artist come from the filename and
-files are never renamed. Files that already start with '---' and symlinks are
-skipped.
+Facts stated by the old header are written as stated. capo, pitch and tuning
+that the old header does not state get the defaults 0, 0 and standard, and a
+todo item to check them. Every file gets status 'review' ('incomplete' if the
+old header lists missing parts) with a todo item to review the whole tab.
+Anything else not stated is left out so that check_headers.py flags it.
+title/artist come from the filename and files are never renamed. Files that
+already start with '---' and symlinks are skipped.
 """
 
 import json
@@ -58,6 +61,7 @@ CREDIT_KEYS = {'source by', 'tabbed by'}
 SCALAR_KEYS = {'author': 'composer', 'text': 'lyricist', 'capo': 'capo', 'tuning': 'tuning', 'note': 'notes'}
 KNOWN_KEYS = set(SOURCE_KEYS) | set(MEDIA_KEYS) | CREDIT_KEYS | set(SCALAR_KEYS) | {'tutorial & source video'}
 
+DEFAULTS = {'capo': 0, 'pitch': 0, 'tuning': 'standard'}
 FIELD_ORDER = ['title', 'artist', 'composer', 'lyricist', 'capo', 'pitch', 'tuning',
                'status', 'source', 'media', 'notes']
 SOURCE_ORDER = ['url', 'author', 'used', 'changes', 'note']
@@ -249,9 +253,19 @@ class Header:
             else:
                 self.note(raw)
                 self.warnings.append(f'credit not attributable to a single source, kept as note: {raw!r}')
-        if self.todo:
-            self.data['status'] = {'state': 'incomplete', 'todo': self.todo}
+        defaulted = [f for f in DEFAULTS if f not in self.data]
+        for field in defaulted:
+            self.data[field] = DEFAULTS[field]
+        todo = list(self.todo)
+        if defaulted:
+            todo.append(f'check {join_words(defaulted)} against the recording (defaults)')
+        todo.append('review the whole tab against the recording')
+        self.data['status'] = {'state': 'incomplete' if self.todo else 'review', 'todo': todo}
         return self.data
+
+
+def join_words(words):
+    return words[0] if len(words) == 1 else f'{", ".join(words[:-1])} and {words[-1]}'
 
 
 PLAIN_SAFE = re.compile(r'^[A-Za-z0-9À-ž(][^#]*$')
