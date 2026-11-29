@@ -18,6 +18,8 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
 URL_RE = re.compile(r'https?://[^\s)]+')
 KEY_LINE_RE = re.compile(r'^([^\s:\[][^:\[]{0,39}?)\s*:\s+(.*)$')
 _CHORD = r"[A-H](?:#|b)?(?:m|mi|maj|min|dim|aug|sus|add)?\d*(?:sus\d|add\d|b\d)?(?:/[A-H](?:#|b)?)?\??[.,']*"
@@ -279,19 +281,15 @@ def join_words(words):
     return words[0] if len(words) == 1 else f'{", ".join(words[:-1])} and {words[-1]}'
 
 
-PLAIN_SAFE = re.compile(r'^[A-Za-z0-9À-ž(][^#]*$')
-YAML_RESERVED = {'yes', 'no', 'true', 'false', 'on', 'off', 'null', 'y', 'n', '~'}
-
-
 def yaml_scalar(value):
     if isinstance(value, int):
         return str(value)
     s = str(value)
-    needs_quote = (not PLAIN_SAFE.match(s) or ': ' in s or s.endswith(':')
-                   or ' #' in s or s.lower() in YAML_RESERVED
-                   or re.fullmatch(r'[+-]?[\d.]+(e[+-]?\d+)?', s, re.I)
-                   or s != s.strip())
-    return json.dumps(s, ensure_ascii=False) if needs_quote else s
+    try:
+        plain = s == s.strip() and yaml.safe_load(f'k: {s}') == {'k': s}
+    except yaml.YAMLError:
+        plain = False
+    return s if plain else json.dumps(s, ensure_ascii=False)
 
 
 def emit_mapping(mapping, order, indent, first_prefix=None):
