@@ -39,8 +39,9 @@ source:
 
 [repeat Chorus]
 
+[Bridge]
     C
-*:  Nejlíp to vydejchal
+    Nejlíp to vydejchal
               G
     Mašinfíra s topičem
     C
@@ -68,4 +69,4 @@ source:
     Záleží na každym
     Kdo jak si to namíchá
 
-[2x repeat Chorus]
+[repeat Chorus]  [2x]
