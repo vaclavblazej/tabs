@@ -7,14 +7,16 @@ tuning: standard
 status:
   state: review
   todo:
+    - original recording is tuned -1; check pitch
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
 source:
   - url: https://pisnicky-akordy.cz/chinaski/vino
-  - note: tuning -1
 media:
   - url: https://www.youtube.com/watch?v=gOqv-VBrXeA
     type: video
+notes:
+  - "original: tuning -1"
 ---
 
 [Verse 1]

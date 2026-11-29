@@ -9,12 +9,12 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
-source:
-  - note: "play capo 3 with verse: Eb Dm Cm Gm; chorus: Bb Dm Cm Cm"
 media:
   - url: https://www.youtube.com/watch?v=4zog4fhdh9w
     type: video
     setting: live
+notes:
+  - "original: play capo 3 with verse: Eb Dm Cm Gm; chorus: Bb Dm Cm Cm"
 ---
 
 [Verse 1]
