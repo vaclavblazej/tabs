@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-# Simple script that enables views over tabs and basic operations over guitar tabs.
+# Convert a .tab (stdin) to an HTML fragment of its body; validate the YAML header.
 
 import re
 import sys
@@ -36,43 +36,6 @@ class Section:
         self.label = label
         self.rest = rest
         self.lines = []
-
-class Chord:
-    def __init__(self, symbols):
-        self.main = ""
-        state = 0
-        for (i,c) in enumerate(symbols):
-            if state == 0:
-                # must start with the main chord name
-                if c in ['C','D','E','F','G','A','B']:
-                    state += 1
-                    continue
-                break # fail
-            elif state == 1:
-                # may contain sharp or flat
-                if c in ['#','b']:
-                    pass
-                state += 1
-            elif state == 2:
-                # may contain minor
-                if c in ['m']:
-                    pass
-                state += 1
-            elif state == 3:
-                # may contain additional modifiers
-                if symbols[i:i+3] in ['maj','add','sus','dim','aug']:
-                    pass
-                state += 1
-            elif state == 4:
-                # may contain extra numbers
-                if symbols[i:] in ['6','7','6/9','5','11','13']:
-                    pass
-                state += 1
-
-
-class ChordLine:
-    def __init__(self, line):
-        pass
 
 class Song:
     def __init__(self):
