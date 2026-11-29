@@ -11,18 +11,22 @@
   in the filename (Bláznova ukolébavka, Montgomery, Niagára, Okoř, Řekni, kde
   ty kytky jsou) miss `artist` (owner to decide: real artist or
   `traditional`).
-- 19 tabs fail `convert.py` and are shown raw on the site (listed as warnings
-  in the build log).
+- Format rules for repeats, `+`, label lines and counts are settled in
+  `docs/tab_format.md`; the site shows label lines as written.
+- 9 tabs fail `convert.py` (text before the first label: old songbook layout,
+  melodies without a label, chord lines before the first label) and are shown
+  raw on the site. The build log also lists 142 format warnings on 57 pages
+  (lines after `[repeat X]` without `+`, counts not written as `[Nx]`, unknown
+  repeat targets, `+` inside the indent, label chords aligned above lyrics).
 - The LaTeX songbook is archived. Restore it with
   `git checkout b04c20d -- scripts/latex.py scripts/latex.sh scripts/latex`.
 
 ## Next
 
 1. Push the header migration and check the live site.
-2. Study the 19 parse failures grouped by error (no fixes); ask the owner the
-   open rule questions.
-3. Fix the parse failures by the confirmed rules.
-4. Owner reviews songs one by one, driven by each song's `todo`.
+2. Fix the 9 parse failures and the build warnings in the tabs by the rules in
+   `docs/tab_format.md`.
+3. Owner reviews songs one by one, driven by each song's `todo`.
 
 ## Later
 
