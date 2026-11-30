@@ -5,6 +5,7 @@
 import re
 import sys
 from html import escape
+from itertools import groupby
 
 
 class ParseError(Exception):
@@ -134,15 +135,17 @@ def body_lines(song):
 def song_to_html(song):
     if song.error:
         return print_parse_error(song)
-    html_string = []
-    html_string.append('<pre>')
-    for section, no, text, transposable in body_lines(song):
-        line = mark_chords(text) if transposable else escape(text)
-        if no == section.line_no:
-            line = f'<b>{escape(section.label)}</b>{line}'
-        html_string.append(line)
-    html_string.append('</pre>')
-    return '\n'.join(html_string)
+    parts = ['<pre>']
+    for section, rows in groupby(body_lines(song), key=lambda row: row[0]):
+        parts.append('<span class="tab-section">')
+        for _, no, text, transposable in rows:
+            line = mark_chords(text) if transposable else escape(text)
+            if no == section.line_no:
+                line = f'<b>{escape(section.label)}</b>{line}'
+            parts.append(line + '\n')
+        parts.append('</span>')
+    parts.append('</pre>')
+    return ''.join(parts)
 
 def check_chords(song):
     for _, no, text, transposable in body_lines(song):

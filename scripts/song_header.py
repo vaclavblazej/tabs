@@ -94,14 +94,17 @@ def render(data):
         out.append('<p class="play">' + '\n'.join(play) + '</p>')
 
     state = str(status.get('state', 'unknown'))
-    out.append(f'<p class="state"><span class="badge state-{escape(state)}">'
-               f'{escape(STATES.get(state, state))}</span></p>')
-    if todo:
-        out.append('<ul class="todo">' + ''.join(f'<li>{escape(t)}</li>' for t in todo) + '</ul>')
-
+    badge = f'<span class="badge state-{escape(state)}">{escape(STATES.get(state, state))}</span>'
     rows = [f'<dt>{escape(str(k).capitalize())}</dt><dd>{value_html(v)}</dd>'
             for k, v in data.items() if k not in SKIP]
-    if rows:
-        out.append('<dl class="about">\n' + '\n'.join(rows) + '\n</dl>')
+    if todo or rows:
+        out.append(f'<details><summary>Song details {badge}</summary>')
+        if todo:
+            out.append('<ul class="todo">' + ''.join(f'<li>{escape(t)}</li>' for t in todo) + '</ul>')
+        if rows:
+            out.append('<dl class="about">\n' + '\n'.join(rows) + '\n</dl>')
+        out.append('</details>')
+    else:
+        out.append(badge)
     out.append('</div>')
     return '\n'.join(out)

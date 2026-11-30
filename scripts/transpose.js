@@ -44,8 +44,11 @@
     return m[3] ? out + '/' + name(step(m[3]) + offset, names) : out;
   }
 
-  var blocks = pres.map(function (pre) {
-    return Array.prototype.map.call(pre.childNodes, function (node) {
+  var sections = pres.flatMap(function (pre) {
+    return Array.from(pre.querySelectorAll('.tab-section'));
+  });
+  var blocks = sections.map(function (section) {
+    return Array.from(section.childNodes, function (node) {
       return { node: node, text: node.textContent };
     });
   });
@@ -79,6 +82,12 @@
           drift = r.drift;
         }
       });
+    });
+    pres.forEach(function (pre) {
+      var width = Math.max.apply(null, pre.textContent.split('\n').map(function (line) {
+        return Array.from(line).length;
+      }));
+      pre.style.setProperty('--cols', width);
     });
   }
 
@@ -140,8 +149,6 @@
   up.addEventListener('click', function () { set(offset + 1, true); });
   reset.addEventListener('click', function () { set(0, true); });
 
-  var head = document.querySelector('.song-head');
-  if (head) head.after(box);
-  else pres[0].before(box);
+  document.querySelector('.song-controls').append(box);
   set(offset);
 })();

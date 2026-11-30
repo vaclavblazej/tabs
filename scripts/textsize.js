@@ -54,6 +54,6 @@
   smaller.addEventListener('click', function () { set(index - 1); });
   larger.addEventListener('click', function () { set(index + 1); });
 
-  pre.before(box);
+  document.querySelector('.song-controls').append(box);
   set(index);
 })();

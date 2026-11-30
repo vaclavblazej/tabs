@@ -13,6 +13,7 @@ import subprocess
 import sys
 import unicodedata
 from html import escape, unescape
+from math import ceil
 from pathlib import Path
 from urllib.parse import quote
 
@@ -56,20 +57,33 @@ STYLE = """
 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
 body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 60rem; margin: 0 auto; padding: 0 1rem 2rem; line-height: 1.5; background: var(--bg); color: var(--fg); container-type: inline-size; }
+body.song-page { box-sizing: border-box; max-width: none; min-height: 100vh; padding: 0 clamp(.5rem, 1.25vw, 1.25rem) 1rem; }
 a { color: var(--link); }
 a:visited { color: var(--visited); }
 [hidden] { display: none !important; }
 nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-bottom: 1rem; }
 nav a { display: inline-block; padding: .6rem 0; }
 h1 { margin-bottom: .25rem; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; overflow-wrap: anywhere; }
+.song-page nav { margin-bottom: 0; }
+.song-page h1 { margin-top: 0; }
 pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
 pre { overflow-x: auto; font-size: .875rem; }
 code { font-size: .875em; }
 pre code { font-size: inherit; }
 /* tabs never wrap: shrink the font until the longest line (--cols) fits, then scroll inside */
-pre.tab { line-height: 1.4; font-size: calc(.875rem * var(--text-size, 1)); }
+pre.tab { --tab-size: .875rem; margin: .25rem 0 0; line-height: 1.3; font-size: calc(var(--tab-size) * var(--text-size, 1)); }
 @supports (width: 1cqi) {
-  pre.tab { font-size: calc(clamp(10px, 100cqi / (var(--cols) + 1) / .61, .95rem) * var(--text-size, 1)); }
+  pre.tab { font-size: calc(clamp(.6875rem, 100cqi / (var(--cols) + 1) / .61, var(--tab-size)) * var(--text-size, 1)); }
+}
+.tab-section { display: block; break-inside: avoid; }
+@media (min-width: 48rem) {
+  pre.tab {
+    --tab-size: clamp(.8125rem, 1.75vh, .875rem);
+    line-height: 1.25;
+    column-width: calc((var(--cols) + 1) * 1ch);
+    column-count: var(--columns);
+    column-gap: 1.5rem;
+  }
 }
 table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 th, td { border: 1px solid var(--border); padding: .25rem .5rem; text-align: left; vertical-align: top; }
@@ -80,14 +94,20 @@ ul.categories a { display: inline-block; padding: .4rem 0; }
 .search { position: sticky; top: 0; padding: .5rem 0; background: var(--bg); }
 .search input { box-sizing: border-box; width: 100%; max-width: 30rem; font: inherit; padding: .6rem .75rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--bg); color: var(--fg); }
 .count, .empty { color: var(--muted); margin: .25rem 0; }
-.same-as { margin-top: 0; }
-.song-head { margin-bottom: 1.5rem; font-size: .95rem; }
+.same-as { margin: .25rem 0; }
+.song-toolbar, .song-controls { display: flex; flex-wrap: wrap; align-items: flex-start; }
+.song-toolbar { gap: .5rem 1.5rem; margin: .5rem 0; }
+.song-controls { gap: .25rem .75rem; }
+.song-controls:empty { display: none; }
+.song-head { font-size: .95rem; }
 .song-head ul { margin: 0; padding-left: 1.25rem; }
-.play { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: .5rem 0; font-size: 1.15rem; }
+.play { display: flex; flex-wrap: wrap; gap: .125rem 1rem; margin: 0 0 .25rem; }
 .play .key { text-transform: capitalize; }
 .muted, .unchecked, .is-unchecked, .is-unchecked b { color: var(--muted); font-weight: normal; }
 .unchecked { font-size: .85em; font-style: italic; }
-.state { margin: .5rem 0 .25rem; }
+.song-head summary { cursor: pointer; }
+.song-head summary .badge { margin-left: .25rem; }
+.song-head details > ul { margin-top: .5rem; }
 .badge { display: inline-block; padding: 0 .5rem; border-radius: .75rem; font-size: .85rem; font-weight: 600; background: var(--badge); }
 .state-complete { background: var(--ok-bg); color: var(--ok-fg); }
 .state-review { background: var(--review-bg); color: var(--review-fg); }
@@ -96,16 +116,17 @@ ul.categories a { display: inline-block; padding: .4rem 0; }
 .about { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .75rem 0 0; }
 .about dt { font-weight: 600; }
 .about dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.transpose, .textsize { display: inline-block; margin: 0 1.5rem 1rem 0; }
+.transpose, .textsize { display: inline-flex; align-items: center; gap: .25rem; margin: 0; }
 .transpose button, .textsize button { font: inherit; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .5rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--badge); color: var(--fg); }
 .transpose button:disabled, .textsize button:disabled { opacity: .45; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 """
 
 
-def page(title, body, depth, scripts=()):
+def page(title, body, depth, scripts=(), *, song=False):
     up = '../' * depth
     script_tag = ''.join(f'<script src="{up}{name}" defer></script>\n' for name in scripts)
+    body_attr = ' class="song-page"' if song else ''
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -115,7 +136,7 @@ def page(title, body, depth, scripts=()):
 <title>{escape(title)}</title>
 <style>{STYLE}</style>
 {script_tag}</head>
-<body>
+<body{body_attr}>
 <nav><a href="{up}index.html">Home</a><a href="{up}docs/index.html">Docs</a></nav>
 {body}
 </body>
@@ -146,10 +167,15 @@ def song_list(items):
 
 
 def fit_tabs(fragment):
-    """Mark each <pre> as a tab with its longest line length, for the CSS that fits it to the screen."""
+    """Mark each tab with the dimensions needed for responsive columns."""
     def mark(m):
-        lines = unescape(re.sub(r'<[^>]*>', '', m.group(1))).split('\n')
-        return f'<pre class="tab" style="--cols:{max(map(len, lines))}">{m.group(1)}</pre>'
+        content = m.group(1)
+        lines = unescape(re.sub(r'<[^>]*>', '', content)).splitlines()
+        width = max(map(len, lines), default=0)
+        sections = content.count('<span class="tab-section">')
+        columns = max(1, min(sections, ceil(len(lines) / 24)))
+        return (f'<pre class="tab" tabindex="0" role="region" aria-label="Tab" '
+                f'style="--cols:{width};--columns:{columns}">{content}</pre>')
     return re.sub(r'<pre>(.*?)</pre>', mark, fragment, flags=re.DOTALL)
 
 
@@ -199,14 +225,22 @@ def build_songs(out):
                                         capture_output=True, check=False)
             report(f'{src.name}/{stem}.tab', result, counts)
             text = path.read_text(encoding='utf-8', errors='replace')
+            header = ''
             if result.returncode == 0:
-                fragment = song_header.render(song_header.front_matter(text)) + '\n' + result.stdout.decode('utf-8')
+                header = song_header.render(song_header.front_matter(text))
+                fragment = result.stdout.decode('utf-8')
             elif result.returncode == 24:
                 fragment = result.stdout.decode('utf-8')
             else:
                 fragment = f'<p>Could not convert this tab; showing it raw.</p>\n<pre>\n{escape(text)}</pre>'
-            body = f'<h1>{escape(stem)}</h1>\n{same_as(path, pages)}{fit_tabs(fragment)}'
-            (out / slug / f'{stem}.html').write_text(page(stem, body, 1, SONG_SCRIPTS), encoding='utf-8')
+            body = f'''<main>
+<h1>{escape(stem)}</h1>
+{same_as(path, pages)}<div class="song-toolbar">
+{header}
+<div class="song-controls"></div>
+</div>
+{fit_tabs(fragment)}</main>'''
+            (out / slug / f'{stem}.html').write_text(page(stem, body, 1, SONG_SCRIPTS, song=True), encoding='utf-8')
     print(f'{counts["error"]} songs rendered raw, {counts["warning"]} warnings in {counts["songs"]} songs')
     return songs
 

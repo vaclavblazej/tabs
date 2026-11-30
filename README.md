@@ -16,6 +16,32 @@ An existing song in the same directory is a good model.
 * Full songs go in the directory for their language under *songs* (English songs in *songs/english*).
 * Melodies / solos (without the rest of the song) go in *melodies*.
 
+## Measure song layout
+
+Run `python3 scripts/measure_layout.py` with `uv` and `agent-browser` installed.
+Set up Chrome once with `agent-browser install`. The script builds a temporary
+site and counts tabs fully visible on load. It also counts horizontal scrolling
+in the tab and on the page.
+
+| Device | Default browser viewports in CSS pixels |
+|---|---|
+| Phone | 360×680, 390×740, 414×800 |
+| Tablet | 800×1180 portrait, 1280×700 landscape |
+| Laptop | 1366×650, 1536×750, 3024×1964 |
+| Desktop | 1920×920, 2560×1280, 3840×2160 (4K) |
+
+The phone, tablet, and first two laptop presets use widths common in Czechia.
+Their heights allow space for browser and system controls. The first two desktop
+sizes are observed browser viewports. [Phone screens](https://gs.statcounter.com/screen-resolution-stats/mobile/czech-republic),
+[tablet screens](https://gs.statcounter.com/screen-resolution-stats/tablet/czech-republic),
+[desktop and laptop screens](https://gs.statcounter.com/screen-resolution-stats/desktop/czech-republic),
+[browser viewport observations](https://screensize.net/reports/viewport-stats).
+
+The 3024×1964 and 3840×2160 presets use the requested dimensions in CSS pixels.
+
+Repeat `--viewport WIDTHxHEIGHT` to choose sizes, pass `--site DIR` to check
+an existing build, or use `--json` to save results for comparison.
+
 ## Symbols
 
 Symbols for ASCII-tab from Wikipedia
