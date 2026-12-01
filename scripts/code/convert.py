@@ -33,18 +33,18 @@ COUNT_IN_LABEL = re.compile(r'(?<!\w)(\d+\s*[xX×]|[xX×]\s*\d+)(?!\w)')
 COUNT_IN_PARENS = re.compile(r'\(\s*(\d+\s*[xX×]|[xX×]\s*\d+)\s*\)')
 # a chord name: root, quality, optional bass ("C#m7", "Am(maj7)", "D6/9", "F#/C#")
 CHORD_NAME = r"[A-G][#b]?(?:maj|min|dim|aug|sus|add|-dim|[mM]|[#b]?\d+)*(?:\((?:maj|add|sus|[#b]|\d)+\))?(?:/(?:[A-G][#b]?|\d+))?"
-CHORD_ITEM = re.compile(rf"(?P<chord>{CHORD_NAME})(?![\w#])|[.,'*?+]|(?<!\S)(?:\|+|-+[.,']*)(?!\S)|\s+")
+CHORD_ITEM = re.compile(rf"(?P<chord>{CHORD_NAME})(?![\w#])|[.;'*?+]|(?<!\S)(?:\|+|-+[.;']*)(?!\S)|\s+")
 GROUPS = {'(': ')', '[': ']', '{': '}'}
 TAB_LINE = re.compile(r'\|-|-\||^\s*\S?\s?\|\S')
 FINGERSTYLE = '[Fingerstyle]'
 GROUP = re.compile(r'\([^)]*\)|\[[^\]]*\]|\{[^}]*\}')
 # a word that starts like a chord, e.g. "Fm#", "Cad2", "g"; not "verse:", "day" or picking "g14,12"
-NEAR_CHORD = re.compile(r"(?!.*[a-z]{3})(?![a-z]{2,}$)(?![a-g]\d)[A-Ga-g][\w#/'.,+-]*")
+NEAR_CHORD = re.compile(r"(?!.*[a-z]{3})(?![a-z]{2,}$)(?![a-g]\d)[A-Ga-g][\w#/'.;+-]*")
 
 def chord_spans(text):
     """Spans of the chord names if text is only chords and fillers, else None.
 
-    Fillers: duration suffixes (. , '), ?, *, +, standalone | and -, and
+    Fillers: duration suffixes (. ; '), ?, *, +, standalone | and -, and
     notes in (), [] or {} such as (quietly) or [2x]; a group holding only
     chords, like (Am B7), is scanned as chords.
     """

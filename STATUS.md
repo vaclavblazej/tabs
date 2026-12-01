@@ -22,8 +22,8 @@
   lines. A−/A+ buttons adjust the tab text size.
 - `scripts/measure_layout.py` counts tabs that fit at phone, tablet, laptop,
   and desktop sizes in headless Chrome.
-- Format rules for `+`, label lines and counts are settled in
-  `docs/tab_format.md`; the site shows label lines as written. Every lyric line
+- `docs/tab_format.md` defines `+`, label lines, counts, and `;` for a 3/4-beat
+  duration. The site shows label lines as written. Every lyric line
   needs chords (a chord line above, `-` where none play, or label chords);
   every `[repeat X]` has the text of X written out in full below it, except
   where X is ASCII tab.

@@ -289,13 +289,13 @@ F#m?        ← chord is present but may be wrong, needs verification
 
 ### Duration suffixes
 
-These are appended directly to the chord name (no space) to indicate how long the chord lasts within the beat pattern. The baseline is one full beat.
+Append a duration suffix directly to a chord name or a rest (`-`) in a chord sequence. The baseline is one full beat.
 
 | Suffix | Duration |
 |---|---|
 | (none) | Full beat |
 | `.` (dot) | Half beat |
-| `,` (comma) | 3/4 beat |
+| `;` (semicolon) | 3/4 beat |
 | `'` (apostrophe) | 1/4 beat or single strum |
 
 > **INCOMPLETE:** The distinction between `'` as a strict 1/4 beat vs. a single strum (which may not map to a fixed subdivision) has not been fully settled. This may be differentiated in a future revision.
@@ -305,6 +305,7 @@ Suffixes can be combined and chained:
 ```
 G.G'        ← half-beat G, then quarter-beat G
 Am.C.       ← half-beat Am, half-beat C (two chords in one beat)
+Am;C'       ← three-quarter-beat Am, then quarter-beat C
 ```
 
 ---

@@ -22,7 +22,8 @@ import yaml
 
 URL_RE = re.compile(r'https?://[^\s)]+')
 KEY_LINE_RE = re.compile(r'^([^\s:\[][^:\[]{0,39}?)\s*:\s+(.*)$')
-_CHORD = r"[A-H](?:#|b)?(?:m|mi|maj|min|dim|aug|sus|add)?\d*(?:sus\d|add\d|b\d)?(?:/[A-H](?:#|b)?)?\??[.,']*"
+# Recognize the old comma suffix when locating the body of a legacy tab.
+_CHORD = r"[A-H](?:#|b)?(?:m|mi|maj|min|dim|aug|sus|add)?\d*(?:sus\d|add\d|b\d)?(?:/[A-H](?:#|b)?)?\??[.;',]*"
 CHORD_TOKEN_RE = re.compile(rf"^(?:{_CHORD})+$|^\[\d+x\]$|^[|?-]$")
 
 SOURCE_KEYS = {
