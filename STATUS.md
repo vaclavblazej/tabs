@@ -18,8 +18,8 @@
 
 ## Next
 
-- Owner reviews songs one by one, driven by each song's `todo`, filling in
-  `time` and `tempo` from the recordings.
+- Owner reviews songs one by one with the `review-song` skill, driven by
+  each song's `todo`, filling in `time` and `tempo`.
 - Site work: pick from To decide.
 
 ## Later

@@ -20,11 +20,15 @@ nothing that is no longer the case. Remove statements that stop being true.
 |---|---|
 | `songs/czech/` | Complete Czech/Slovak songs |
 | `songs/english/` | Complete English songs |
-| `melodies/` | Melody/solo-only arrangements (no full song) |
+| `melodies/` | Melody/solo-only arrangements (no full song), for practicing; any song fits |
 | `docs/tab_format.md` | Full `.tab` format specification — read this before editing tabs |
 | `README.md` | Contributor-facing intro, ASCII-tab symbols, guitar theory notes |
 | `scripts/` | Site generator, header tools (see below) |
+| `.claude/skills/review-song/` | Skill for reviewing a song with the owner: researches suggestions for its todos, applies the confirmed ones |
 | `.github/workflows/pages.yml` | CI: checks headers and links, builds and deploys the site, fails on new warnings |
+
+`songs/` holds only songs well known in Czechia (Czech/Slovak songs, and
+English songs popular among Czechs); fringe songs don't belong there.
 
 If a new category directory is added, also register it in `scripts/build_site.py` (`CATEGORIES`).
 
