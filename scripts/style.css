@@ -75,6 +75,8 @@ table.review td ul { margin: .25rem 0 0; padding-left: 1.25rem; min-width: 16rem
 .search input { box-sizing: border-box; width: 100%; max-width: 30rem; font: inherit; padding: .6rem .75rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--bg); color: var(--fg); }
 .count, .empty { color: var(--muted); margin: .25rem 0; }
 .same-as { margin: .25rem 0; }
+.source-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin: 1.5rem 0 0; font-size: .9rem; }
+.source-links a { display: inline-block; padding: .4rem 0; }
 .song-toolbar, .song-controls { display: flex; flex-wrap: wrap; align-items: flex-start; }
 .song-toolbar { gap: .5rem 1.5rem; margin: .5rem 0; }
 .song-controls { gap: .25rem .75rem; }

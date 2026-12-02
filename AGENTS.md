@@ -88,7 +88,8 @@ reference, is built by CI on every push to `main`. Python deps:
 - `build_site.py [OUT]` — builds the site into `_site/` (gitignored): one page
   per song via `code/convert.py` (tab on stdin → HTML fragment on stdout,
   `warning: LINE: msg` lines on stderr, exit 24 on a parse error) with the
-  header block from `song_header.py`,
+  header block from `song_header.py` and "Edit on GitHub"/"Raw .tab" links
+  (to the symlink target for covers),
   song lists (home with all songs, one per category, and the
   unlinked `all.html` kept for old links), a `404.html` with the song list
   (its links resolve against `<base href>` = `SITE_URL`, so in a local

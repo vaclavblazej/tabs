@@ -26,6 +26,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO_URL = 'https://github.com/vaclavblazej/tabs'
+RAW_URL = 'https://raw.githubusercontent.com/vaclavblazej/tabs/main'
 CONVERT = ROOT / 'scripts' / 'code' / 'convert.py'
 SCRIPTS = ROOT / 'scripts'
 SONG_SCRIPTS = ('transpose.js', 'textsize.js')
@@ -130,6 +131,12 @@ def report(name, result, counts):
     return found
 
 
+def source_links(path):
+    rel = quote(path.resolve().relative_to(ROOT).as_posix())
+    return (f'<p class="source-links"><a href="{REPO_URL}/edit/main/{rel}">Edit on GitHub</a>'
+            f'<a href="{RAW_URL}/{rel}">Raw .tab</a></p>\n')
+
+
 def same_as(path, pages):
     if not path.is_symlink():
         return ''
@@ -191,7 +198,7 @@ def build_songs(out):
 {header}
 <div class="song-controls"></div>
 </div>
-{fit_tabs(fragment)}</main>'''
+{fit_tabs(fragment)}{source_links(path)}</main>'''
             description = f'{stem}: {KINDS.get(slug, "guitar chords and lyrics")}.'
             (out / slug / f'{stem}.html').write_text(
                 page(stem, body, 1, SONG_SCRIPTS, song=True, description=description), encoding='utf-8')
