@@ -23,6 +23,38 @@
   var on = load();
   root.classList.toggle('stage', on);
 
+  // keep the screen on while in stage mode; the browser drops the lock when
+  // the page is hidden, so it is requested again when the page comes back
+  var lock = null;
+  var pending = false;
+  var wanted = false;
+
+  function wake() {
+    wanted = on;
+    if (lock && lock.released) lock = null;
+    if (!wanted || lock || pending || !('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+    pending = true;
+    navigator.wakeLock.request('screen').then(function (sentinel) {
+      pending = false;
+      if (!wanted || lock) {
+        sentinel.release();
+        return;
+      }
+      lock = sentinel;
+      sentinel.addEventListener('release', function () {
+        if (lock === sentinel) lock = null;
+      });
+    }, function () {
+      pending = false; // denied, e.g. battery saver
+    });
+  }
+
+  function sleep() {
+    wanted = false;
+    if (lock) lock.release();
+    lock = null;
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var controls = document.querySelector('.song-controls');
     var tools = document.querySelector('.bar .tools');
@@ -43,10 +75,14 @@
       on = !on;
       root.classList.toggle('stage', on);
       save(on);
+      if (on) wake();
+      else sleep();
       show();
       // moving the button between the top bar and controls drops its focus
       if (focused) button.focus();
     });
     show();
+    wake();
+    document.addEventListener('visibilitychange', wake);
   });
 })();

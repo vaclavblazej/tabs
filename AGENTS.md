@@ -107,7 +107,8 @@ reference, is built by CI on every push to `main`. Python deps:
   without `defer` so the saved choice (`data-theme` on `<html>`) applies
   before the first paint.
 - `stage.js` — Stage button on song pages (in the top bar; in the control bar
-  while on): hides everything except the tab and the controls; loaded
+  while on): hides everything except the tab and the controls and keeps
+  the screen on (Wake Lock API, where the browser has it); loaded
   without `defer`, like `theme.js`.
 - `keys.js` — keyboard shortcuts on every page: a key clicks the button (or
   focuses the input) whose `aria-keyshortcuts` lists it. Keys: `+`/`=`, `-`,

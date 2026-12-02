@@ -29,8 +29,8 @@
   Missing pages show `404.html`. Song pages end with "Edit on GitHub" and
   "Raw .tab" links (to the target file for symlinked covers).
 - A Stage button on song pages leaves only the tab, a small title and a
-  sticky bar with the transpose, text size and Stage buttons; the choice is
-  kept in the browser for all songs.
+  sticky bar with the transpose, text size and Stage buttons, and keeps the
+  screen on; the choice is kept in the browser for all songs.
 - Keyboard shortcuts (shown in the button tooltips): `+`/`-`/`0` transpose,
   `[`/`]` text size, `s` stage mode on song pages; `/` focuses the search on
   song lists and the review page.
@@ -63,7 +63,6 @@ The planned site work is done; pick the next items from Later or To decide.
 ## Later
 
 - Offline use (service worker, add to home screen).
-- Keep the screen awake on song pages (Wake Lock API).
 - Maybe the songbook again.
 
 ## To decide
