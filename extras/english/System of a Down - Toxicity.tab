@@ -1,0 +1,92 @@
+---
+title: Toxicity
+artist: System of a Down
+capo: 0
+pitch: 0
+tuning: standard
+status:
+  state: review
+  todo:
+    - check capo, pitch and tuning against the recording (defaults)
+    - review the whole tab against the recording
+    - chords in 2nd [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
+    - chords in 2nd [Chorus], 3rd [Chorus] copied automatically from 1st [Chorus] (same number of lines, placed by word position); check them against the recording
+    - add chords above the lyrics of [Outro] (no chords written there; put "-" on the chord line where no chords play)
+source:
+  - url: https://genius.com/System-of-a-down-toxicity-lyrics
+    used: [lyrics]
+media:
+  - url: https://www.youtube.com/watch?v=iywaBOMvYLI
+    type: video
+  - url: https://www.youtube.com/watch?v=Q-MUs_OE3mQ
+    type: video
+    performer: other
+---
+
+[Verse] Cm Cm D# D#  [4x]
+    Conversion, software version 7.0
+    Looking at life through the eyes of a tire hub
+    Eating seeds as a pastime activity
+    The toxicity of our city, of our city
+
+[Chorus] Cm Cm G# G  [4x]
+    You, what do you own the world? How do you own disorder, disorder?
+    Now, somewhere between the sacred silence, sacred silence and sleep
+    Somewhere between the sacred silence and sleep
+    Disorder, disorder, disorder
+
+[Verse] Cm Cm D# D#  [4x]
+    More wood for their fires, loud neighbors
+    Flashlight reveries caught in the headlights of a truck
+    Eating seeds as a pastime activity
+    The toxicity of our city, of our city
+
+[Chorus] Cm Cm G# G  [4x]
+    You, what do you own the world? How do you own disorder, disorder?
+    Now, somewhere between the sacred silence, sacred silence and sleep
+    Somewhere between the sacred silence and sleep
+    Disorder, disorder, disorder
+
+[Instrumental Bridge]
+
+[Chorus] Cm Cm G# G  [4x]
+    You, what do you own the world? How do you own disorder, disorder?
+    Now, somewhere between the sacred silence, sacred silence and sleep
+    Somewhere between the sacred silence and sleep
+    Disorder, disorder, disorder
+
+[Outro]
+    When I became the sun, I shone life into the man's hearts
+    When I became the sun, I shone life into the man's hearts
+
+
+[Fingerstyle]  (standard tuning)
+
+[Verse] Cm Cm D# D#
+e|-------------------------|--------------------------|-------------------------|--------------------------|
+B|-------------------------|--------------------------|-------------------------|--------------------------|
+G|-------------------------|--------------------------|-------------------------|--------------------------|
+D|---5---5---5---5---5---5-|---8---8---8---8---8---8--|---5---5---5-6---6-5---5-|---8--10--10-8---8-6---6--|
+A|-3---3---3---3---3---3---|-6---6---6---6---6---6----|-3---3---3-----3-----3---|-6---6---6-----6-----6----|
+D|-------------------------|--------------------------|-------------------------|--------------------------|
+
+[Chorus] Cm Cm G# G  [4x]
+
+   Cm          Cm            G#          G
+R|-v-----------v^v^v-------|-v--^v-v--^v^v--^v-v--^v^-| [2x]
+
+   Cm          Cm            G#          G
+R|-v^v^v^v-----v^v^v^v-----|-v--^v-v--^v^v--^v-v--^v^-| [2x]
+
+   Cm
+R|-V^v^v^V^v^v^V^v^v^V^v^v-|
+
+[Bridge]
+   Cm
+R|-v--v-^------v--v-^------|
+e|-------------------------|
+B|-------------------------|
+G|-------------------------|
+D|-------------------------|
+A|-3--3-363-4--3--3-363-4--|
+D|-------------------------|

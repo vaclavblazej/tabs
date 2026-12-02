@@ -16,7 +16,7 @@ from collections import Counter
 
 def warnings(path):
     with open(path, encoding='utf-8') as f:
-        return Counter(re.sub(r'^warning: (?:[^:]*/)?([^/:]+\.tab)(?::\d+)?:', r'warning: \1:', line.rstrip('\n'))
+        return Counter(re.sub(r'^warning: (?:.*?/)?([^/]+?\.tab)(?::\d+)?:', r'warning: \1:', line.rstrip('\n'))
                        for line in f if line.startswith('warning: '))
 
 
