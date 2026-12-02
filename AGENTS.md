@@ -103,7 +103,8 @@ reference, is built by CI on every push to `main`. Python deps:
   Every page starts with a sticky top bar (`<header class="bar">`: site
   nav, and a `.tools` box that the scripts fill with their buttons).
   `style.css` ends with the print rules.
-- `theme.js` — Auto/Light/Dark toggle in the top bar on every page; loaded
+- `theme.js` — theme icon button in the top bar on every page opening an
+  Auto/Light/Dark menu; loaded
   without `defer` so the saved choice (`data-theme` on `<html>`) applies
   before the first paint.
 - `stage.js` — Stage button on song pages (in the top bar; in the control bar

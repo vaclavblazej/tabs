@@ -25,7 +25,7 @@
 - All pages share `style.css` (a paper column on a sand background with rust
   accents, akin to https://vaclavblazej.github.io/) and a favicon, and start
   with a sticky top bar (site title, Docs, and the page's buttons) with an
-  Auto/Light/Dark theme button; song, category and home pages have a meta description.
+  Auto/Light/Dark theme menu behind an icon button; song, category and home pages have a meta description.
   Missing pages show `404.html`. Song pages end with "Edit on GitHub" and
   "Raw .tab" links (to the target file for symlinked covers).
 - A Stage button on song pages leaves only the tab, a small title and a
