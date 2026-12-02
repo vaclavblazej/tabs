@@ -3,7 +3,7 @@
   'use strict';
   var STORE = 'theme';
   var MODES = ['auto', 'light', 'dark'];
-  var LABELS = { auto: 'Theme: auto', light: 'Theme: light', dark: 'Theme: dark' };
+  var LABELS = { auto: 'Auto', light: 'Light', dark: 'Dark' };
   var root = document.documentElement;
 
   function load() {
@@ -38,6 +38,7 @@
     button.className = 'theme';
     function show() {
       button.textContent = LABELS[mode];
+      button.setAttribute('aria-label', 'Theme: ' + mode);
       button.title = 'Switch theme (auto follows the system)';
     }
     button.addEventListener('click', function () {

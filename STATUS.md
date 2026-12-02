@@ -24,6 +24,9 @@
   theme button; song, category and home pages have a meta description.
   Missing pages show `404.html`. Song pages end with "Edit on GitHub" and
   "Raw .tab" links (to the target file for symlinked covers).
+- A Stage button on song pages leaves only the tab, a small title and a
+  sticky bar with the transpose, text size and Stage buttons; the choice is
+  kept in the browser for all songs.
 - `review.html` (linked from the home page) lists every song except symlinked
   covers with its state, todos, build and header warnings and unchecked
   capo/pitch/tuning; it can be sorted and filtered.
@@ -51,10 +54,9 @@ Owner reviews songs one by one alongside, driven by each song's `todo`.
 
 Site work, in this order:
 
-1. Stage mode: one button leaves only the tab and a compact control bar.
-2. Keyboard shortcuts: `+`/`-` transpose, `[`/`]` text size, `/` search.
-3. Print stylesheet: no controls, black chords, sections kept together.
-4. CI fails on broken internal links and on new build warnings.
+1. Keyboard shortcuts: `+`/`-` transpose, `[`/`]` text size, `/` search.
+2. Print stylesheet: no controls, black chords, sections kept together.
+3. CI fails on broken internal links and on new build warnings.
 
 ## Later
 

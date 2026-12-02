@@ -103,6 +103,9 @@ reference, is built by CI on every push to `main`. Python deps:
 - `theme.js` — Auto/Light/Dark toggle in the nav on every page; loaded
   without `defer` so the saved choice (`data-theme` on `<html>`) applies
   before the first paint.
+- `stage.js` — Stage button on song pages (in the nav; in the control bar
+  while on): hides everything except the tab and the controls; loaded
+  without `defer`, like `theme.js`.
 - `transpose.js` — transpose buttons on song pages; rewrites the
   `<span class="chord">` that `convert.py` puts around the chords of chord
   lines and label patterns (not above ASCII tab or in `[Fingerstyle]`).

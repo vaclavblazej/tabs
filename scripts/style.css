@@ -27,7 +27,7 @@ body.song-page { box-sizing: border-box; max-width: none; min-height: 100vh; pad
 a { color: var(--link); }
 a:visited { color: var(--visited); }
 [hidden] { display: none !important; }
-nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-bottom: 1rem; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-bottom: 1rem; }
 nav a { display: inline-block; padding: .6rem 0; }
 .theme { margin-left: auto; font: inherit; padding: .25rem .5rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--badge); color: var(--fg); align-self: center; min-height: 2.75rem; }
 h1 { margin-bottom: .25rem; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; overflow-wrap: anywhere; }
@@ -99,6 +99,18 @@ table.review td ul { margin: .25rem 0 0; padding-left: 1.25rem; min-width: 16rem
 .about dt { font-weight: 600; }
 .about dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .transpose, .textsize { display: inline-flex; align-items: center; gap: .25rem; margin: 0; }
-.transpose button, .textsize button { font: inherit; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .5rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--badge); color: var(--fg); }
+.transpose button, .textsize button, .stage-toggle { font: inherit; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .5rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--badge); color: var(--fg); }
 .transpose button:disabled, .textsize button:disabled { opacity: .45; }
+.stage-toggle[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+nav .stage-toggle { margin-left: auto; align-self: center; }
+/* full-size tap targets that do not make the nav taller than its links */
+nav button { margin-block: -.25rem; }
+nav .stage-toggle + .theme { margin-left: 0; }
+.stage nav, .stage .song-head, .stage .same-as, .stage .source-links { display: none; }
+.stage { scroll-padding-top: 7rem; }
+.stage h1 { font-size: 1rem; margin: .25rem 0 0; }
+/* the groups keep their aria-label, so only the visible label words go */
+.stage .transpose, .stage .textsize { font-size: 0; }
+.stage .transpose button, .stage .textsize button { font-size: 1rem; }
+.stage .song-toolbar { position: sticky; top: 0; z-index: 1; margin: 0; padding: .25rem 0; background: var(--bg); border-bottom: 1px solid var(--border); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

@@ -32,7 +32,7 @@ SCRIPTS = ROOT / 'scripts'
 SONG_SCRIPTS = ('transpose.js', 'textsize.js')
 LIST_SCRIPTS = ('search.js',)
 REVIEW_SCRIPTS = ('review.js',)
-ASSETS = ('style.css', 'theme.js', 'favicon.svg')
+ASSETS = ('style.css', 'theme.js', 'stage.js', 'favicon.svg')
 SITE_URL = 'https://vaclavblazej.github.io/tabs/'
 MARKER = '.build_site'
 
@@ -53,6 +53,7 @@ def page(title, body, depth, scripts=(), *, song=False, wide=False, description=
     base_tag = f'<base href="{base}">\n' if base else ''
     description_tag = f'<meta name="description" content="{escape(description)}">\n' if description else ''
     script_tag = ''.join(f'<script src="{up}{name}" defer></script>\n' for name in scripts)
+    stage_tag = f'<script src="{up}stage.js"></script>\n' if song else ''
     body_attr = ' class="song-page"' if song else ' class="wide"' if wide else ''
     return f"""<!doctype html>
 <html lang="en">
@@ -64,7 +65,7 @@ def page(title, body, depth, scripts=(), *, song=False, wide=False, description=
 {description_tag}<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css">
 <script src="{up}theme.js"></script>
-{script_tag}</head>
+{stage_tag}{script_tag}</head>
 <body{body_attr}>
 <nav><a href="{up}index.html">Home</a><a href="{up}docs/index.html">Docs</a></nav>
 {body}
