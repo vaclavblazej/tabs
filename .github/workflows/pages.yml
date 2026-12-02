@@ -28,9 +28,43 @@ jobs:
         run: python scripts/check_headers.py --summary songs melodies
       - name: Build site
         run: python scripts/build_site.py _site
+      - name: Check internal links
+        run: python scripts/check_links.py _site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  # fails when the change adds build or header warnings; the site still deploys
+  warnings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: pip install -r scripts/requirements.txt
+      - name: Compare warnings with the previous commit
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          # a PR is checked out as a merge into the current main: compare with that main
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then BASE=$(git rev-parse HEAD^1); fi
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "No previous commit to compare with."
+            exit 0
+          fi
+          git worktree add -q "$RUNNER_TEMP/base" "$BASE"
+          log() { python scripts/check_headers.py songs melodies && python scripts/build_site.py "$1"; }
+          if ! (cd "$RUNNER_TEMP/base" && log "$RUNNER_TEMP/old_site") > "$RUNNER_TEMP/old.log" 2>&1; then
+            echo "The previous commit does not build; nothing to compare with."
+            exit 0
+          fi
+          log "$RUNNER_TEMP/new_site" > "$RUNNER_TEMP/new.log" 2>&1 || { cat "$RUNNER_TEMP/new.log"; exit 1; }
+          python scripts/new_warnings.py "$RUNNER_TEMP/old.log" "$RUNNER_TEMP/new.log"
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

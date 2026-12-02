@@ -3,7 +3,9 @@
 ## Now
 
 - Website builds and deploys in CI (`.github/workflows/pages.yml`) to
-  https://vaclavblazej.github.io/tabs/.
+  https://vaclavblazej.github.io/tabs/. A broken internal link fails the
+  build and stops the deploy; build or header warnings added by a push or
+  PR fail a separate `warnings` job, and the site still deploys.
 - All 186 source tabs use YAML headers: 178 have status `review`, 8 `incomplete`,
   each with todo items. The site also lists one linked cover. Default
   capo/pitch/tuning values need checking.
@@ -57,9 +59,7 @@
 
 Owner reviews songs one by one alongside, driven by each song's `todo`.
 
-Site work, in this order:
-
-1. CI fails on broken internal links and on new build warnings.
+The planned site work is done; pick the next items from Later or To decide.
 
 ## Later
 

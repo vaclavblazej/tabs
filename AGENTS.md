@@ -24,7 +24,7 @@ nothing that is no longer the case. Remove statements that stop being true.
 | `docs/tab_format.md` | Full `.tab` format specification — read this before editing tabs |
 | `README.md` | Contributor-facing intro, ASCII-tab symbols, guitar theory notes |
 | `scripts/` | Site generator, header tools (see below) |
-| `.github/workflows/pages.yml` | CI: checks headers, builds and deploys the site |
+| `.github/workflows/pages.yml` | CI: checks headers and links, builds and deploys the site, fails on new warnings |
 
 If a new category directory is added, also register it in `scripts/build_site.py` (`CATEGORIES`).
 
@@ -120,6 +120,13 @@ reference, is built by CI on every push to `main`. Python deps:
   ignoring case and diacritics.
 - `preview.sh [PORT]` — builds the site with `uv` and serves it at
   http://localhost:8000/. Use it to check how the site looks before pushing.
+- `check_links.py [SITE]` — fails (exit 1) on internal links, assets or
+  `#fragments` in the built site that don't exist; CI runs it after the
+  build.
+- `new_warnings.py OLD_LOG NEW_LOG` — compares `check_headers.py` +
+  `build_site.py` output, matching warnings by file and message (not line);
+  exits 1 on new ones. CI's `warnings` job runs it against the commit
+  before the push, or the main a PR merges into.
 - `check_headers.py PATH...` — validates headers against the schema; prints
   warnings with a fix for each, always exits 0 (`--summary` for counts only).
 - `schema_docs.py [OUT]` — prints the header reference generated from the
