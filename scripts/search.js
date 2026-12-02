@@ -45,4 +45,8 @@
 
   form.hidden = false;
   update();
+  // not on touch screens, where the on-screen keyboard would cover the list
+  if (matchMedia('(pointer: fine)').matches && document.activeElement === document.body) {
+    input.focus({ preventScroll: true });
+  }
 })();

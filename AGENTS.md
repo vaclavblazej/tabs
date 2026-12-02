@@ -155,7 +155,8 @@ reference, is built by CI on every push to `main`. Python deps:
   size, kept in the browser.
 - `review.js` — sorting and filters on `review.html`.
 - `search.js` — search box on song lists; filters by title and artist,
-  ignoring case and diacritics.
+  ignoring case and diacritics. Focused on load where there is a mouse
+  (not on touch screens, where the keyboard would cover the list).
 - `measure_layout.py` — counts tabs that fit at phone, tablet, laptop and
   desktop sizes in headless Chrome.
 - `preview.sh [PORT]` — builds the site with `uv` and serves it at
