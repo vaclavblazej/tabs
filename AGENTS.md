@@ -100,6 +100,7 @@ reference, is built by CI on every push to `main`. Python deps:
   line (`--cols`) so CSS shrinks the font to fit narrow screens (tabs never
   wrap). Runs from any directory.
 - `style.css`, `favicon.svg` — copied to the site root; every page links them.
+  `style.css` ends with the print rules.
 - `theme.js` — Auto/Light/Dark toggle in the nav on every page; loaded
   without `defer` so the saved choice (`data-theme` on `<html>`) applies
   before the first paint.

@@ -5,7 +5,7 @@
   --ok-bg: #d7f0d7; --ok-fg: #1b5e20; --review-bg: #fff1c2; --review-fg: #6d4c00;
   --bad-bg: #fbd9d3; --bad-fg: #8a1c0a; --chord: #b0360f;
 }
-@media (prefers-color-scheme: dark) {
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #161616; --fg: #e8e8e8; --muted: #a0a0a0; --soft: #c4c4c4; --border: #555;
     --link: #8cb4ff; --visited: #c9a2ff; --badge: #333;
@@ -14,12 +14,14 @@
   }
 }
 :root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #161616; --fg: #e8e8e8; --muted: #a0a0a0; --soft: #c4c4c4; --border: #555;
-  --link: #8cb4ff; --visited: #c9a2ff; --badge: #333;
-  --ok-bg: #1f3d22; --ok-fg: #a8e0ab; --review-bg: #423600; --review-fg: #ffe28a;
-  --bad-bg: #4d1d15; --bad-fg: #ffb4a3; --chord: #ffa66e;
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #161616; --fg: #e8e8e8; --muted: #a0a0a0; --soft: #c4c4c4; --border: #555;
+    --link: #8cb4ff; --visited: #c9a2ff; --badge: #333;
+    --ok-bg: #1f3d22; --ok-fg: #a8e0ab; --review-bg: #423600; --review-fg: #ffe28a;
+    --bad-bg: #4d1d15; --bad-fg: #ffb4a3; --chord: #ffa66e;
+  }
 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
 body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 60rem; margin: 0 auto; padding: 0 1rem 2rem; line-height: 1.5; background: var(--bg); color: var(--fg); container-type: inline-size; }
@@ -114,3 +116,17 @@ nav .stage-toggle + .theme { margin-left: 0; }
 .stage .transpose button, .stage .textsize button { font-size: 1rem; }
 .stage .song-toolbar { position: sticky; top: 0; z-index: 1; margin: 0; padding: .25rem 0; background: var(--bg); border-bottom: 1px solid var(--border); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media print {
+  @page { margin: 1.5cm; }
+  :root { color-scheme: light; --muted: #444; --chord: #000; --text-size: 1 !important; }
+  body, body.song-page { padding: 0; max-width: none; }
+  nav, .song-controls, .search, .review-filter, .source-links, .song-head details, .song-head .badge { display: none !important; }
+  .chord { font-weight: 700; }
+  a, a:visited { color: inherit; text-decoration: none; }
+  pre, pre.tab, table { overflow: visible; }
+  pre.tab { columns: auto; }
+  .song-toolbar, .stage .song-toolbar { position: static; border: 0; }
+  .stage .song-head { display: block; }
+  .stage h1 { font-size: clamp(1.5rem, 6vw, 2rem); margin: 0 0 .25rem; }
+  h1 { break-after: avoid; }
+}
