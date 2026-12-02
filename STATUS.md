@@ -57,12 +57,12 @@ Site work, in this order:
 ## Later
 
 - Offline use (service worker, add to home screen).
+- Keep the screen awake on song pages (Wake Lock API).
 - Maybe the songbook again.
 
 ## To decide
 
 - Status badges and a status filter on song lists (owner: talk later).
-- Keep the screen awake on song pages (Wake Lock API).
+- Auto-scroll on song pages.
 - Search the lyrics too (needs a small index built with the site).
 - Browse by artist on the home page.
-- Capo hint next to transpose (e.g. "+3 = same shapes with capo 3").
