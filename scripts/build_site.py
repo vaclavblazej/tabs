@@ -40,8 +40,11 @@ MARKER = '.build_site'
 CATEGORIES = [
     ('czech', ROOT / 'songs' / 'czech', 'Czech'),
     ('english', ROOT / 'songs' / 'english', 'English'),
-    ('melodies', ROOT / 'melodies', 'Melodies'),
+    ('extras-czech', ROOT / 'extras' / 'czech', 'Extras: Czech'),
+    ('melodies', ROOT / 'extras' / 'melodies', 'Extras: Melodies'),
 ]
+# left out of the home page's song list; reachable through their category pages
+HIDDEN = {'extras-czech', 'melodies'}
 KINDS = {'melodies': 'guitar melody tab'}
 DOCS = [
     ('tab_format', 'Tab format', lambda: (ROOT / 'docs' / 'tab_format.md').read_text(encoding='utf-8')),
@@ -224,15 +227,27 @@ def build_lists(out, songs):
         (out / slug / 'index.html').write_text(page(label, body, 1, LIST_SCRIPTS, description=description),
                                                encoding='utf-8')
 
-    everything = sorted(((slug, stem) for slug in songs for stem in songs[slug]),
+    everything = sorted(((slug, stem) for slug in songs if slug not in HIDDEN for stem in songs[slug]),
                         key=lambda s: sort_key(s[1]))
     all_songs = song_list((song_href(slug, stem), stem) for slug, stem in everything)
     # not linked any more (home lists all songs); kept so old links work
     (out / 'all.html').write_text(page('All songs', '<h1>All songs</h1>\n' + all_songs, 0, LIST_SCRIPTS),
                                   encoding='utf-8')
 
-    categories = link_list(((f'{slug}/index.html', f'{label} ({len(songs[slug])})')
-                            for slug, _, label in CATEGORIES), 'categories')
+    hidden = [(slug, label) for slug, _, label in CATEGORIES if slug in HIDDEN]
+    extras = sorted(((slug, stem) for slug, _ in hidden for stem in songs[slug]), key=lambda s: sort_key(s[1]))
+    (out / 'extras').mkdir()
+    body = ('<h1>Extras</h1>\n'
+            + link_list(((f'../{slug}/index.html', f'{label.removeprefix("Extras: ")} ({len(songs[slug])})')
+                         for slug, label in hidden), 'categories')
+            + '\n' + song_list((song_href(slug, stem, '../'), stem) for slug, stem in extras))
+    (out / 'extras' / 'index.html').write_text(
+        page('Extras', body, 1, LIST_SCRIPTS, description='Extras: less known songs and guitar melodies.'),
+        encoding='utf-8')
+
+    categories = link_list([(f'{slug}/index.html', f'{label} ({len(songs[slug])})')
+                            for slug, _, label in CATEGORIES if slug not in HIDDEN]
+                           + [('extras/index.html', f'Extras ({len(extras)})')], 'categories')
     body = f"""<h1>Tabs</h1>
 <p>Guitar chords, lyrics and melodies.</p>
 {categories}

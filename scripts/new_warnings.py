@@ -4,9 +4,9 @@
 Usage: new_warnings.py OLD_LOG NEW_LOG
 
 The logs are the output of build_site.py and check_headers.py. A warning is
-matched by file and message, ignoring its line number, so editing a song
-above an existing warning does not make it new. A renamed file makes all of
-its warnings new.
+matched by file name and message, ignoring the directory and the line
+number, so moving a song or editing it above an existing warning does not
+make it new. A renamed file makes all of its warnings new.
 """
 
 import re
@@ -16,7 +16,7 @@ from collections import Counter
 
 def warnings(path):
     with open(path, encoding='utf-8') as f:
-        return Counter(re.sub(r'^(warning: .+?\.tab):\d+:', r'\1:', line.rstrip('\n'))
+        return Counter(re.sub(r'^warning: (?:[^:]*/)?([^/:]+\.tab)(?::\d+)?:', r'warning: \1:', line.rstrip('\n'))
                        for line in f if line.startswith('warning: '))
 
 

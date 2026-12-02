@@ -17,7 +17,7 @@ Read `AGENTS.md` and the parts of `docs/tab_format.md` you need before editing.
 - Otherwise take the first tab that isn't `complete`, skipping symlinks:
 
   ```sh
-  for f in songs/czech/*.tab songs/english/*.tab melodies/*.tab; do
+  for f in songs/czech/*.tab songs/english/*.tab extras/*/*.tab; do
     [ -L "$f" ] || grep -q '^  state: complete' "$f" || { echo "$f"; break; }
   done
   ```
@@ -34,8 +34,8 @@ Read `AGENTS.md` and the parts of `docs/tab_format.md` you need before editing.
 `songs/` holds only songs well known in Czechia: Czech/Slovak songs most
 Czechs know, and English songs that are popular among Czechs (sung around
 campfires, at parties, played on Czech radio). Fringe songs don't belong.
-`melodies/` is for practicing guitar, so anything is fine there; skip this
-step for it.
+`extras/` (songs the owner likes that few others would look for, and
+melodies for practicing) takes anything; skip this step for it.
 
 Assess it from evidence: chart positions in Czechia (e.g. IFPI ČR / Rádio
 Top 100), presence in Czech songbooks and chord sites (supermusic.cz,
@@ -43,7 +43,7 @@ pisnicky-akordy.cz, velkyzpevnik.cz, and how many versions and views the song
 has there), radio airplay, view counts of the recordings. Give a short verdict
 (well known / borderline / fringe) with the reasons. If it is borderline or
 fringe, say so first, before any other suggestion, so the owner can decide
-whether to keep it, move it to `melodies/` or drop it. Never move or delete
+whether to keep it, move it to `extras/` or drop it. Never move or delete
 a file yourself.
 
 ## 4. Research suggestions

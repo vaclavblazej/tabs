@@ -20,7 +20,8 @@ nothing that is no longer the case. Remove statements that stop being true.
 |---|---|
 | `songs/czech/` | Complete Czech/Slovak songs |
 | `songs/english/` | Complete English songs |
-| `melodies/` | Melody/solo-only arrangements (no full song), for practicing; any song fits |
+| `extras/czech/` | Czech/Slovak songs the owner likes that few others would look for |
+| `extras/melodies/` | Melody/solo-only arrangements (no full song), for practicing; any song fits |
 | `docs/tab_format.md` | Full `.tab` format specification — read this before editing tabs |
 | `README.md` | Contributor-facing intro, ASCII-tab symbols, guitar theory notes |
 | `scripts/` | Site generator, header tools (see below) |
@@ -28,8 +29,10 @@ nothing that is no longer the case. Remove statements that stop being true.
 | `.github/workflows/pages.yml` | CI: checks headers and links, builds and deploys the site, fails on new warnings |
 
 `songs/` holds only songs well known in Czechia (Czech/Slovak songs, and
-English songs popular among Czechs); fringe songs don't belong there.
+English songs popular among Czechs); songs the owner likes but the general public
+wouldn't look for go to `extras/`.
 
+An extras song in another language gets an `extras/<language>/` directory.
 If a new category directory is added, also register it in `scripts/build_site.py` (`CATEGORIES`).
 
 ## `.tab` files
@@ -95,7 +98,8 @@ reference, is built by CI on every push to `main`. Python deps:
   `warning: LINE: msg` lines on stderr, exit 24 on a parse error) with the
   header block from `song_header.py` and "Edit on GitHub"/"Raw .tab" links
   (to the symlink target for covers),
-  song lists (home with all songs, one per category, and the
+  song lists (home with all songs except `extras/` (`HIDDEN`), which
+  have an `extras/index.html` with all of them and links to their categories; one per category, and the
   unlinked `all.html` kept for old links), a `404.html` with the song list
   (its links resolve against `<base href>` = `SITE_URL`, so in a local
   preview it loads the live site), `review.html` (every non-symlink song with state,
@@ -165,7 +169,7 @@ reference, is built by CI on every push to `main`. Python deps:
   `#fragments` in the built site that don't exist; CI runs it after the
   build.
 - `new_warnings.py OLD_LOG NEW_LOG` — compares `check_headers.py` +
-  `build_site.py` output, matching warnings by file and message (not line);
+  `build_site.py` output, matching warnings by file name and message (not directory or line);
   exits 1 on new ones. CI's `warnings` job runs it against the commit
   before the push, or the main a PR merges into.
 - `check_headers.py PATH...` — validates headers against the schema; prints
