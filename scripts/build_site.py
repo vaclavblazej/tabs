@@ -45,14 +45,14 @@ STYLE = """
   --bg: #fff; --fg: #000; --muted: #6b6b6b; --soft: #555; --border: #ccc;
   --link: #00e; --visited: #551a8b; --badge: #eee;
   --ok-bg: #d7f0d7; --ok-fg: #1b5e20; --review-bg: #fff1c2; --review-fg: #6d4c00;
-  --bad-bg: #fbd9d3; --bad-fg: #8a1c0a;
+  --bad-bg: #fbd9d3; --bad-fg: #8a1c0a; --chord: #b0360f;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #161616; --fg: #e8e8e8; --muted: #a0a0a0; --soft: #c4c4c4; --border: #555;
     --link: #8cb4ff; --visited: #c9a2ff; --badge: #333;
     --ok-bg: #1f3d22; --ok-fg: #a8e0ab; --review-bg: #423600; --review-fg: #ffe28a;
-    --bad-bg: #4d1d15; --bad-fg: #ffb4a3;
+    --bad-bg: #4d1d15; --bad-fg: #ffb4a3; --chord: #ffa66e;
   }
 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
@@ -76,6 +76,7 @@ pre.tab { --tab-size: .875rem; margin: .25rem 0 0; line-height: 1.3; font-size: 
   pre.tab { font-size: calc(clamp(.6875rem, 100cqi / (var(--cols) + 1) / .61, var(--tab-size)) * var(--text-size, 1)); }
 }
 .tab-section { display: block; break-inside: avoid; }
+.chord { color: var(--chord); }
 @media (min-width: 48rem) {
   pre.tab {
     --tab-size: clamp(.8125rem, 1.75vh, .875rem);

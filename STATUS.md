@@ -19,7 +19,7 @@
   box. `all.html` is not linked but still built for old links. The site has
   dark mode. Song pages use the window width and flow sections into columns
   on wide screens. Phones use one column with horizontal scroll for long
-  lines. A−/A+ buttons adjust the tab text size.
+  lines. A−/A+ buttons adjust the tab text size. Chords are colored.
 - `scripts/measure_layout.py` counts tabs that fit at phone, tablet, laptop,
   and desktop sizes in headless Chrome.
 - `docs/tab_format.md` defines `+`, label lines, counts, and `;` for a 3/4-beat
@@ -42,9 +42,27 @@
 
 Owner reviews songs one by one alongside, driven by each song's `todo`.
 
+Site work, in this order:
+
+1. Shared `style.css` instead of CSS inlined in every page; favicon, 404
+   page, meta description, manual light/dark toggle.
+2. Review page: every song with status, todo count, build warnings and
+   unchecked capo/pitch/tuning; sortable and filterable.
+3. "Edit on GitHub" and "raw .tab" links on song pages.
+4. Stage mode: one button leaves only the tab and a compact control bar.
+5. Keyboard shortcuts: `+`/`-` transpose, `[`/`]` text size, `/` search.
+6. Print stylesheet: no controls, black chords, sections kept together.
+7. CI fails on broken internal links and on new build warnings.
+
 ## Later
 
+- Offline use (service worker, add to home screen).
 - Maybe the songbook again.
-- Keep the screen awake on song pages (Wake Lock API) and/or auto-scroll.
-- Show chords in a color (light and dark) so they stand out from lyrics.
+
+## To decide
+
+- Status badges and a status filter on song lists (owner: talk later).
+- Keep the screen awake on song pages (Wake Lock API).
 - Search the lyrics too (needs a small index built with the site).
+- Browse by artist on the home page.
+- Capo hint next to transpose (e.g. "+3 = same shapes with capo 3").
