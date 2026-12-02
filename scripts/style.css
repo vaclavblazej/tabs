@@ -105,7 +105,7 @@ pre .chord, pre .rest, pre .dur { cursor: help; }
 .bs::before { left: .1em; }
 .be::before { right: .1em; }
 [data-beams="2"]::before { height: calc(2 * var(--beam) + var(--beam-gap)); background: linear-gradient(currentColor, currentColor) top / 100% var(--beam) no-repeat, linear-gradient(currentColor, currentColor) bottom / 100% var(--beam) no-repeat; }
-.dot::before { right: -.35em; height: .2em; bottom: calc(100% - var(--beam-drop) - (.2em - var(--beam)) / 2); background: linear-gradient(currentColor, currentColor) left center / calc(100% - .4em) var(--beam) no-repeat, radial-gradient(circle closest-side, currentColor 90%, transparent) right center / .2em .2em no-repeat; }
+.dot::before { height: .2em; bottom: calc(100% - var(--beam-drop) - (.2em - var(--beam)) / 2); background: linear-gradient(currentColor, currentColor) left center / calc(100% - .3em) var(--beam) no-repeat, radial-gradient(circle closest-side, currentColor 90%, transparent) right center / .2em .2em no-repeat; }
 .beat-tip { position: absolute; z-index: 3; max-width: calc(100vw - 2rem); box-sizing: border-box; padding: .2rem .5rem; border: 1px solid var(--border); border-radius: .25rem; background: var(--bg); color: var(--fg); box-shadow: var(--shadow); font: .875rem var(--head-font); pointer-events: none; }
 .beat-tip b, .beat-key b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color: var(--chord); }
 .beat-tip b { margin-right: .4em; }

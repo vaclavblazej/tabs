@@ -25,9 +25,9 @@
   lines. A−/A+ buttons adjust the tab text size. Chords are colored.
   ASCII tab is drawn as a staff with solid string lines and bar lines.
   Each chord line sits close to its lyric. Duration marks (`.` `;` `'`) show
-  small and gray, with beams above the chord, joined within a beat as in
-  notation; hovering or tapping a chord shows a hint, and Song details has
-  a key.
+  small and gray, with beams above the chord, joined within a beat (¾ beat
+  in 3/4) as in notation; hovering or tapping a chord shows a hint, and Song
+  details has a key.
 - All pages share `style.css` (a paper column on a sand background with rust
   accents, akin to https://vaclavblazej.github.io/) and a favicon, and start
   with a sticky top bar (site title, Docs, and the page's buttons) with an

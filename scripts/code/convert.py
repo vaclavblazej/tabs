@@ -80,12 +80,12 @@ class Item:
         self.units = UNITS[self.suffix[0]] * len(self.suffix) if len(kinds) == 1 else None
         self.beams = (2 if self.suffix[0] == "'" else 1) if self.units else 0
 
-def beam_groups(text, items):
+def beam_groups(text, items, size=4):
     """Split the beamed items into groups like beamed notes: neighbours with only
-    spaces between them, up to one beat in total."""
+    spaces between them, up to size quarter beats in total."""
     groups, group, total = [], [], 0
     for item in items:
-        joins = (group and item.units and total + item.units <= 4
+        joins = (group and item.units and total + item.units <= size
                  and not text[group[-1].end:item.a].strip())
         if not joins:
             if group:
@@ -94,43 +94,47 @@ def beam_groups(text, items):
         if item.units:
             group.append(item)
             total += item.units
-            if total == 4:
+            if total == size:
                 groups.append(group)
                 group, total = [], 0
     if group:
         groups.append(group)
     return groups
 
-def mark_chords(text):
+def mark_chords(text, beam_size=4):
     """Escaped text of a chord line: chord names in <span class="chord">, rests
     ("-") in <span class="rest">, duration suffixes in <span class="dur">, and
-    beams (data-beams) on the chords and rests with a duration and on the gaps
-    (<span class="gap">) that join a beam group."""
+    beams (data-beams) on the chords and rests with a duration and on the
+    <span class="gap"> after each, which holds its suffix and joins it to the
+    next one in the beam group."""
     spans = chord_spans(text)
     if spans is None:
         return escape(text)
     items = [Item(text, a, b, 'chord') for a, b in spans]
     items += [Item(text, m.start(), m.end(), 'rest') for m in REST.finditer(text)]
     items.sort(key=lambda item: item.a)
-    following, edges = {}, {}
-    for group in beam_groups(text, items):
+    following, first, last = {}, set(), {}
+    for group in beam_groups(text, items, beam_size):
         for item, nxt in zip(group, group[1:]):
             following[id(item)] = nxt
-        edges[id(group[0])] = ' bs'
-        edges[id(group[-1])] = edges.get(id(group[-1]), '') + ' be'
-        if len(group) == 1 and group[0].suffix == ';':
-            edges[id(group[0])] += ' dot'  # a lone three-quarter beat: a beam and a dot, like a dotted note
+        first.add(id(group[0]))
+        # a lone three-quarter beat gets a beam and a dot, like a dotted note
+        last[id(group[-1])] = ' be dot' if len(group) == 1 and group[0].suffix == ';' else ' be'
     out, pos = [], 0
     for item in items:
         beams = f' data-beams="{item.beams}"' if item.units else ''
+        start = ' bs' if id(item) in first else ''
         dur = f'<span class="dur">{escape(item.suffix)}</span>' if item.suffix else ''
         out += [escape(text[pos:item.a]),
-                f'<span class="{item.kind}{edges.get(id(item), "")}"{beams}>', escape(text[item.a:item.b]), '</span>']
+                f'<span class="{item.kind}{start}"{beams}>', escape(text[item.a:item.b]), '</span>']
         nxt = following.get(id(item))
         if nxt:
             out += [f'<span class="gap" data-beams="{min(item.beams, nxt.beams)}">', dur,
                     escape(text[item.end:nxt.a]), '</span>']
             pos = nxt.a
+        elif item.units:
+            out += [f'<span class="gap{last[id(item)]}"{beams}>', dur, '</span>']
+            pos = item.end
         else:
             out.append(dur)
             pos = item.end
@@ -170,6 +174,7 @@ class Song:
     def __init__(self):
         self.sections = []
         self.error: ParseError | None = None
+        self.beam_size = 4
         self.warnings = []
 
     def warn(self, line_no, msg):
@@ -227,9 +232,9 @@ def song_to_html(song):
             elif transposable and no != section.line_no and text.strip() and chord_spans(text) is not None:
                 below = rows[i + 1][2] if i + 1 < len(rows) else ''
                 lyric = below.strip() and not staff[i + 1] and chord_spans(below) is None
-                line = f'<span class="above{" lyric" if lyric else ""}">{mark_chords(text)}</span>'
+                line = f'<span class="above{" lyric" if lyric else ""}">{mark_chords(text, song.beam_size)}</span>'
             else:
-                line = mark_chords(text) if transposable else escape(text)
+                line = mark_chords(text, song.beam_size) if transposable else escape(text)
             if no == section.line_no:
                 line = f'<b>{escape(section.label)}</b>{line}'
             parts.append(line + '\n')
@@ -347,7 +352,7 @@ def parse_body(song, lines, start):
 
 def parse_header(lines):
     if not lines or lines[0] != '---':
-        return 0
+        return 0, {}
     try:
         end = lines.index('---', 1)
     except ValueError:
@@ -359,13 +364,17 @@ def parse_header(lines):
         raise ParseError(1, 'header is not valid YAML: ' + ' '.join(str(e).split()))
     if not isinstance(data, dict):
         raise ParseError(1, 'header is not a YAML mapping')
-    return end + 1
+    return end + 1, data
 
 def parse_song_from_tab():
     song = Song()
     lines = inputstream.lines
     try:
-        parse_body(song, lines, parse_header(lines))
+        start, header = parse_header(lines)
+        # a beam group holds four quarter beats (one beat), or three in 3/4 time
+        if str(header.get('time', '')).startswith('3/'):
+            song.beam_size = 3
+        parse_body(song, lines, start)
         check_chords(song)
         check_lyrics(song)
         check_repeats(song)

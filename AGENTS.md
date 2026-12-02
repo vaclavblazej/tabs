@@ -136,8 +136,9 @@ reference, is built by CI on every push to `main`. Python deps:
   puts the space above it; with `lyric`, when a lyric line follows, it also
   moves down toward it), rests (`-`) in
   `.rest` and duration suffixes in `.dur` (shown small and gray). Chords and
-  rests with a suffix get beams above (`data-beams`, like note beams);
-  neighbours within one beat share them through a `.gap` span.
+  rests with a suffix get beams above (`data-beams`, like note beams) that
+  also cover the suffix: it sits in a `.gap` span, which also joins
+  neighbours within one beat (three quarter beats in 3/4 `time`).
 - `beats.js` — hint bubble on song pages for chords and rests (hover with a
   mouse, tap on touch): the chord and what its duration mark means.
 - `textsize.js` — A−/A+ buttons on song pages; scales only the tab's font
