@@ -41,10 +41,11 @@ CATEGORIES = [
     ('czech', ROOT / 'songs' / 'czech', 'Czech'),
     ('english', ROOT / 'songs' / 'english', 'English'),
     ('extras-czech', ROOT / 'extras' / 'czech', 'Extras: Czech'),
+    ('extras-english', ROOT / 'extras' / 'english', 'Extras: English'),
     ('melodies', ROOT / 'extras' / 'melodies', 'Extras: Melodies'),
 ]
 # left out of the home page's song list; reachable through their category pages
-HIDDEN = {'extras-czech', 'melodies'}
+HIDDEN = {'extras-czech', 'extras-english', 'melodies'}
 KINDS = {'melodies': 'guitar melody tab'}
 DOCS = [
     ('tab_format', 'Tab format', lambda: (ROOT / 'docs' / 'tab_format.md').read_text(encoding='utf-8')),

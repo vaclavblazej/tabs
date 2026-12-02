@@ -14,7 +14,7 @@ For consistency, follow the [tab format](docs/tab_format.md) and the [header ref
 An existing song in the same directory is a good model.
 
 * Full songs go in the directory for their language under *songs* (English songs in *songs/english*).
-* Songs I like that few others would look for go in *extras* under their language (*extras/czech*).
+* Songs I like that few others would look for go in *extras* under their language (*extras/czech*, *extras/english*).
 * Melodies / solos (without the rest of the song) go in *extras/melodies*.
 
 ## Measure song layout

@@ -12,6 +12,7 @@ Files are rendered to the [website](https://vaclavblazej.github.io/tabs/) by `sc
 | `songs/czech/` | Complete songs in Czech or Slovak |
 | `songs/english/` | Complete songs in English |
 | `extras/czech/` | Czech/Slovak songs the owner likes that few others would look for |
+| `extras/english/` | English songs the owner likes that few others would look for |
 | `extras/melodies/` | Melody/solo-only arrangements (no full song) |
 
 Work in progress is marked by `status.state` (`review` or `incomplete`) in the header, not by directory.

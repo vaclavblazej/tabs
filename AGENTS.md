@@ -21,6 +21,7 @@ nothing that is no longer the case. Remove statements that stop being true.
 | `songs/czech/` | Complete Czech/Slovak songs |
 | `songs/english/` | Complete English songs |
 | `extras/czech/` | Czech/Slovak songs the owner likes that few others would look for |
+| `extras/english/` | English songs the owner likes that few others would look for |
 | `extras/melodies/` | Melody/solo-only arrangements (no full song), for practicing; any song fits |
 | `docs/tab_format.md` | Full `.tab` format specification — read this before editing tabs |
 | `README.md` | Contributor-facing intro, ASCII-tab symbols, guitar theory notes |
