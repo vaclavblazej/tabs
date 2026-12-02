@@ -44,6 +44,15 @@
     return m[3] ? out + '/' + name(step(m[3]) + offset, names) : out;
   }
 
+  var GERMAN = { B: 'H', Bb: 'B' };
+  function german(note) { return GERMAN[note] || note; }
+  function localize(chord) {
+    if (document.documentElement.getAttribute('data-notation') !== 'german') return chord;
+    var m = CHORD.exec(chord);
+    if (!m) return chord;
+    return german(m[1]) + m[2] + (m[3] ? '/' + german(m[3]) : '');
+  }
+
   var sections = pres.flatMap(function (pre) {
     return Array.from(pre.querySelectorAll('.tab-section'));
   });
@@ -78,7 +87,7 @@
       nodes.forEach(function (item) {
         var node = item.node;
         if (node.nodeType === 1 && node.classList.contains('chord')) {
-          var text = offset ? transpose(item.text, offset, names) : item.text;
+          var text = localize(offset ? transpose(item.text, offset, names) : item.text);
           node.textContent = text;
           drift += text.length - item.text.length;
         } else if (node.nodeType === 3) {
@@ -161,5 +170,6 @@
   reset.addEventListener('click', function () { set(0, true); });
 
   document.querySelector('.song-controls').append(box);
+  document.addEventListener('notationchange', function () { render(offset); });
   set(offset);
 })();

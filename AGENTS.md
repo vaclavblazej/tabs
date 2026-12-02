@@ -104,16 +104,21 @@ reference, is built by CI on every push to `main`. Python deps:
   Every page starts with a sticky top bar (`<header class="bar">`: site
   nav, and a `.tools` box that the scripts fill with their buttons).
   `style.css` ends with the print rules.
-- `theme.js` — theme icon button in the top bar on every page opening an
-  Auto/Light/Dark menu; loaded
-  without `defer` so the saved choice (`data-theme` on `<html>`) applies
-  before the first paint.
-- `stage.js` — Stage button on song pages (in the top bar; in the control bar
-  while on): hides everything except the tab and the controls and keeps
-  the screen on (Wake Lock API, where the browser has it); loaded
+- `theme.js` — the gear Settings menu in the top bar on every page
+  (`settingGroup()`/`settingItem()` add sections to it) with the theme
+  section (Auto/Light/Dark); loaded without `defer` so the saved choice
+  (`data-theme` on `<html>`) applies before the first paint.
+- `notation.js` — Chord names section of the Settings menu:
+  Auto/English/German. German shows `B` as `H` and `Bb` as `B` (minor stays
+  `m`); Auto picks German when the browser's first language is Czech,
+  Slovak or German. `transpose.js` renders it; the files stay in English.
+- `stage.js` — stage button (play icon; stop icon while on) on song pages
+  (in the top bar; in the control bar while on): hides everything except
+  the tab and the controls and keeps the screen on (Wake Lock API, where the browser has it); loaded
   without `defer`, like `theme.js`.
 - `offline.js`, `sw.js`, `manifest.webmanifest` — offline use: a "Download
-  all" button in the top bar saves every file listed in `offline.json`
+  all" button in the Settings menu saves every file listed in
+  `offline.json`
   (written by `build_site.py`, with a version hash of the whole site) into
   the browser cache, straight from the network (the `X-Tabs-Save` header
   makes `sw.js` let those requests through). The service worker serves
@@ -121,7 +126,8 @@ reference, is built by CI on every push to `main`. Python deps:
   for unsaved pages; a saved copy also answers after 4 s for a page or 1 s
   for other files on a slow connection), refreshing saved
   entries as they are visited. The button offers an update when the site's
-  version changed.
+  version changed; a dot on the gear shows that, a running save or a
+  failure.
 - `keys.js` — keyboard shortcuts on every page: a key clicks the button (or
   focuses the input) whose `aria-keyshortcuts` lists it. Keys: `+`/`=`, `-`,
   `0` transpose; `[`, `]` text size; `s` stage mode; `/` search.

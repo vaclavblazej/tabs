@@ -56,20 +56,22 @@ h2 { margin-top: 1.75rem; padding-bottom: .15rem; border-bottom: 1px solid var(-
 .tools:empty { display: none; }
 .tools button, .transpose button, .textsize button, .stage-toggle { font: inherit; font-weight: 600; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .6rem; border: 1px solid var(--border); border-radius: .25rem; background: var(--badge); color: var(--fg); cursor: pointer; }
 .tools button { font-family: var(--head-font); }
-.theme { position: relative; }
-.tools .theme > button { display: inline-flex; align-items: center; justify-content: center; }
-.theme-menu { position: absolute; right: 0; top: calc(100% + .25rem); z-index: 3; display: flex; flex-direction: column; gap: .125rem; padding: .25rem; border: 1px solid var(--border); border-radius: .25rem; background: var(--bg); box-shadow: var(--shadow); }
-.tools .theme-menu button { display: flex; align-items: center; gap: .5rem; min-height: 2.5rem; border-color: transparent; background: none; font-weight: 400; text-align: left; white-space: nowrap; }
-.tools .theme-menu button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+.menu { position: relative; }
+.tools .menu > button { display: inline-flex; align-items: center; justify-content: center; }
+.menu-list { position: absolute; right: 0; top: calc(100% + .25rem); z-index: 3; display: flex; flex-direction: column; gap: .125rem; padding: .25rem; border: 1px solid var(--border); border-radius: .25rem; background: var(--bg); box-shadow: var(--shadow); }
+.tools .menu-list button { display: flex; align-items: center; gap: .5rem; min-height: 2.5rem; border-color: transparent; background: none; font-weight: 400; text-align: left; white-space: nowrap; }
+.tools .menu-list button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+.menu-list [role="group"] + [role="group"] { margin-top: .25rem; padding-top: .25rem; border-top: 1px solid var(--border); }
+.menu-heading { margin: 0; padding: .25rem .6rem 0; font-size: .8rem; font-weight: 700; color: var(--muted); }
 .offline { display: inline-flex; align-items: center; gap: .35rem; }
 .offline[data-state="saved"] { color: var(--ok-fg); }
 .offline[data-state="busy"] { cursor: progress; }
 .offline[data-state="failed"] { color: var(--bad-fg); }
 .offline-icon { min-width: 1em; text-align: center; font-family: system-ui, sans-serif; font-size: 1.1em; font-variant-numeric: tabular-nums; }
-.offline[data-state="busy"] .offline-icon { min-width: 3.2ch; font-size: .9em; }
-/* phones: the icon alone, which shows the state and the progress */
-@media (max-width: 34rem) { .offline-label { display: none; } }
-@media (min-width: 34.01rem) { .offline[data-state="busy"] .offline-icon { display: none; } }
+.offline[data-state="busy"] .offline-icon { display: none; }
+.settings[data-offline="stale"] > button, .settings[data-offline="failed"] > button, .settings[data-offline="busy"] > button { position: relative; }
+.settings[data-offline="stale"] > button::after, .settings[data-offline="failed"] > button::after, .settings[data-offline="busy"] > button::after { content: ""; position: absolute; top: .3rem; right: .3rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+.settings[data-offline="failed"] > button::after { background: var(--bad-fg); }
 @media (max-width: 25rem) {
   .bar nav { gap: 0 .75rem; }
   .bar .site-title::before { content: none; }
@@ -178,6 +180,7 @@ table.review td ul { margin: .25rem 0 0; padding-left: 1.25rem; min-width: 16rem
 .about dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .transpose, .textsize { display: inline-flex; align-items: center; gap: .25rem; margin: 0; }
 .transpose button:disabled, .textsize button:disabled { opacity: .45; }
+.stage-toggle { display: inline-flex; align-items: center; justify-content: center; }
 .stage-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .stage-toggle[aria-pressed="true"]:hover { filter: brightness(1.12); }
 .stage .bar, .stage .song-head, .stage .same-as, .stage .source-links { display: none; }

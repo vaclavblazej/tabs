@@ -46,69 +46,55 @@
     dark: ICON + '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
   };
 
-  document.addEventListener('DOMContentLoaded', function () {
+  var GEAR = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+  var list;
+
+  // The settings menu in the top bar, made on first use.
+  function settings() {
+    if (list) return list;
     var tools = document.querySelector('.bar .tools');
-    if (!tools) return;
+    if (!tools) return null;
     var box = document.createElement('div');
-    box.className = 'theme';
+    box.className = 'menu settings';
     var button = document.createElement('button');
     button.type = 'button';
-    button.title = 'Theme';
+    button.title = 'Settings';
+    button.setAttribute('aria-label', 'Settings');
     button.setAttribute('aria-haspopup', 'true');
     button.setAttribute('aria-expanded', 'false');
-    var menu = document.createElement('div');
-    menu.className = 'theme-menu';
-    menu.hidden = true;
-    var items = MODES.map(function (m) {
-      var item = document.createElement('button');
-      item.type = 'button';
-      item.innerHTML = ICONS[m] + '<span>' + LABELS[m] + '</span>';
-      if (m === 'auto') item.title = 'Follow the system';
-      item.addEventListener('click', function () {
-        mode = m;
-        apply(mode);
-        save(mode);
-        show();
-        close();
-        button.focus();
-      });
-      menu.append(item);
-      return item;
-    });
+    button.innerHTML = GEAR;
+    list = document.createElement('div');
+    list.className = 'menu-list';
+    list.hidden = true;
 
-    function show() {
-      button.innerHTML = ICONS[mode];
-      button.setAttribute('aria-label', 'Theme: ' + LABELS[mode]);
-      items.forEach(function (item, i) {
-        item.setAttribute('aria-pressed', String(MODES[i] === mode));
-      });
-    }
+    function items() { return Array.from(list.querySelectorAll('button')); }
     function open() {
-      menu.hidden = false;
+      list.hidden = false;
       button.setAttribute('aria-expanded', 'true');
-      items[MODES.indexOf(mode)].focus();
+      (list.querySelector('[aria-pressed="true"]') || items()[0]).focus();
     }
     function close() {
-      menu.hidden = true;
+      list.hidden = true;
       button.setAttribute('aria-expanded', 'false');
     }
 
     button.addEventListener('click', function () {
-      if (menu.hidden) open();
+      if (list.hidden) open();
       else close();
     });
     document.addEventListener('click', function (e) {
       if (!box.contains(e.target)) close();
     });
     box.addEventListener('keydown', function (e) {
-      if (menu.hidden) return;
+      if (list.hidden) return;
       if (e.key === 'Escape') {
         close();
         button.focus();
       } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        var i = items.indexOf(document.activeElement);
-        var step = e.key === 'ArrowDown' ? 1 : items.length - 1;
-        items[(i + step) % items.length].focus();
+        var all = items();
+        var i = all.indexOf(document.activeElement);
+        var step = e.key === 'ArrowDown' ? 1 : all.length - 1;
+        all[(i + step) % all.length].focus();
         e.preventDefault();
       }
     });
@@ -116,8 +102,63 @@
       if (!box.contains(e.relatedTarget)) close();
     });
 
-    show();
-    box.append(button, menu);
+    box.append(button, list);
     tools.append(box);
+    return list;
+  }
+
+  // A titled section of the settings menu holding node; also used by offline.js.
+  window.settingItem = function (title, node) {
+    var into = settings();
+    if (!into) return;
+    var group = document.createElement('div');
+    group.setAttribute('role', 'group');
+    group.setAttribute('aria-label', title);
+    var heading = document.createElement('p');
+    heading.className = 'menu-heading';
+    heading.setAttribute('aria-hidden', 'true');
+    heading.textContent = title;
+    group.append(heading, node);
+    into.append(group);
+  };
+
+  // A group of choices in the settings menu; also used by notation.js.
+  // o: title, choices [{value, html, title}], value, pick(value)
+  window.settingGroup = function (o) {
+    var choices = document.createDocumentFragment();
+    var buttons = o.choices.map(function (c) {
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.innerHTML = c.html;
+      if (c.title) item.title = c.title;
+      item.addEventListener('click', function () {
+        o.pick(c.value);
+        show(c.value);
+      });
+      choices.append(item);
+      return item;
+    });
+    function show(value) {
+      buttons.forEach(function (item, i) {
+        item.setAttribute('aria-pressed', String(o.choices[i].value === value));
+      });
+    }
+    show(o.value);
+    window.settingItem(o.title, choices);
+  };
+
+  document.addEventListener('DOMContentLoaded', function () {
+    window.settingGroup({
+      title: 'Theme',
+      value: mode,
+      choices: MODES.map(function (m) {
+        return { value: m, html: ICONS[m] + '<span>' + LABELS[m] + '</span>', title: m === 'auto' ? 'Follow the system' : '' };
+      }),
+      pick: function (m) {
+        mode = m;
+        apply(mode);
+        save(mode);
+      }
+    });
   });
 })();

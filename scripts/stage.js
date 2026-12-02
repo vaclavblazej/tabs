@@ -55,6 +55,10 @@
     lock = null;
   }
 
+  var ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">';
+  var PLAY = ICON + '<path d="M7 4.5v15l12.5-7.5z"/></svg>';
+  var STOP = ICON + '<rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
+
   document.addEventListener('DOMContentLoaded', function () {
     var controls = document.querySelector('.song-controls');
     var tools = document.querySelector('.bar .tools');
@@ -62,13 +66,14 @@
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'stage-toggle';
-    button.textContent = 'Stage';
-    button.title = 'Show only the tab and its controls (s)';
+    button.title = 'Stage mode: show only the tab and its controls (s)';
+    button.setAttribute('aria-label', 'Stage mode');
     button.setAttribute('aria-keyshortcuts', 's');
     function show() {
       button.setAttribute('aria-pressed', String(on));
+      button.innerHTML = on ? STOP : PLAY;
       if (on) controls.append(button);
-      else tools.insertBefore(button, tools.querySelector('.theme'));
+      else tools.insertBefore(button, tools.querySelector('.menu'));
     }
     button.addEventListener('click', function () {
       var focused = document.activeElement === button;

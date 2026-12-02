@@ -33,7 +33,7 @@ SCRIPTS = ROOT / 'scripts'
 SONG_SCRIPTS = ('transpose.js', 'textsize.js', 'beats.js')
 LIST_SCRIPTS = ('search.js',)
 REVIEW_SCRIPTS = ('review.js',)
-ASSETS = ('style.css', 'theme.js', 'stage.js', 'keys.js', 'offline.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg')
+ASSETS = ('style.css', 'theme.js', 'notation.js', 'stage.js', 'keys.js', 'offline.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg')
 SITE_URL = 'https://vaclavblazej.github.io/tabs/'
 MARKER = '.build_site'
 
@@ -69,6 +69,7 @@ def page(title, body, depth, scripts=(), *, song=False, wide=False, description=
 <meta name="theme-color" content="#1f1a16" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="{up}style.css">
 <script src="{up}theme.js"></script>
+<script src="{up}notation.js" defer></script>
 <script src="{up}keys.js" defer></script>
 <script src="{up}offline.js" defer></script>
 {stage_tag}{script_tag}</head>

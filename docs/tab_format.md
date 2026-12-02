@@ -263,7 +263,7 @@ A few files embed `|` characters inside lyric lines to mark where chord changes 
 
 Use English notation throughout: **A B C D E F G**.
 
-> **Note on H and mi:** Czech/Slovak sources use `H` for B-natural following the German/Czech convention, `B` for B-flat, and `mi` for minor (`Ami`, `Hmi`). Convert them to English notation when adding a tab: `H` → `B`, `mi` → `m` (`Ami` → `Am`, `Hmi` → `Bm`). A plain `B` in a Czech file may mean B flat. Convert it to `Bb` only when the key shows it; otherwise keep it and add a `todo` to check it.
+> **Note on H and mi:** Czech/Slovak sources use `H` for B-natural following the German/Czech convention, `B` for B-flat, and `mi` for minor (`Ami`, `Hmi`). In German notation a plain `B` is B flat, not B natural. Convert them to English notation when adding a tab: `H` → `B`, `mi` → `m` (`Ami` → `Am`, `Hmi` → `Bm`). A plain `B` in a Czech file may mean B flat. Convert it to `Bb` only when the key shows it; otherwise keep it and add a `todo` to check it. The website shows the chords in English or German notation (`H`, and `B` for B flat), as each visitor chooses.
 
 A chord rename keeps the columns of the later chords on the same line; pad with spaces:
 

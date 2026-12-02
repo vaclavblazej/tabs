@@ -1,4 +1,4 @@
-// "Download all" button in the top bar: saves every page of the site for
+// "Download all" button in the settings menu (theme.js): saves every page of the site for
 // offline use. offline.json (written by build_site.py) lists the pages and
 // names the build, so the button can tell when the saved copy is out of date.
 (function () {
@@ -25,8 +25,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var tools = document.querySelector('.bar .tools');
-    if (!tools) return;
+    if (!window.settingItem) return;
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'offline';
@@ -39,7 +38,8 @@
     var status = document.createElement('span');
     status.className = 'visually-hidden';
     status.setAttribute('role', 'status');
-    tools.insertBefore(button, tools.firstChild);
+    window.settingItem('Offline', button);
+    var menu = button.closest('.settings');
 
     var busy = false;
 
@@ -47,6 +47,8 @@
 
     function show(state, text, title, short) {
       button.dataset.state = state;
+      // a dot on the settings button while the menu is closed
+      if (menu) menu.dataset.offline = state;
       icon.textContent = short || ICONS[state];
       button.setAttribute('aria-disabled', String(state === 'busy'));
       label.textContent = text;
