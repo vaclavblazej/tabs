@@ -31,18 +31,21 @@
     button.type = 'button';
     button.className = 'stage-toggle';
     button.textContent = 'Stage';
-    button.title = 'Show only the tab and its controls';
+    button.title = 'Show only the tab and its controls (s)';
+    button.setAttribute('aria-keyshortcuts', 's');
     function show() {
       button.setAttribute('aria-pressed', String(on));
       if (on) controls.append(button);
       else nav.insertBefore(button, nav.querySelector('.theme'));
     }
     button.addEventListener('click', function () {
+      var focused = document.activeElement === button;
       on = !on;
       root.classList.toggle('stage', on);
       save(on);
       show();
-      button.focus();
+      // moving the button between nav and controls drops its focus
+      if (focused) button.focus();
     });
     show();
   });

@@ -106,6 +106,9 @@ reference, is built by CI on every push to `main`. Python deps:
 - `stage.js` — Stage button on song pages (in the nav; in the control bar
   while on): hides everything except the tab and the controls; loaded
   without `defer`, like `theme.js`.
+- `keys.js` — keyboard shortcuts on every page: a key clicks the button (or
+  focuses the input) whose `aria-keyshortcuts` lists it. Keys: `+`/`=`, `-`,
+  `0` transpose; `[`, `]` text size; `s` stage mode; `/` search.
 - `transpose.js` — transpose buttons on song pages; rewrites the
   `<span class="chord">` that `convert.py` puts around the chords of chord
   lines and label patterns (not above ASCII tab or in `[Fingerstyle]`).

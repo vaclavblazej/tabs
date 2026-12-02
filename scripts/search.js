@@ -36,13 +36,8 @@
     if (shown.length === 1) location.href = shown[0].li.querySelector('a').href;
     else input.blur();
   });
-  document.addEventListener('keydown', function (event) {
-    var target = event.target;
-    var typing = target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
-    if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      event.preventDefault();
-      input.focus();
-    } else if (event.key === 'Escape' && target === input && input.value) {
+  input.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && input.value) {
       input.value = '';
       update();
     }

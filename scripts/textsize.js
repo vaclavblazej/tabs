@@ -38,6 +38,10 @@
   box.setAttribute('aria-label', 'Text size');
   var smaller = button('A−', 'Smaller text');
   var larger = button('A+', 'Larger text');
+  smaller.setAttribute('aria-keyshortcuts', '[');
+  larger.setAttribute('aria-keyshortcuts', ']');
+  smaller.title += ' ([)';
+  larger.title += ' (])';
   box.append('Text ', smaller, ' ', larger);
 
   function set(i) {

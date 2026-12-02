@@ -124,6 +124,12 @@
   var down = button('−1', 'Transpose down a semitone');
   var reset = button('0', 'Back to the original key');
   var up = button('+1', 'Transpose up a semitone');
+  down.setAttribute('aria-keyshortcuts', '-');
+  reset.setAttribute('aria-keyshortcuts', '0');
+  up.setAttribute('aria-keyshortcuts', 'Plus =');
+  down.title += ' (-)';
+  reset.title += ' (0)';
+  up.title += ' (+)';
   var status = document.createElement('span');
   status.className = 'visually-hidden';
   status.setAttribute('aria-live', 'polite');

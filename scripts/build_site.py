@@ -32,7 +32,7 @@ SCRIPTS = ROOT / 'scripts'
 SONG_SCRIPTS = ('transpose.js', 'textsize.js')
 LIST_SCRIPTS = ('search.js',)
 REVIEW_SCRIPTS = ('review.js',)
-ASSETS = ('style.css', 'theme.js', 'stage.js', 'favicon.svg')
+ASSETS = ('style.css', 'theme.js', 'stage.js', 'keys.js', 'favicon.svg')
 SITE_URL = 'https://vaclavblazej.github.io/tabs/'
 MARKER = '.build_site'
 
@@ -65,6 +65,7 @@ def page(title, body, depth, scripts=(), *, song=False, wide=False, description=
 {description_tag}<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css">
 <script src="{up}theme.js"></script>
+<script src="{up}keys.js" defer></script>
 {stage_tag}{script_tag}</head>
 <body{body_attr}>
 <nav><a href="{up}index.html">Home</a><a href="{up}docs/index.html">Docs</a></nav>
@@ -281,7 +282,7 @@ def build_review(out, records):
 <p>Every song with its status, todo items, build and header warnings, and the capo, pitch or tuning
 values still to check. Click a column heading to sort.</p>
 <form class="review-filter" role="search" hidden>
-<input type="search" name="q" placeholder="Search title or artist" aria-label="Search songs by title or artist" autocomplete="off" spellcheck="false">
+<input type="search" name="q" placeholder="Search title or artist" aria-label="Search songs by title or artist" aria-keyshortcuts="/" autocomplete="off" spellcheck="false">
 <select name="state" aria-label="State"><option value="">Any state</option>{options}</select>
 <select name="issue" aria-label="Issue">
 <option value="">Any issues</option>

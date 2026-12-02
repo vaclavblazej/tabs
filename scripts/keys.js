@@ -1,0 +1,19 @@
+// Keyboard shortcuts: a key presses the button (or focuses the field) whose
+// aria-keyshortcuts lists it, so each shortcut is defined only in the markup.
+(function () {
+  'use strict';
+  document.addEventListener('keydown', function (event) {
+    var target = event.target;
+    if (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+    // AltGr reports Ctrl+Alt on Windows; it types [ ] on Czech and German layouts
+    if (event.metaKey || ((event.ctrlKey || event.altKey) && !event.getModifierState('AltGraph'))) return;
+    var key = event.key === '+' ? 'Plus' : event.key;
+    var element = Array.prototype.find.call(document.querySelectorAll('[aria-keyshortcuts]'), function (el) {
+      return el.getAttribute('aria-keyshortcuts').split(' ').indexOf(key) >= 0 && !el.closest('[hidden]');
+    });
+    if (!element) return;
+    event.preventDefault();
+    if (element.tagName === 'INPUT') element.focus();
+    else if (!element.disabled && !(event.repeat && element.hasAttribute('aria-pressed'))) element.click();
+  });
+})();
