@@ -248,8 +248,7 @@ def build_lists(out, songs):
     categories = link_list([(f'{slug}/index.html', f'{label} ({len(songs[slug])})')
                             for slug, _, label in CATEGORIES if slug not in HIDDEN]
                            + [('extras/index.html', f'Extras ({len(extras)})')], 'categories')
-    body = f"""<h1>Tabs</h1>
-<p>Guitar chords, lyrics and melodies.</p>
+    body = f"""<h1 class="visually-hidden">Tabs</h1>
 {categories}
 <h2>Songs</h2>
 {all_songs}

@@ -2,7 +2,7 @@
 :root {
   color-scheme: light dark;
   --sand: #ecd9b8; --bg: #fbf4e8; --fg: #3d3833; --muted: #6e655c; --soft: #564d45; --border: #d6c4a6;
-  --rule: #6e655c; --link: #8f3a07; --visited: #6f3a6b; --hover-bg: #ffcf9e; --badge: #f1e4cf;
+  --rule: #6e655c; --link: #8f3a07; --hover-bg: #ffcf9e; --badge: #f1e4cf;
   --accent: #b8500f; --on-accent: #fff;
   --ok-bg: #d9ecd0; --ok-fg: #2b5a1d; --review-bg: #fbe8b0; --review-fg: #6a4a00;
   --bad-bg: #f7d4c8; --bad-fg: #8a2a0f; --chord: #a8400c;
@@ -13,7 +13,7 @@
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --sand: #120f0c; --bg: #1f1a16; --fg: #ebe1d3; --muted: #a89a89; --soft: #cbbfae; --border: #4a3f35;
-    --rule: #8a7c6b; --link: #f3a462; --visited: #d6a6d0; --hover-bg: #6b3410; --badge: #2e2620;
+    --rule: #8a7c6b; --link: #f3a462; --hover-bg: #6b3410; --badge: #2e2620;
     --accent: #e07a2e; --on-accent: #1a120b;
     --ok-bg: #233a1e; --ok-fg: #b5e0a4; --review-bg: #40330e; --review-fg: #f5dc8d;
     --bad-bg: #4a2016; --bad-fg: #ffb8a3; --chord: #ffa868;
@@ -25,7 +25,7 @@
   :root[data-theme="dark"] {
     color-scheme: dark;
     --sand: #120f0c; --bg: #1f1a16; --fg: #ebe1d3; --muted: #a89a89; --soft: #cbbfae; --border: #4a3f35;
-    --rule: #8a7c6b; --link: #f3a462; --visited: #d6a6d0; --hover-bg: #6b3410; --badge: #2e2620;
+    --rule: #8a7c6b; --link: #f3a462; --hover-bg: #6b3410; --badge: #2e2620;
     --accent: #e07a2e; --on-accent: #1a120b;
     --ok-bg: #233a1e; --ok-fg: #b5e0a4; --review-bg: #40330e; --review-fg: #f5dc8d;
     --bad-bg: #4a2016; --bad-fg: #ffb8a3; --chord: #ffa868;
@@ -37,15 +37,14 @@ html:has(.search) { scroll-padding-top: 7.5rem; }
 body { box-sizing: border-box; min-height: 100vh; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 60rem; margin: 0 auto; padding: 0 var(--pad) 2rem; line-height: 1.5; background: var(--bg); color: var(--fg); box-shadow: var(--shadow); container-type: inline-size; }
 body.song-page { --pad: clamp(.5rem, 1.25vw, 1.25rem); max-width: none; padding-bottom: 1rem; }
 a { color: var(--link); text-underline-offset: .15em; }
-a:visited { color: var(--visited); }
 a:hover { color: var(--fg); background: var(--hover-bg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }
 h1, h2, h3 { font-family: var(--head-font); font-weight: 700; letter-spacing: .01em; }
 hr:has(+ h2) { display: none; }
-h2 { margin-top: 1.75rem; padding-bottom: .15rem; border-bottom: 1px solid var(--border); font-size: 1.3rem; }
+h2 { margin: 1.75rem 0 0; padding-bottom: .15rem; border-bottom: 1px solid var(--border); font-size: 1.3rem; }
 /* sticky top bar; it spans the column, covering the body padding */
-.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin: 0 calc(-1 * var(--pad)) 1rem; padding: 0 var(--pad); min-height: var(--bar-h); box-sizing: border-box; background: var(--bg); border-bottom: 1px solid var(--rule); font-family: var(--head-font); }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); min-height: var(--bar-h); box-sizing: border-box; background: var(--bg); border-bottom: 1px solid var(--rule); font-family: var(--head-font); }
 .song-page .bar { margin-bottom: .5rem; }
 .bar nav { display: flex; flex-wrap: nowrap; white-space: nowrap; min-width: 0; align-items: baseline; gap: 0 1.25rem; }
 .bar nav a { display: inline-block; padding: .55rem 0; font-weight: 700; color: var(--fg); text-decoration: none; }
@@ -136,8 +135,8 @@ pre .chord, pre .rest, pre .dur { cursor: help; }
 table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 th, td { border: 1px solid var(--border); padding: .25rem .5rem; text-align: left; vertical-align: top; }
 ul.songs, ul.categories { list-style: none; padding: 0; }
-ul.songs a { display: block; width: fit-content; max-width: 100%; padding: .4rem 0; }
-ul.categories { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+ul.songs a { display: block; width: fit-content; max-width: 100%; padding: .05rem 0; line-height: 1.3; }
+ul.categories { margin-top: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 ul.categories a { display: inline-block; padding: .4rem 0; }
 .search { position: sticky; top: var(--bar-h); z-index: 1; padding: .5rem 0; background: var(--bg); }
 body.wide { max-width: 90rem; }
