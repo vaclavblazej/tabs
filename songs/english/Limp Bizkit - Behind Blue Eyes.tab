@@ -9,7 +9,6 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
-    - check the chord Cad2 (probably Cadd2 or Cadd9)
     - add chords above the lyrics of [Verse 4 (end)] (no chords written there; put "-" on the chord line where no chords play)
     - add chords above the lyric lines without a chord line in [Verse 1], [Verse 2] (put "-" on the chord line where no chords play)
 notes:
@@ -23,7 +22,7 @@ notes:
     No one knows what it's like
               D
     To be the bad man
-              Cad2
+              Cadd2
     To be the sad man
               A
     Behind blue eyes
@@ -102,7 +101,7 @@ G|-------0-----0---------0-----0-----2---2-----2-----2---2-----2----|
 D|-----2---------0-----0---------0-0---------------0----------------|
 A|---2---------------2----------------------------------------------|
 E|-0---------------3------------------------------------------------|
-   Cad2                            Asus2
+   Cadd2                           Asus2
 e|---------0---------------0---------------0----------------0-------|
 B|-----3-----3---3-----3-----3---3-----0-----0---0------0-----0---0-|
 G|-------0-----0---------0-----0---------0-----0----------0-----0---|

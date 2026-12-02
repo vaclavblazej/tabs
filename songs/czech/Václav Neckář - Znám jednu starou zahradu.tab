@@ -9,7 +9,6 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
-    - check the lowercase chord g in the last line (D7 g)
     - check G4 in Verse 1, it probably means Gsus4
     - add chords above the lyric lines without a chord line in [Verse 1] (put "-" on the chord line where no chords play)
 source:
@@ -64,5 +63,5 @@ notes:
     Ná, ná...
         C     Cmaj7 Am
     a-a-a-a-a-a-a-a-á
-    D7 g
+    D7 G
     a -á.

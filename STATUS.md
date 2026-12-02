@@ -47,10 +47,7 @@
 - All tabs parse. The build log lists the format warnings, each with a todo:
     - 205 sections across 74 song pages have lyrics without chords.
     - Jim Croce - Time in a bottle: `[2x] (1x)` after a tab line, notation for
-      "once on the repeat" still to settle;
-    - 12 chord lines are not transposed because of an odd chord (`Fm#` in
-      Amaranthe - Hunger ×10, `Cad2` in Limp Bizkit - Behind Blue Eyes, `g` in
-      Znám jednu starou zahradu).
+      "once on the repeat" still to settle.
 - In 44 tabs, todos name sections with copied chords to check.
 - The LaTeX songbook is archived. Restore it with
   `git checkout b04c20d -- scripts/latex.py scripts/latex.sh scripts/latex`.
