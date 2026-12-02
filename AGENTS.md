@@ -127,6 +127,10 @@ reference, is built by CI on every push to `main`. Python deps:
 - `transpose.js` — transpose buttons on song pages; rewrites the
   `<span class="chord">` that `convert.py` puts around the chords of chord
   lines and label patterns (not above ASCII tab or in `[Fingerstyle]`).
+- ASCII tab lines are drawn like a typeset staff: `convert.py` wraps their
+  dashes (`.st`) and bars (`.bl`, with `top`/`bottom` on the outer strings)
+  in spans, and `style.css` hides those characters and draws lines instead;
+  the text stays the same for copying.
 - `textsize.js` — A−/A+ buttons on song pages; scales only the tab's font
   size, kept in the browser.
 - `review.js` — sorting and filters on `review.html`.

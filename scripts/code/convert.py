@@ -132,14 +132,39 @@ def body_lines(song):
             plain = fingerstyle or TAB_LINE.search(line) or above_tab(section.lines, i)
             yield section, section.line_no + 1 + i, line, not plain
 
+STAFF_PART = re.compile(r'(-+)|(\|)')
+
+def staff_line(text, edge):
+    """ASCII tab line with its dashes drawn as a staff line and its bars as bar lines."""
+    def part(m):
+        if m.group(1):
+            return f'<span class="st">{m.group(1)}</span>'
+        a, b = m.start(), m.end()
+        joins = (' l' if text[a - 1:a] == '-' else '') + (' r' if text[b:b + 1] == '-' else '')
+        return f'<span class="bl{edge}{joins}">|</span>'
+    out, pos = [], 0
+    for m in STAFF_PART.finditer(text):
+        out += [escape(text[pos:m.start()]), part(m)]
+        pos = m.end()
+    out.append(escape(text[pos:]))
+    return ''.join(out)
+
 def song_to_html(song):
     if song.error:
         return print_parse_error(song)
     parts = ['<pre>']
     for section, rows in groupby(body_lines(song), key=lambda row: row[0]):
         parts.append('<span class="tab-section">')
-        for _, no, text, transposable in rows:
-            line = mark_chords(text) if transposable else escape(text)
+        rows = list(rows)
+        staff = [no != section.line_no and bool(TAB_LINE.search(text)) for _, no, text, _ in rows]
+        for i, (_, no, text, transposable) in enumerate(rows):
+            if staff[i]:
+                top = i == 0 or not staff[i - 1]
+                bottom = i == len(rows) - 1 or not staff[i + 1]
+                edge = ' top bottom' if top and bottom else ' top' if top else ' bottom' if bottom else ''
+                line = staff_line(text, edge)
+            else:
+                line = mark_chords(text) if transposable else escape(text)
             if no == section.line_no:
                 line = f'<b>{escape(section.label)}</b>{line}'
             parts.append(line + '\n')

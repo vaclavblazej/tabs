@@ -90,6 +90,19 @@ pre.tab { --tab-size: .875rem; margin: .25rem 0 0; line-height: 1.3; font-size: 
 }
 .tab-section { display: block; break-inside: avoid; }
 .chord { color: var(--chord); }
+/* ASCII tab drawn like a typeset staff: dashes become a line, bars span between the strings */
+.st, .bl { --mid: calc(50% + var(--staff-shift, -.06em)); color: transparent; position: relative; }
+.st, .bl { --staff: linear-gradient(var(--muted), var(--muted)); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+/* one dash per character over a lighter joining line, so the time steps stay countable */
+.st { background: linear-gradient(to right, transparent 1px, var(--muted) 1px calc(100% - 1px), transparent 0) 0 var(--mid) / 1ch 1px repeat-x, linear-gradient(var(--border), var(--border)) 0 var(--mid) / 100% 1px no-repeat; }
+.bl.l { background: var(--staff) 0 var(--mid) / 50% 1px no-repeat; }
+.bl.r { background: var(--staff) 100% var(--mid) / 50% 1px no-repeat; }
+.bl.l.r { background-size: 100% 1px; }
+.bl::after { content: ""; position: absolute; left: calc(50% - .5px); top: calc(var(--mid) - .5lh - .5px); height: calc(1lh + 1px); border-left: 1px solid var(--muted); }
+.bl.top::after { top: var(--mid); height: calc(.5lh + .5px); }
+.bl.bottom::after { height: calc(.5lh + 1px); }
+.bl.top.bottom::after { top: calc(var(--mid) - .5lh); height: 1lh; }
+.st::selection, .bl::selection { color: var(--fg); }
 @media (min-width: 48rem) {
   pre.tab {
     --tab-size: clamp(.8125rem, 1.75vh, .875rem);

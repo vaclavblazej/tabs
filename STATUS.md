@@ -22,6 +22,7 @@
   dark mode. Song pages use the window width and flow sections into columns
   on wide screens. Phones use one column with horizontal scroll for long
   lines. A−/A+ buttons adjust the tab text size. Chords are colored.
+  ASCII tab is drawn as a staff with solid string lines and bar lines.
 - All pages share `style.css` (a paper column on a sand background with rust
   accents, akin to https://vaclavblazej.github.io/) and a favicon, and start
   with a sticky top bar (site title, Docs, and the page's buttons) with an
