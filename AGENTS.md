@@ -146,6 +146,8 @@ reference, is built by CI on every push to `main`. Python deps:
 - `review.js` — sorting and filters on `review.html`.
 - `search.js` — search box on song lists; filters by title and artist,
   ignoring case and diacritics.
+- `measure_layout.py` — counts tabs that fit at phone, tablet, laptop and
+  desktop sizes in headless Chrome.
 - `preview.sh [PORT]` — builds the site with `uv` and serves it at
   http://localhost:8000/. Use it to check how the site looks before pushing.
 - `check_links.py [SITE]` — fails (exit 1) on internal links, assets or
