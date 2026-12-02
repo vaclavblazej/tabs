@@ -27,6 +27,8 @@ CONVERT = ROOT / 'scripts' / 'code' / 'convert.py'
 SCRIPTS = ROOT / 'scripts'
 SONG_SCRIPTS = ('transpose.js', 'textsize.js')
 LIST_SCRIPTS = ('search.js',)
+ASSETS = ('style.css', 'theme.js', 'favicon.svg')
+SITE_URL = 'https://vaclavblazej.github.io/tabs/'
 MARKER = '.build_site'
 
 CATEGORIES = [
@@ -34,98 +36,17 @@ CATEGORIES = [
     ('english', ROOT / 'songs' / 'english', 'English'),
     ('melodies', ROOT / 'melodies', 'Melodies'),
 ]
+KINDS = {'melodies': 'guitar melody tab'}
 DOCS = [
     ('tab_format', 'Tab format', lambda: (ROOT / 'docs' / 'tab_format.md').read_text(encoding='utf-8')),
     ('tab-header', 'Header reference', lambda: schema_docs.generate(schema_docs.load_schema())),
 ]
 
-STYLE = """
-:root {
-  color-scheme: light dark;
-  --bg: #fff; --fg: #000; --muted: #6b6b6b; --soft: #555; --border: #ccc;
-  --link: #00e; --visited: #551a8b; --badge: #eee;
-  --ok-bg: #d7f0d7; --ok-fg: #1b5e20; --review-bg: #fff1c2; --review-fg: #6d4c00;
-  --bad-bg: #fbd9d3; --bad-fg: #8a1c0a; --chord: #b0360f;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #161616; --fg: #e8e8e8; --muted: #a0a0a0; --soft: #c4c4c4; --border: #555;
-    --link: #8cb4ff; --visited: #c9a2ff; --badge: #333;
-    --ok-bg: #1f3d22; --ok-fg: #a8e0ab; --review-bg: #423600; --review-fg: #ffe28a;
-    --bad-bg: #4d1d15; --bad-fg: #ffb4a3; --chord: #ffa66e;
-  }
-}
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
-body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 60rem; margin: 0 auto; padding: 0 1rem 2rem; line-height: 1.5; background: var(--bg); color: var(--fg); container-type: inline-size; }
-body.song-page { box-sizing: border-box; max-width: none; min-height: 100vh; padding: 0 clamp(.5rem, 1.25vw, 1.25rem) 1rem; }
-a { color: var(--link); }
-a:visited { color: var(--visited); }
-[hidden] { display: none !important; }
-nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-bottom: 1rem; }
-nav a { display: inline-block; padding: .6rem 0; }
-h1 { margin-bottom: .25rem; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; overflow-wrap: anywhere; }
-.song-page nav { margin-bottom: 0; }
-.song-page h1 { margin-top: 0; }
-pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
-pre { overflow-x: auto; font-size: .875rem; }
-code { font-size: .875em; }
-pre code { font-size: inherit; }
-/* tabs never wrap: shrink the font until the longest line (--cols) fits, then scroll inside */
-pre.tab { --tab-size: .875rem; margin: .25rem 0 0; line-height: 1.3; font-size: calc(var(--tab-size) * var(--text-size, 1)); }
-@supports (width: 1cqi) {
-  pre.tab { font-size: calc(clamp(.6875rem, 100cqi / (var(--cols) + 1) / .61, var(--tab-size)) * var(--text-size, 1)); }
-}
-.tab-section { display: block; break-inside: avoid; }
-.chord { color: var(--chord); }
-@media (min-width: 48rem) {
-  pre.tab {
-    --tab-size: clamp(.8125rem, 1.75vh, .875rem);
-    line-height: 1.25;
-    column-width: calc((var(--cols) + 1) * 1ch);
-    column-count: var(--columns);
-    column-gap: 1.5rem;
-  }
-}
-table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
-th, td { border: 1px solid var(--border); padding: .25rem .5rem; text-align: left; vertical-align: top; }
-ul.songs, ul.categories { list-style: none; padding: 0; }
-ul.songs a { display: block; padding: .4rem 0; }
-ul.categories { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-ul.categories a { display: inline-block; padding: .4rem 0; }
-.search { position: sticky; top: 0; padding: .5rem 0; background: var(--bg); }
-.search input { box-sizing: border-box; width: 100%; max-width: 30rem; font: inherit; padding: .6rem .75rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--bg); color: var(--fg); }
-.count, .empty { color: var(--muted); margin: .25rem 0; }
-.same-as { margin: .25rem 0; }
-.song-toolbar, .song-controls { display: flex; flex-wrap: wrap; align-items: flex-start; }
-.song-toolbar { gap: .5rem 1.5rem; margin: .5rem 0; }
-.song-controls { gap: .25rem .75rem; }
-.song-controls:empty { display: none; }
-.song-head { font-size: .95rem; }
-.song-head ul { margin: 0; padding-left: 1.25rem; }
-.play { display: flex; flex-wrap: wrap; gap: .125rem 1rem; margin: 0 0 .25rem; }
-.play .key { text-transform: capitalize; }
-.muted, .unchecked, .is-unchecked, .is-unchecked b { color: var(--muted); font-weight: normal; }
-.unchecked { font-size: .85em; font-style: italic; }
-.song-head summary { cursor: pointer; }
-.song-head summary .badge { margin-left: .25rem; }
-.song-head details > ul { margin-top: .5rem; }
-.badge { display: inline-block; padding: 0 .5rem; border-radius: .75rem; font-size: .85rem; font-weight: 600; background: var(--badge); }
-.state-complete { background: var(--ok-bg); color: var(--ok-fg); }
-.state-review { background: var(--review-bg); color: var(--review-fg); }
-.state-incomplete { background: var(--bad-bg); color: var(--bad-fg); }
-.todo { color: var(--soft); }
-.about { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; margin: .75rem 0 0; }
-.about dt { font-weight: 600; }
-.about dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
-.transpose, .textsize { display: inline-flex; align-items: center; gap: .25rem; margin: 0; }
-.transpose button, .textsize button { font: inherit; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .5rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--badge); color: var(--fg); }
-.transpose button:disabled, .textsize button:disabled { opacity: .45; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-"""
 
-
-def page(title, body, depth, scripts=(), *, song=False):
+def page(title, body, depth, scripts=(), *, song=False, description='', base=''):
     up = '../' * depth
+    base_tag = f'<base href="{base}">\n' if base else ''
+    description_tag = f'<meta name="description" content="{escape(description)}">\n' if description else ''
     script_tag = ''.join(f'<script src="{up}{name}" defer></script>\n' for name in scripts)
     body_attr = ' class="song-page"' if song else ''
     return f"""<!doctype html>
@@ -134,8 +55,10 @@ def page(title, body, depth, scripts=(), *, song=False):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>{escape(title)}</title>
-<style>{STYLE}</style>
+{base_tag}<title>{escape(title)}</title>
+{description_tag}<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{up}style.css">
+<script src="{up}theme.js"></script>
 {script_tag}</head>
 <body{body_attr}>
 <nav><a href="{up}index.html">Home</a><a href="{up}docs/index.html">Docs</a></nav>
@@ -241,7 +164,9 @@ def build_songs(out):
 <div class="song-controls"></div>
 </div>
 {fit_tabs(fragment)}</main>'''
-            (out / slug / f'{stem}.html').write_text(page(stem, body, 1, SONG_SCRIPTS, song=True), encoding='utf-8')
+            description = f'{stem}: {KINDS.get(slug, "guitar chords and lyrics")}.'
+            (out / slug / f'{stem}.html').write_text(
+                page(stem, body, 1, SONG_SCRIPTS, song=True, description=description), encoding='utf-8')
     print(f'{counts["error"]} songs rendered raw, {counts["warning"]} warnings in {counts["songs"]} songs')
     return songs
 
@@ -249,7 +174,9 @@ def build_songs(out):
 def build_lists(out, songs):
     for slug, _, label in CATEGORIES:
         body = f'<h1>{escape(label)}</h1>\n' + song_list((quote(stem) + '.html', stem) for stem in songs[slug])
-        (out / slug / 'index.html').write_text(page(label, body, 1, LIST_SCRIPTS), encoding='utf-8')
+        description = f'{label}: guitar tabs.' if slug in KINDS else f'{label} songs with guitar chords and lyrics.'
+        (out / slug / 'index.html').write_text(page(label, body, 1, LIST_SCRIPTS, description=description),
+                                               encoding='utf-8')
 
     everything = sorted(((slug, stem) for slug in songs for stem in songs[slug]),
                         key=lambda s: sort_key(s[1]))
@@ -270,7 +197,16 @@ def build_lists(out, songs):
 <h2>Source</h2>
 <p>The tabs and this website are maintained in the <a href="{REPO_URL}">GitHub repository</a>.</p>
 """
-    (out / 'index.html').write_text(page('Tabs', body, 0, LIST_SCRIPTS), encoding='utf-8')
+    (out / 'index.html').write_text(
+        page('Tabs', body, 0, LIST_SCRIPTS, description='Guitar chords, lyrics and melodies of Czech and English songs.'),
+        encoding='utf-8')
+
+    # GitHub Pages serves this for any missing path, so links resolve against <base>
+    body = f"""<h1>Page not found</h1>
+<p>This page does not exist. Find the song below or go to the <a href="index.html">home page</a>.</p>
+{all_songs}
+"""
+    (out / '404.html').write_text(page('Page not found', body, 0, LIST_SCRIPTS, base=SITE_URL), encoding='utf-8')
 
 
 def build_docs(out):
@@ -300,7 +236,7 @@ def main(argv):
     out = Path(argv[0]).resolve() if argv else ROOT / '_site'
     prepare(out)
     songs = build_songs(out)
-    for name in SONG_SCRIPTS + LIST_SCRIPTS:
+    for name in SONG_SCRIPTS + LIST_SCRIPTS + ASSETS:
         shutil.copy(SCRIPTS / name, out / name)
     build_lists(out, songs)
     build_docs(out)

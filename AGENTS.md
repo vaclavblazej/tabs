@@ -90,10 +90,16 @@ reference, is built by CI on every push to `main`. Python deps:
   `warning: LINE: msg` lines on stderr, exit 24 on a parse error) with the
   header block from `song_header.py`,
   song lists (home with all songs, one per category, and the
-  unlinked `all.html` kept for old links), and `docs/` rendered from
+  unlinked `all.html` kept for old links), a `404.html` with the song list
+  (its links resolve against `<base href>` = `SITE_URL`, so in a local
+  preview it loads the live site), and `docs/` rendered from
   Markdown plus the schema reference. Marks each tab `<pre>` with its longest
   line (`--cols`) so CSS shrinks the font to fit narrow screens (tabs never
   wrap). Runs from any directory.
+- `style.css`, `favicon.svg` — copied to the site root; every page links them.
+- `theme.js` — Auto/Light/Dark toggle in the nav on every page; loaded
+  without `defer` so the saved choice (`data-theme` on `<html>`) applies
+  before the first paint.
 - `transpose.js` — transpose buttons on song pages; rewrites the
   `<span class="chord">` that `convert.py` puts around the chords of chord
   lines and label patterns (not above ASCII tab or in `[Fingerstyle]`).
