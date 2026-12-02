@@ -68,7 +68,10 @@ def page(title, body, depth, scripts=(), *, song=False, wide=False, description=
 <script src="{up}keys.js" defer></script>
 {stage_tag}{script_tag}</head>
 <body{body_attr}>
-<nav><a href="{up}index.html">Home</a><a href="{up}docs/index.html">Docs</a></nav>
+<header class="bar">
+<nav aria-label="Site"><a class="site-title" href="{up}index.html">Tabs</a><a href="{up}docs/index.html">Docs</a></nav>
+<div class="tools"></div>
+</header>
 {body}
 </body>
 </html>

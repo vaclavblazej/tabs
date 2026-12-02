@@ -25,8 +25,8 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     var controls = document.querySelector('.song-controls');
-    var nav = document.querySelector('nav');
-    if (!controls || !nav) return;
+    var tools = document.querySelector('.bar .tools');
+    if (!controls || !tools) return;
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'stage-toggle';
@@ -36,7 +36,7 @@
     function show() {
       button.setAttribute('aria-pressed', String(on));
       if (on) controls.append(button);
-      else nav.insertBefore(button, nav.querySelector('.theme'));
+      else tools.insertBefore(button, tools.querySelector('.theme'));
     }
     button.addEventListener('click', function () {
       var focused = document.activeElement === button;
@@ -44,7 +44,7 @@
       root.classList.toggle('stage', on);
       save(on);
       show();
-      // moving the button between nav and controls drops its focus
+      // moving the button between the top bar and controls drops its focus
       if (focused) button.focus();
     });
     show();

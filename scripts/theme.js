@@ -31,8 +31,8 @@
   apply(mode);
 
   document.addEventListener('DOMContentLoaded', function () {
-    var nav = document.querySelector('nav');
-    if (!nav) return;
+    var tools = document.querySelector('.bar .tools');
+    if (!tools) return;
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'theme';
@@ -48,6 +48,6 @@
       show();
     });
     show();
-    nav.append(button);
+    tools.append(button);
   });
 })();

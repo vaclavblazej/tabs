@@ -100,11 +100,13 @@ reference, is built by CI on every push to `main`. Python deps:
   line (`--cols`) so CSS shrinks the font to fit narrow screens (tabs never
   wrap). Runs from any directory.
 - `style.css`, `favicon.svg` — copied to the site root; every page links them.
+  Every page starts with a sticky top bar (`<header class="bar">`: site
+  nav, and a `.tools` box that the scripts fill with their buttons).
   `style.css` ends with the print rules.
-- `theme.js` — Auto/Light/Dark toggle in the nav on every page; loaded
+- `theme.js` — Auto/Light/Dark toggle in the top bar on every page; loaded
   without `defer` so the saved choice (`data-theme` on `<html>`) applies
   before the first paint.
-- `stage.js` — Stage button on song pages (in the nav; in the control bar
+- `stage.js` — Stage button on song pages (in the top bar; in the control bar
   while on): hides everything except the tab and the controls; loaded
   without `defer`, like `theme.js`.
 - `keys.js` — keyboard shortcuts on every page: a key clicks the button (or
