@@ -110,6 +110,16 @@ reference, is built by CI on every push to `main`. Python deps:
   while on): hides everything except the tab and the controls and keeps
   the screen on (Wake Lock API, where the browser has it); loaded
   without `defer`, like `theme.js`.
+- `offline.js`, `sw.js`, `manifest.webmanifest` — offline use: a "Download
+  all" button in the top bar saves every file listed in `offline.json`
+  (written by `build_site.py`, with a version hash of the whole site) into
+  the browser cache, straight from the network (the `X-Tabs-Save` header
+  makes `sw.js` let those requests through). The service worker serves
+  pages from the network and falls back to that cache (and to `404.html`
+  for unsaved pages; a saved copy also answers after 4 s for a page or 1 s
+  for other files on a slow connection), refreshing saved
+  entries as they are visited. The button offers an update when the site's
+  version changed.
 - `keys.js` — keyboard shortcuts on every page: a key clicks the button (or
   focuses the input) whose `aria-keyshortcuts` lists it. Keys: `+`/`=`, `-`,
   `0` transpose; `[`, `]` text size; `s` stage mode; `/` search.

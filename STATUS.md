@@ -36,6 +36,9 @@
   song lists and the review page.
 - Printing a song gives black-on-white pages with the title, capo/pitch/
   tuning and the tab only; tab sections are not split across pages.
+- A "Download all" button in the top bar saves the whole site for offline
+  use and offers an update when the site changed; the site can be added to
+  the home screen.
 - `review.html` (linked from the home page) lists every song except symlinked
   covers with its state, todos, build and header warnings and unchecked
   capo/pitch/tuning; it can be sorted and filtered.
@@ -62,7 +65,6 @@ The planned site work is done; pick the next items from Later or To decide.
 
 ## Later
 
-- Offline use (service worker, add to home screen).
 - Maybe the songbook again.
 
 ## To decide

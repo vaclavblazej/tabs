@@ -56,6 +56,21 @@ h2 { margin-top: 1.75rem; padding-bottom: .15rem; border-bottom: 1px solid var(-
 .tools:empty { display: none; }
 .tools button, .transpose button, .textsize button, .stage-toggle { font: inherit; font-weight: 600; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .6rem; border: 1px solid var(--border); border-radius: .25rem; background: var(--badge); color: var(--fg); cursor: pointer; }
 .tools button { font-family: var(--head-font); }
+.offline { display: inline-flex; align-items: center; gap: .35rem; }
+.offline[data-state="saved"] { color: var(--ok-fg); }
+.offline[data-state="busy"] { cursor: progress; }
+.offline[data-state="failed"] { color: var(--bad-fg); }
+.offline-icon { min-width: 1em; text-align: center; font-family: system-ui, sans-serif; font-size: 1.1em; font-variant-numeric: tabular-nums; }
+.offline[data-state="busy"] .offline-icon { min-width: 3.2ch; font-size: .9em; }
+/* phones: the icon alone, which shows the state and the progress */
+@media (max-width: 34rem) { .offline-label { display: none; } }
+@media (min-width: 34.01rem) { .offline[data-state="busy"] .offline-icon { display: none; } }
+@media (max-width: 25rem) {
+  .bar nav { gap: 0 .75rem; }
+  .bar .site-title::before { content: none; }
+  .tools { gap: .25rem; }
+  .tools button { padding-inline: .4rem; }
+}
 .tools button:hover, .transpose button:hover:not(:disabled), .textsize button:hover:not(:disabled), .stage-toggle:hover { border-color: var(--accent); }
 h1 { margin-bottom: .25rem; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; overflow-wrap: anywhere; }
 .song-page h1 { margin-top: 0; }

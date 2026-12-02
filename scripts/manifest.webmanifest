@@ -1,0 +1,13 @@
+{
+  "name": "Tabs",
+  "short_name": "Tabs",
+  "description": "Guitar chords, lyrics and melodies of Czech and English songs.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf4e8",
+  "theme_color": "#fbf4e8",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -22,9 +22,18 @@
     } catch (e) { /* storage unavailable */ }
   }
 
+  // the browser bar colour: each meta names its scheme in media; a chosen
+  // theme turns the matching one on for all and the other off
+  var metas = document.querySelectorAll('meta[name="theme-color"]');
+
   function apply(mode) {
     if (mode === 'auto') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', mode);
+    Array.prototype.forEach.call(metas, function (meta) {
+      if (!meta.hasAttribute('data-media')) meta.setAttribute('data-media', meta.media);
+      var media = meta.getAttribute('data-media');
+      meta.media = mode === 'auto' ? media : media.indexOf(mode) >= 0 ? 'all' : 'not all';
+    });
   }
 
   var mode = load();

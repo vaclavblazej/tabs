@@ -7,6 +7,7 @@ Needs PyYAML and Markdown (scripts/requirements.txt). The output is a build
 artifact deployed by CI and is never committed.
 """
 
+import hashlib
 import json
 import re
 import shutil
@@ -32,7 +33,7 @@ SCRIPTS = ROOT / 'scripts'
 SONG_SCRIPTS = ('transpose.js', 'textsize.js')
 LIST_SCRIPTS = ('search.js',)
 REVIEW_SCRIPTS = ('review.js',)
-ASSETS = ('style.css', 'theme.js', 'stage.js', 'keys.js', 'favicon.svg')
+ASSETS = ('style.css', 'theme.js', 'stage.js', 'keys.js', 'offline.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg')
 SITE_URL = 'https://vaclavblazej.github.io/tabs/'
 MARKER = '.build_site'
 
@@ -63,9 +64,13 @@ def page(title, body, depth, scripts=(), *, song=False, wide=False, description=
 <meta name="color-scheme" content="light dark">
 {base_tag}<title>{escape(title)}</title>
 {description_tag}<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="{up}manifest.webmanifest">
+<meta name="theme-color" content="#fbf4e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1a16" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="{up}style.css">
 <script src="{up}theme.js"></script>
 <script src="{up}keys.js" defer></script>
+<script src="{up}offline.js" defer></script>
 {stage_tag}{script_tag}</head>
 <body{body_attr}>
 <header class="bar">
@@ -320,6 +325,23 @@ def build_docs(out):
     (docs / 'index.html').write_text(page('Documentation', body, 1), encoding='utf-8')
 
 
+def write_offline_list(out):
+    """offline.json: every page and asset for "Download all", and a version that changes with the site."""
+    skip = {MARKER, 'offline.json', 'sw.js'}
+    files = sorted(p for p in out.rglob('*') if p.is_file() and p.name not in skip)
+    digest = hashlib.sha256()
+    pages = []
+    for path in files:
+        rel = path.relative_to(out).as_posix()
+        digest.update(rel.encode() + b'\0' + path.read_bytes())
+        pages.append(quote(rel))
+        if path.name == 'index.html':
+            # the folder URL serves the same page
+            pages.append(quote(rel[:-len('index.html')]) or './')
+    data = {'version': digest.hexdigest()[:16], 'pages': pages}
+    (out / 'offline.json').write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+
+
 def prepare(out):
     if out.exists():
         if not (out / MARKER).exists():
@@ -338,6 +360,7 @@ def main(argv):
     build_lists(out, songs)
     build_review(out, records)
     build_docs(out)
+    write_offline_list(out)
     print(f'built {sum(map(len, songs.values()))} songs and {len(DOCS)} docs into {out}')
     return 0
 
