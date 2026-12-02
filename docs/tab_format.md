@@ -45,9 +45,14 @@ blank line, then the song body. The machine-readable definition is
 [`tab-header.schema.json`](tab-header.schema.json); `scripts/check_headers.py`
 checks files against it (warnings only, each with a suggested fix).
 
-Required fields: `title`, `artist`, `capo`, `pitch`, `tuning`, `status`,
-`source`. A missing required field is a warning. Optional fields left out mean
-"not stated".
+Required fields: `title`, `artist`, `capo`, `pitch`, `tuning`, `time`,
+`tempo`, `status`, `source`. A missing required field is a warning. Optional
+fields left out mean "not stated".
+
+`time` is the time signature (`4/4`, `3/4`, `6/8`, ...) and `tempo` the beats
+per minute of the recording; one beat is the length of a chord without a
+duration suffix (see [Duration suffixes](#duration-suffixes)). Both have no
+default: leave them out until counted from the recording.
 
 **Never guess a value.** The only exception are the defaults `capo: 0`,
 `pitch: 0` and `tuning: standard`: they are allowed while `status.state` is
@@ -60,9 +65,9 @@ Required fields: `title`, `artist`, `capo`, `pitch`, `tuning`, `status`,
 - `complete` — checked, nothing known to be missing or wrong.
 
 `review` and `incomplete` must list the remaining work in `todo`; `complete`
-has no `todo`. A `capo`, `pitch` or `tuning` value is *unchecked* when a
-`todo` item names that field as a word (e.g. `check capo and pitch ...`); the
-website shows its value as unchecked.
+has no `todo`. A `capo`, `pitch`, `tuning`, `time` or `tempo` value is
+*unchecked* when a `todo` item names that field as a word (e.g. `check capo
+and pitch ...`); the website shows its value as unchecked.
 
 Every `source` entry needs a `url` or a `note` (for example
 `note: by ear from the studio recording`). All other `source` and `media`
@@ -75,6 +80,8 @@ artist: Example Band
 capo: 2
 pitch: -1
 tuning: standard
+time: 4/4
+tempo: 96
 status:
   state: incomplete
   todo:

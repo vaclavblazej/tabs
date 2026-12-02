@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 import yaml
 
-PLAYING = ('capo', 'pitch', 'tuning')
+PLAYING = ('capo', 'pitch', 'tuning', 'time', 'tempo')
 SKIP = ('title', 'artist', 'status') + PLAYING
 STATES = {'complete': 'complete', 'review': 'needs review', 'incomplete': 'incomplete'}
 PLAIN = ('type', 'setting', 'release', 'content', 'note')
@@ -75,6 +75,8 @@ def value_html(value):
 def playing_value(key, value):
     if key == 'pitch' and isinstance(value, int) and value > 0:
         return f'+{value}'
+    if key == 'tempo' and isinstance(value, int):
+        return f'{value} bpm'
     return text(value)
 
 

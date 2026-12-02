@@ -38,7 +38,9 @@ def type_label(schema, node):
             return f'list of {item.get("title", "object")} entries'
         return f'list of {item.get("type", "values")}s'
     label = node.get('type', 'any')
-    if 'minimum' in node:
+    if 'minimum' in node and 'maximum' in node:
+        label += f' {node["minimum"]}–{node["maximum"]}'
+    elif 'minimum' in node:
         label += f' ≥ {node["minimum"]}'
     return label
 

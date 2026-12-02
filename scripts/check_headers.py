@@ -48,6 +48,10 @@ class Checker:
                       'bad url')
         if expected == 'integer' and 'minimum' in node and value < node['minimum']:
             self.warn(path, f'{value} is below {node["minimum"]}', fix, 'bad value')
+        if expected == 'integer' and 'maximum' in node and value > node['maximum']:
+            self.warn(path, f'{value} is above {node["maximum"]}', fix, 'bad value')
+        if expected == 'string' and 'pattern' in node and not re.search(node['pattern'], value):
+            self.warn(path, f'{value!r} is not in the expected form', fix, 'bad value')
         if expected == 'array':
             if len(value) < node.get('minItems', 0):
                 self.warn(path, 'is empty', fix, 'empty list')

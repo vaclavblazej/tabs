@@ -11,6 +11,8 @@
     "capo",
     "pitch",
     "tuning",
+    "time",
+    "tempo",
     "status",
     "source"
   ],
@@ -66,6 +68,26 @@
         "DADGAD"
       ],
       "x-fix": "add \"tuning: standard\" or the tuning name (e.g. \"tuning: drop D\")"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]?/(1|2|4|8|16)$",
+      "title": "Time",
+      "description": "Time signature: beats in a bar / the note value of one beat, as counted from the recording.",
+      "examples": [
+        "4/4",
+        "3/4",
+        "6/8"
+      ],
+      "x-fix": "add \"time: 4/4\" (or 3/4, 6/8, ...) as counted from the recording"
+    },
+    "tempo": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 300,
+      "title": "Tempo",
+      "description": "Beats per minute of the recording. One beat is the length of a chord without a duration mark (see Duration suffixes in tab_format.md).",
+      "x-fix": "add \"tempo: N\" with the beats per minute of the recording (e.g. tap along in a metronome app)"
     },
     "status": {
       "type": "object",

@@ -37,7 +37,8 @@ If a new category directory is added, also register it in `scripts/build_site.py
 - Header: YAML front matter between `---` lines, defined by
   `docs/tab-header.schema.json` (field reference: `scripts/schema_docs.py`).
   `title`/`artist` must equal the filename. Required: `title`, `artist`,
-  `capo`, `pitch`, `tuning`, `status`, `source`. Never guess a value; if a
+  `capo`, `pitch`, `tuning`, `time` (time signature, `4/4`), `tempo`
+  (beats per minute), `status`, `source`. Never guess a value; if a
   field is unknown, leave it out so the checker flags it. Only exception: the
   defaults `capo: 0`, `pitch: 0`, `tuning: standard` are allowed while
   `status.state` is `review` or `incomplete` and a `todo` item says to check

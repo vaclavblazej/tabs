@@ -9,12 +9,13 @@
 - All 186 source tabs use YAML headers: 178 have status `review`, 8 `incomplete`,
   each with todo items. The site also lists one linked cover. Default
   capo/pitch/tuning values need checking.
-- `check_headers.py`: 31 tabs miss `source`; 5 Czech tabs without an artist
-  in the filename (Bláznova ukolébavka, Montgomery, Niagára, Okoř, Řekni, kde
-  ty kytky jsou) miss `artist` (owner to decide: real artist or
-  `traditional`).
-- Song pages show capo/pitch/tuning and status above the tab. Song details
-  opens the todo list, sources, media and notes.
+- `check_headers.py`: all tabs miss `time` (time signature) and `tempo`
+  (beats per minute), both required; 31 tabs miss `source`; 5 Czech tabs
+  without an artist in the filename (Bláznova ukolébavka, Montgomery,
+  Niagára, Okoř, Řekni, kde ty kytky jsou) miss `artist` (owner to decide:
+  real artist or `traditional`).
+- Song pages show capo/pitch/tuning/time/tempo and status above the tab.
+  Song details opens the todo list, sources, media and notes.
 - Song pages have transpose buttons (`scripts/transpose.js`); the offset is
   kept per song in the browser.
 - The home page lists all songs; it and the category pages have a search
@@ -66,11 +67,9 @@
 
 Owner reviews songs one by one alongside, driven by each song's `todo`.
 
-Add timing to every song's header: the time signature (`4/4`, `3/4`,
-`6/8`, ...) and the tempo (beats per minute; one beat = a chord without a
-duration mark). Make both required, so a song without them gets a warning
-and shows on the review page until filled in from the recording; show them
-next to capo/pitch/tuning on song pages.
+Fill in `time` and `tempo` song by song from the recordings.
+
+The planned site work is done; pick the next items from Later or To decide.
 
 ## Later
 
