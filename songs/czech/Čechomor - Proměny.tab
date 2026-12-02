@@ -11,6 +11,7 @@ status:
     - review the whole tab against the recording
     - chords in [Verse 2 - male], [Verse 3 - female], [Verse 4 - male], [Verse 5 - female], [Verse 6 - male], [Verse 7 - female], [Verse 8 - male], [Verse 9 - female], [Verse 10 - male] copied automatically from [Verse 1 - female] (same number of lines, placed by word position); check them against the recording
     - add chords above the lyrics of [both] (no chords written there; put "-" on the chord line where no chords play)
+    - the ";" (three-quarter beat) marks in the verses are wrong; rewrite the rhythm from the recording (e.g. a double Am before the G in [Verse 1 - female])
 source:
   - url: https://pisnicky-akordy.cz/cechomor/promeny
 ---
