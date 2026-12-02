@@ -64,15 +64,76 @@ def chord_spans(text):
         pos = m.end()
     return spans
 
+SUFFIX = re.compile(r"[.;']+")
+UNITS = {'.': 2, ';': 3, "'": 1}  # in quarter beats
+REST = re.compile(r"(?<!\S)-+(?=[.;']*(?!\S))")
+
+class Item:
+    """A chord or rest of a chord line with its duration suffix, if any."""
+    def __init__(self, text, a, b, kind):
+        self.a, self.b, self.kind = a, b, kind
+        m = SUFFIX.match(text, b)
+        self.suffix = m.group() if m else ''
+        self.end = m.end() if m else b
+        kinds = set(self.suffix)
+        # beamed only with one kind of suffix: 1 beam for halves and three quarters, 2 for quarters
+        self.units = UNITS[self.suffix[0]] * len(self.suffix) if len(kinds) == 1 else None
+        self.beams = (2 if self.suffix[0] == "'" else 1) if self.units else 0
+
+def beam_groups(text, items):
+    """Split the beamed items into groups like beamed notes: neighbours with only
+    spaces between them, up to one beat in total."""
+    groups, group, total = [], [], 0
+    for item in items:
+        joins = (group and item.units and total + item.units <= 4
+                 and not text[group[-1].end:item.a].strip())
+        if not joins:
+            if group:
+                groups.append(group)
+            group, total = [], 0
+        if item.units:
+            group.append(item)
+            total += item.units
+            if total == 4:
+                groups.append(group)
+                group, total = [], 0
+    if group:
+        groups.append(group)
+    return groups
+
 def mark_chords(text):
-    """Escaped text with each chord name of a chord line in <span class="chord">."""
+    """Escaped text of a chord line: chord names in <span class="chord">, rests
+    ("-") in <span class="rest">, duration suffixes in <span class="dur">, and
+    beams (data-beams) on the chords and rests with a duration and on the gaps
+    (<span class="gap">) that join a beam group."""
     spans = chord_spans(text)
-    if not spans:
+    if spans is None:
         return escape(text)
+    items = [Item(text, a, b, 'chord') for a, b in spans]
+    items += [Item(text, m.start(), m.end(), 'rest') for m in REST.finditer(text)]
+    items.sort(key=lambda item: item.a)
+    following, edges = {}, {}
+    for group in beam_groups(text, items):
+        for item, nxt in zip(group, group[1:]):
+            following[id(item)] = nxt
+        edges[id(group[0])] = ' bs'
+        edges[id(group[-1])] = edges.get(id(group[-1]), '') + ' be'
+        if len(group) == 1 and group[0].suffix == ';':
+            edges[id(group[0])] += ' dot'  # a lone three-quarter beat: a beam and a dot, like a dotted note
     out, pos = [], 0
-    for a, b in spans:
-        out += [escape(text[pos:a]), '<span class="chord">', escape(text[a:b]), '</span>']
-        pos = b
+    for item in items:
+        beams = f' data-beams="{item.beams}"' if item.units else ''
+        dur = f'<span class="dur">{escape(item.suffix)}</span>' if item.suffix else ''
+        out += [escape(text[pos:item.a]),
+                f'<span class="{item.kind}{edges.get(id(item), "")}"{beams}>', escape(text[item.a:item.b]), '</span>']
+        nxt = following.get(id(item))
+        if nxt:
+            out += [f'<span class="gap" data-beams="{min(item.beams, nxt.beams)}">', dur,
+                    escape(text[item.end:nxt.a]), '</span>']
+            pos = nxt.a
+        else:
+            out.append(dur)
+            pos = item.end
     out.append(escape(text[pos:]))
     return ''.join(out)
 
@@ -163,6 +224,10 @@ def song_to_html(song):
                 bottom = i == len(rows) - 1 or not staff[i + 1]
                 edge = ' top bottom' if top and bottom else ' top' if top else ' bottom' if bottom else ''
                 line = staff_line(text, edge)
+            elif transposable and no != section.line_no and text.strip() and chord_spans(text) is not None:
+                below = rows[i + 1][2] if i + 1 < len(rows) else ''
+                lyric = below.strip() and not staff[i + 1] and chord_spans(below) is None
+                line = f'<span class="above{" lyric" if lyric else ""}">{mark_chords(text)}</span>'
             else:
                 line = mark_chords(text) if transposable else escape(text)
             if no == section.line_no:

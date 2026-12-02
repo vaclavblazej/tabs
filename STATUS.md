@@ -23,6 +23,10 @@
   on wide screens. Phones use one column with horizontal scroll for long
   lines. A−/A+ buttons adjust the tab text size. Chords are colored.
   ASCII tab is drawn as a staff with solid string lines and bar lines.
+  Each chord line sits close to its lyric. Duration marks (`.` `;` `'`) show
+  small and gray, with beams above the chord, joined within a beat as in
+  notation; hovering or tapping a chord shows a hint, and Song details has
+  a key.
 - All pages share `style.css` (a paper column on a sand background with rust
   accents, akin to https://vaclavblazej.github.io/) and a favicon, and start
   with a sticky top bar (site title, Docs, and the page's buttons) with an
@@ -62,7 +66,11 @@
 
 Owner reviews songs one by one alongside, driven by each song's `todo`.
 
-The planned site work is done; pick the next items from Later or To decide.
+Add timing to every song's header: the time signature (`4/4`, `3/4`,
+`6/8`, ...) and the tempo (beats per minute; one beat = a chord without a
+duration mark). Make both required, so a song without them gets a warning
+and shows on the review page until filled in from the recording; show them
+next to capo/pitch/tuning on song pages.
 
 ## Later
 

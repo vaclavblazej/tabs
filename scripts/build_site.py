@@ -30,7 +30,7 @@ REPO_URL = 'https://github.com/vaclavblazej/tabs'
 RAW_URL = 'https://raw.githubusercontent.com/vaclavblazej/tabs/main'
 CONVERT = ROOT / 'scripts' / 'code' / 'convert.py'
 SCRIPTS = ROOT / 'scripts'
-SONG_SCRIPTS = ('transpose.js', 'textsize.js')
+SONG_SCRIPTS = ('transpose.js', 'textsize.js', 'beats.js')
 LIST_SCRIPTS = ('search.js',)
 REVIEW_SCRIPTS = ('review.js',)
 ASSETS = ('style.css', 'theme.js', 'stage.js', 'keys.js', 'offline.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg')
@@ -196,8 +196,8 @@ def build_songs(out):
                 records.append(review_record(slug, stem, path, data, warnings, schema))
             header = ''
             if result.returncode == 0:
-                header = song_header.render(data)
                 fragment = result.stdout.decode('utf-8')
+                header = song_header.render(data, beats='class="dur"' in fragment)
             elif result.returncode == 24:
                 fragment = result.stdout.decode('utf-8')
             else:

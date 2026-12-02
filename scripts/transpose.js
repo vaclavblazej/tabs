@@ -47,8 +47,13 @@
   var sections = pres.flatMap(function (pre) {
     return Array.from(pre.querySelectorAll('.tab-section'));
   });
+  // chord lines (.above) and the gaps joining a beam group hold spaces that keep the columns, too
+  function flat(node) {
+    var open = node.nodeType === 1 && (node.classList.contains('above') || node.classList.contains('gap'));
+    return open ? Array.from(node.childNodes).flatMap(flat) : [node];
+  }
   var blocks = sections.map(function (section) {
-    return Array.from(section.childNodes, function (node) {
+    return Array.from(section.childNodes).flatMap(flat).map(function (node) {
       return { node: node, text: node.textContent };
     });
   });

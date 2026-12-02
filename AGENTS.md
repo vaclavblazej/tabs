@@ -131,6 +131,14 @@ reference, is built by CI on every push to `main`. Python deps:
   dashes (`.st`) and bars (`.bl`, with `top`/`bottom` on the outer strings)
   in spans, and `style.css` hides those characters and draws lines instead;
   the text stays the same for copying.
+- Chord lines: `convert.py` wraps each in `<span class="above">` (CSS
+  puts the space above it; with `lyric`, when a lyric line follows, it also
+  moves down toward it), rests (`-`) in
+  `.rest` and duration suffixes in `.dur` (shown small and gray). Chords and
+  rests with a suffix get beams above (`data-beams`, like note beams);
+  neighbours within one beat share them through a `.gap` span.
+- `beats.js` — hint bubble on song pages for chords and rests (hover with a
+  mouse, tap on touch): the chord and what its duration mark means.
 - `textsize.js` — A−/A+ buttons on song pages; scales only the tab's font
   size, kept in the browser.
 - `review.js` — sorting and filters on `review.html`.

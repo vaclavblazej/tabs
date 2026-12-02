@@ -84,12 +84,31 @@ pre { overflow-x: auto; font-size: .875rem; }
 code { font-size: .875em; }
 pre code { font-size: inherit; }
 /* tabs never wrap: shrink the font until the longest line (--cols) fits, then scroll inside */
-pre.tab { --tab-size: .875rem; margin: .25rem 0 0; line-height: 1.3; font-size: calc(var(--tab-size) * var(--text-size, 1)); }
+pre.tab { --tab-size: .875rem; margin: .25rem 0 0; line-height: 1.15; font-size: calc(var(--tab-size) * var(--text-size, 1)); }
 @supports (width: 1cqi) {
   pre.tab { font-size: calc(clamp(.6875rem, 100cqi / (var(--cols) + 1) / .61, var(--tab-size)) * var(--text-size, 1)); }
 }
 .tab-section { display: block; break-inside: avoid; }
 .chord { color: var(--chord); }
+/* a chord line sits close to the lyric below it, with the space above it instead */
+.above { display: inline-block; margin-top: .4em; }
+.above.lyric { position: relative; top: .15em; }
+/* duration suffixes stay as a small gray mark in their cell; beats.js explains them */
+.dur { display: inline-block; color: var(--muted); transform: translateY(.04em) scale(.8); }
+.rest { color: var(--chord); }
+pre .chord, pre .rest, pre .dur { cursor: help; }
+/* beams above chords and rests, as over notes: one for a half or three-quarter beat, two for
+   a quarter; neighbours within a beat share them through the gap between (convert.py) */
+[data-beams] { --beam: 1px; --beam-gap: max(1.5px, .1em); --beam-drop: -.02em; position: relative; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+[data-beams]::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - var(--beam-drop)); height: var(--beam); background: currentColor; }
+.gap[data-beams] { color: var(--chord); }
+.bs::before { left: .1em; }
+.be::before { right: .1em; }
+[data-beams="2"]::before { height: calc(2 * var(--beam) + var(--beam-gap)); background: linear-gradient(currentColor, currentColor) top / 100% var(--beam) no-repeat, linear-gradient(currentColor, currentColor) bottom / 100% var(--beam) no-repeat; }
+.dot::before { right: -.35em; height: .2em; bottom: calc(100% - var(--beam-drop) - (.2em - var(--beam)) / 2); background: linear-gradient(currentColor, currentColor) left center / calc(100% - .4em) var(--beam) no-repeat, radial-gradient(circle closest-side, currentColor 90%, transparent) right center / .2em .2em no-repeat; }
+.beat-tip { position: absolute; z-index: 3; max-width: calc(100vw - 2rem); box-sizing: border-box; padding: .2rem .5rem; border: 1px solid var(--border); border-radius: .25rem; background: var(--bg); color: var(--fg); box-shadow: var(--shadow); font: .875rem var(--head-font); pointer-events: none; }
+.beat-tip b, .beat-key b { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color: var(--chord); }
+.beat-tip b { margin-right: .4em; }
 /* ASCII tab drawn like a typeset staff: dashes become a line, bars span between the strings */
 .st, .bl { --mid: calc(50% + var(--staff-shift, -.06em)); color: transparent; position: relative; }
 .st, .bl { --staff: linear-gradient(var(--muted), var(--muted)); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -106,7 +125,7 @@ pre.tab { --tab-size: .875rem; margin: .25rem 0 0; line-height: 1.3; font-size: 
 @media (min-width: 48rem) {
   pre.tab {
     --tab-size: clamp(.8125rem, 1.75vh, .875rem);
-    line-height: 1.25;
+    line-height: 1.12;
     column-width: calc((var(--cols) + 1) * 1ch);
     column-count: var(--columns);
     column-gap: 1.5rem;
