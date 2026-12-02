@@ -60,6 +60,18 @@ ul.songs a { display: block; padding: .4rem 0; }
 ul.categories { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 ul.categories a { display: inline-block; padding: .4rem 0; }
 .search { position: sticky; top: 0; padding: .5rem 0; background: var(--bg); }
+body.wide { max-width: 90rem; }
+.review-filter { display: flex; flex-wrap: wrap; gap: .5rem; padding: .5rem 0; }
+.review-filter input { box-sizing: border-box; flex: 1 1 15rem; max-width: 30rem; font: inherit; padding: .6rem .75rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--bg); color: var(--fg); }
+.review-filter select { font: inherit; padding: .6rem .5rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--bg); color: var(--fg); }
+table.review { font-size: .9rem; }
+table.review th { padding: 0; white-space: nowrap; }
+table.review th button { font: inherit; font-weight: 600; width: 100%; padding: .4rem .5rem; border: 0; background: var(--badge); color: var(--fg); cursor: pointer; text-align: left; }
+table.review th[aria-sort="ascending"] button::after { content: " ▲" / ""; }
+table.review th[aria-sort="descending"] button::after { content: " ▼" / ""; }
+table.review summary { cursor: pointer; }
+table.review .badge { white-space: nowrap; }
+table.review td ul { margin: .25rem 0 0; padding-left: 1.25rem; min-width: 16rem; }
 .search input { box-sizing: border-box; width: 100%; max-width: 30rem; font: inherit; padding: .6rem .75rem; border: 1px solid var(--border); border-radius: .4rem; background: var(--bg); color: var(--fg); }
 .count, .empty { color: var(--muted); margin: .25rem 0; }
 .same-as { margin: .25rem 0; }

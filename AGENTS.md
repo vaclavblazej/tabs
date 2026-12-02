@@ -92,7 +92,9 @@ reference, is built by CI on every push to `main`. Python deps:
   song lists (home with all songs, one per category, and the
   unlinked `all.html` kept for old links), a `404.html` with the song list
   (its links resolve against `<base href>` = `SITE_URL`, so in a local
-  preview it loads the live site), and `docs/` rendered from
+  preview it loads the live site), `review.html` (every non-symlink song with state,
+  todos, build warnings, `check_headers.py` warnings and unchecked
+  capo/pitch/tuning; linked from the home page), and `docs/` rendered from
   Markdown plus the schema reference. Marks each tab `<pre>` with its longest
   line (`--cols`) so CSS shrinks the font to fit narrow screens (tabs never
   wrap). Runs from any directory.
@@ -105,6 +107,7 @@ reference, is built by CI on every push to `main`. Python deps:
   lines and label patterns (not above ASCII tab or in `[Fingerstyle]`).
 - `textsize.js` — A−/A+ buttons on song pages; scales only the tab's font
   size, kept in the browser.
+- `review.js` — sorting and filters on `review.html`.
 - `search.js` — search box on song lists; filters by title and artist,
   ignoring case and diacritics.
 - `preview.sh [PORT]` — builds the site with `uv` and serves it at

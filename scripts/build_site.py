@@ -7,6 +7,7 @@ Needs PyYAML and Markdown (scripts/requirements.txt). The output is a build
 artifact deployed by CI and is never committed.
 """
 
+import json
 import re
 import shutil
 import subprocess
@@ -17,9 +18,11 @@ from math import ceil
 from pathlib import Path
 from urllib.parse import quote
 
+import check_headers
 import markdown
 import schema_docs
 import song_header
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO_URL = 'https://github.com/vaclavblazej/tabs'
@@ -27,6 +30,7 @@ CONVERT = ROOT / 'scripts' / 'code' / 'convert.py'
 SCRIPTS = ROOT / 'scripts'
 SONG_SCRIPTS = ('transpose.js', 'textsize.js')
 LIST_SCRIPTS = ('search.js',)
+REVIEW_SCRIPTS = ('review.js',)
 ASSETS = ('style.css', 'theme.js', 'favicon.svg')
 SITE_URL = 'https://vaclavblazej.github.io/tabs/'
 MARKER = '.build_site'
@@ -43,12 +47,12 @@ DOCS = [
 ]
 
 
-def page(title, body, depth, scripts=(), *, song=False, description='', base=''):
+def page(title, body, depth, scripts=(), *, song=False, wide=False, description='', base=''):
     up = '../' * depth
     base_tag = f'<base href="{base}">\n' if base else ''
     description_tag = f'<meta name="description" content="{escape(description)}">\n' if description else ''
     script_tag = ''.join(f'<script src="{up}{name}" defer></script>\n' for name in scripts)
-    body_attr = ' class="song-page"' if song else ''
+    body_attr = ' class="song-page"' if song else ' class="wide"' if wide else ''
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -108,6 +112,7 @@ def song_href(slug, stem, prefix=''):
 
 
 def report(name, result, counts):
+    found = []
     lines = result.stderr.decode('utf-8').splitlines()
     if any(line.startswith('warning: ') for line in lines):
         counts['songs'] += 1
@@ -117,9 +122,12 @@ def report(name, result, counts):
             kind, no, msg = m.groups()
             counts[kind] += 1
             print(f'warning: {name}:{no}: {msg}' + (' (rendered raw)' if kind == 'error' else ''))
+            found.append(f'line {no}: {msg}')
     if result.returncode not in (0, 24):
         counts['error'] += 1
         print(f'warning: {name}: convert.py failed: {"".join(lines[-1:])}')
+        found.append(f'convert.py failed: {"".join(lines[-1:])}')
+    return found
 
 
 def same_as(path, pages):
@@ -132,7 +140,21 @@ def same_as(path, pages):
     return f'<p class="same-as">Same tab as <a href="{song_href(slug, stem, "../")}">{escape(stem)}</a>.</p>\n'
 
 
+def review_record(slug, stem, path, data, build_warnings, schema):
+    status = data.get('status') if isinstance(data.get('status'), dict) else {}
+    todo = status.get('todo')
+    todo = [str(t) for t in todo] if isinstance(todo, list) else []
+    header_warnings = [f'{field}: {problem}' for field, problem, _, _ in check_headers.check_file(path, schema)]
+    return {
+        'slug': slug, 'stem': stem, 'state': str(status.get('state', 'unknown')), 'todo': todo,
+        'build': build_warnings, 'header': header_warnings,
+        'unchecked': [k for k in song_header.PLAYING if k in song_header.unchecked_fields(data, todo)],
+    }
+
+
 def build_songs(out):
+    schema = json.loads(check_headers.SCHEMA_PATH.read_text(encoding='utf-8'))
+    records = []
     songs = {}
     counts = {'warning': 0, 'error': 0, 'songs': 0}
     for slug, src, _ in CATEGORIES:
@@ -147,11 +169,17 @@ def build_songs(out):
             with open(path, 'rb') as f:
                 result = subprocess.run([sys.executable, str(CONVERT)], stdin=f,
                                         capture_output=True, check=False)
-            report(f'{src.name}/{stem}.tab', result, counts)
+            warnings = report(f'{src.name}/{stem}.tab', result, counts)
             text = path.read_text(encoding='utf-8', errors='replace')
+            try:
+                data = song_header.front_matter(text)
+            except yaml.YAMLError:
+                data = {}
+            if not path.is_symlink():
+                records.append(review_record(slug, stem, path, data, warnings, schema))
             header = ''
             if result.returncode == 0:
-                header = song_header.render(song_header.front_matter(text))
+                header = song_header.render(data)
                 fragment = result.stdout.decode('utf-8')
             elif result.returncode == 24:
                 fragment = result.stdout.decode('utf-8')
@@ -168,7 +196,7 @@ def build_songs(out):
             (out / slug / f'{stem}.html').write_text(
                 page(stem, body, 1, SONG_SCRIPTS, song=True, description=description), encoding='utf-8')
     print(f'{counts["error"]} songs rendered raw, {counts["warning"]} warnings in {counts["songs"]} songs')
-    return songs
+    return songs, records
 
 
 def build_lists(out, songs):
@@ -195,7 +223,8 @@ def build_lists(out, songs):
 <h2>Documentation</h2>
 <p><a href="docs/index.html">Tab format and header reference</a></p>
 <h2>Source</h2>
-<p>The tabs and this website are maintained in the <a href="{REPO_URL}">GitHub repository</a>.</p>
+<p>The tabs and this website are maintained in the <a href="{REPO_URL}">GitHub repository</a>.
+The <a href="review.html">review page</a> lists what is left to check in each song.</p>
 """
     (out / 'index.html').write_text(
         page('Tabs', body, 0, LIST_SCRIPTS, description='Guitar chords, lyrics and melodies of Czech and English songs.'),
@@ -207,6 +236,62 @@ def build_lists(out, songs):
 {all_songs}
 """
     (out / '404.html').write_text(page('Page not found', body, 0, LIST_SCRIPTS, base=SITE_URL), encoding='utf-8')
+
+
+def issue_cell(items, what):
+    if not items:
+        return '<td data-sort="0">0</td>'
+    lis = ''.join(f'<li>{escape(i)}</li>' for i in items)
+    summary = f'{len(items)}<span class="visually-hidden"> {what}</span>'
+    return f'<td data-sort="{len(items)}"><details><summary>{summary}</summary><ul>{lis}</ul></details></td>'
+
+
+def build_review(out, records):
+    states = sorted({r['state'] for r in records})
+    order = {state: i for i, state in enumerate(song_header.STATES)}
+    rows = []
+    for r in sorted(records, key=lambda r: sort_key(r['stem'])):
+        state = r['state']
+        label = song_header.STATES.get(state, state)
+        unchecked = ', '.join(r['unchecked'])
+        rows.append(
+            f'<tr data-state="{escape(state)}" data-build="{len(r["build"])}" data-header="{len(r["header"])}" '
+            f'data-todo="{len(r["todo"])}" data-unchecked="{len(r["unchecked"])}">'
+            f'<td><a href="{song_href(r["slug"], r["stem"])}">{escape(r["stem"])}</a></td>'
+            f'<td>{escape(r["slug"])}</td>'
+            f'<td data-sort="{order.get(state, len(order))}"><span class="badge state-{escape(state)}">{escape(label)}</span></td>'
+            + issue_cell(r['todo'], 'todo items') + issue_cell(r['build'], 'build warnings')
+            + issue_cell(r['header'], 'header warnings')
+            + f'<td data-sort="{len(r["unchecked"])}">{escape(unchecked)}</td></tr>')
+    options = ''.join(f'<option value="{escape(s)}">{escape(song_header.STATES.get(s, s))}</option>' for s in states)
+    columns = [('Song', False), ('Category', False), ('State', True), ('Todo', True),
+               ('Build warnings', True), ('Header warnings', True), ('Unchecked', True)]
+    head = ''.join(f'<th{" data-numeric" if numeric else ""}><button type="button">{name}</button></th>'
+                   for name, numeric in columns)
+    total = len(records)
+    body = f"""<h1>Review</h1>
+<p>Every song with its status, todo items, build and header warnings, and the capo, pitch or tuning
+values still to check. Click a column heading to sort.</p>
+<form class="review-filter" role="search" hidden>
+<input type="search" name="q" placeholder="Search title or artist" aria-label="Search songs by title or artist" autocomplete="off" spellcheck="false">
+<select name="state" aria-label="State"><option value="">Any state</option>{options}</select>
+<select name="issue" aria-label="Issue">
+<option value="">Any issues</option>
+<option value="todo">With todo</option>
+<option value="build">With build warnings</option>
+<option value="header">With header warnings</option>
+<option value="unchecked">With unchecked capo, pitch or tuning</option>
+</select>
+</form>
+<p class="count" aria-live="polite">{total} song{'' if total == 1 else 's'}</p>
+<table class="review">
+<thead><tr>{head}</tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody>
+</table>
+"""
+    (out / 'review.html').write_text(page('Review', body, 0, REVIEW_SCRIPTS, wide=True), encoding='utf-8')
 
 
 def build_docs(out):
@@ -235,10 +320,11 @@ def prepare(out):
 def main(argv):
     out = Path(argv[0]).resolve() if argv else ROOT / '_site'
     prepare(out)
-    songs = build_songs(out)
-    for name in SONG_SCRIPTS + LIST_SCRIPTS + ASSETS:
+    songs, records = build_songs(out)
+    for name in SONG_SCRIPTS + LIST_SCRIPTS + REVIEW_SCRIPTS + ASSETS:
         shutil.copy(SCRIPTS / name, out / name)
     build_lists(out, songs)
+    build_review(out, records)
     build_docs(out)
     print(f'built {sum(map(len, songs.values()))} songs and {len(DOCS)} docs into {out}')
     return 0
