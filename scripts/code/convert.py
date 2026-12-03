@@ -33,18 +33,18 @@ COUNT_IN_LABEL = re.compile(r'(?<!\w)(\d+\s*[xX×]|[xX×]\s*\d+)(?!\w)')
 COUNT_IN_PARENS = re.compile(r'\(\s*(\d+\s*[xX×]|[xX×]\s*\d+)\s*\)')
 # a chord name: root, quality, optional bass ("C#m7", "Am(maj7)", "D6/9", "F#/C#")
 CHORD_NAME = r"[A-G][#b]?(?:maj|min|dim|aug|sus|add|-dim|[mM]|[#b]?\d+)*(?:\((?:maj|add|sus|[#b]|\d)+\))?(?:/(?:[A-G][#b]?|\d+))?"
-CHORD_ITEM = re.compile(rf"(?P<chord>{CHORD_NAME})(?![\w#])|[.;'*?+]|(?<!\S)(?:\|+|-+[.;']*)(?!\S)|\s+")
+CHORD_ITEM = re.compile(rf"(?P<chord>{CHORD_NAME})(?![\w#])|[.;'\"*?+]|(?<!\S)(?:\|+|-+[.;'\"]*)(?!\S)|\s+")
 GROUPS = {'(': ')', '[': ']', '{': '}'}
 TAB_LINE = re.compile(r'\|-|-\||^\s*\S?\s?\|\S')
 FINGERSTYLE = '[Fingerstyle]'
 GROUP = re.compile(r'\([^)]*\)|\[[^\]]*\]|\{[^}]*\}')
 # a word that starts like a chord, e.g. "Fm#", "Cad2", "g"; not "verse:", "day" or picking "g14,12"
-NEAR_CHORD = re.compile(r"(?!.*[a-z]{3})(?![a-z]{2,}$)(?![a-g]\d)[A-Ga-g][\w#/'.;+-]*")
+NEAR_CHORD = re.compile(r"(?!.*[a-z]{3})(?![a-z]{2,}$)(?![a-g]\d)[A-Ga-g][\w#/'.;\"+-]*")
 
 def chord_spans(text):
     """Spans of the chord names if text is only chords and fillers, else None.
 
-    Fillers: duration suffixes (. ; '), ?, *, +, standalone | and -, and
+    Fillers: duration suffixes (. ; ' "), ?, *, +, standalone | and -, and
     notes in (), [] or {} such as (quietly) or [2x]; a group holding only
     chords, like (Am B7), is scanned as chords.
     """
@@ -64,9 +64,9 @@ def chord_spans(text):
         pos = m.end()
     return spans
 
-SUFFIX = re.compile(r"[.;']+")
-UNITS = {'.': 2, ';': 3, "'": 1}  # in quarter beats
-REST = re.compile(r"(?<!\S)-+(?=[.;']*(?!\S))")
+SUFFIX = re.compile(r"[.;'\"]+")
+HALF_BEATS = {'.': 4, ';': 6, "'": 2, '"': 1}
+REST = re.compile(r"(?<!\S)-+(?=[.;'\"]*(?!\S))")
 
 class Item:
     """A chord or rest of a chord line with its duration suffix, if any."""
@@ -75,14 +75,13 @@ class Item:
         m = SUFFIX.match(text, b)
         self.suffix = m.group() if m else ''
         self.end = m.end() if m else b
-        kinds = set(self.suffix)
-        # beamed only with one kind of suffix: 1 beam for halves and three quarters, 2 for quarters
-        self.units = UNITS[self.suffix[0]] * len(self.suffix) if len(kinds) == 1 else None
-        self.beams = (2 if self.suffix[0] == "'" else 1) if self.units else 0
+        # the marks add up, in half beats; 1 beam from 2 beats, 2 from 1 beat, 3 below
+        self.units = sum(HALF_BEATS[c] for c in self.suffix)
+        self.beams = 0 if not self.units else 1 if self.units >= 4 else 2 if self.units >= 2 else 3
 
 def beam_groups(text, items, size=4):
     """Split the beamed items into groups like beamed notes: neighbours with only
-    spaces between them, up to size quarter beats in total."""
+    spaces between them, up to size half beats (one bar) in total."""
     groups, group, total = [], [], 0
     for item in items:
         joins = (group and item.units and total + item.units <= size
@@ -101,7 +100,7 @@ def beam_groups(text, items, size=4):
         groups.append(group)
     return groups
 
-def mark_chords(text, beam_size=4):
+def mark_chords(text, beam_size=8):
     """Escaped text of a chord line: chord names in <span class="chord">, rests
     ("-") in <span class="rest">, duration suffixes in <span class="dur">, and
     beams (data-beams) on the chords and rests with a duration and on the
@@ -118,8 +117,8 @@ def mark_chords(text, beam_size=4):
         for item, nxt in zip(group, group[1:]):
             following[id(item)] = nxt
         first.add(id(group[0]))
-        # a lone three-quarter beat gets a beam and a dot, like a dotted note
-        last[id(group[-1])] = ' be dot' if len(group) == 1 and group[0].suffix == ';' else ' be'
+        # a lone 3 or 1½ beats gets a beam and a dot, like a dotted note
+        last[id(group[-1])] = ' be dot' if len(group) == 1 and group[0].units in (3, 6) else ' be'
     out, pos = [], 0
     for item in items:
         beams = f' data-beams="{item.beams}"' if item.units else ''
@@ -174,7 +173,7 @@ class Song:
     def __init__(self):
         self.sections = []
         self.error: ParseError | None = None
-        self.beam_size = 4
+        self.beam_size = 8
         self.warnings = []
 
     def warn(self, line_no, msg):
@@ -371,9 +370,10 @@ def parse_song_from_tab():
     lines = inputstream.lines
     try:
         start, header = parse_header(lines)
-        # a beam group holds four quarter beats (one beat), or three in 3/4 time
-        if str(header.get('time', '')).startswith('3/'):
-            song.beam_size = 3
+        # a beam group holds one bar
+        m = re.match(r'(\d+)/', str(header.get('time', '')))
+        if m:
+            song.beam_size = 2 * int(m.group(1))
         parse_body(song, lines, start)
         check_chords(song)
         check_lyrics(song)

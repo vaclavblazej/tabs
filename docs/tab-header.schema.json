@@ -86,7 +86,7 @@
       "minimum": 20,
       "maximum": 300,
       "title": "Tempo",
-      "description": "Beats per minute of the recording. One beat is the length of a chord without a duration mark (see Duration suffixes in tab_format.md).",
+      "description": "Beats per minute of the recording. A chord without a duration mark lasts a whole bar, as many beats as the first number of time (see Duration suffixes in tab_format.md).",
       "x-fix": "add \"tempo: N\" with the beats per minute of the recording (e.g. tap along in a metronome app)"
     },
     "status": {

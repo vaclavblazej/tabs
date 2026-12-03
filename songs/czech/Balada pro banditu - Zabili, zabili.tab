@@ -4,11 +4,10 @@ artist: Balada pro banditu
 capo: 0
 pitch: 0
 tuning: standard
+time: 4/4
+tempo: 80
 status:
-  state: review
-  todo:
-    - check capo, pitch and tuning against the recording (defaults)
-    - review the whole tab against the recording
+  state: complete
 source:
   - url: https://pisnicky-akordy.cz/pisnicky-z-muzikalu/balada-pro-banditu-zabili-zabili
 media:
@@ -31,8 +30,10 @@ media:
     C.              -.
     není, není tu.
 
-[Verse 2]  C F Dm Dm. C.  [2x]
+[Verse 2]
+    C           F         Dm          Dm.   C.
     Špatně ho   zabili,   špatně pochovali,
+    C         F          Dm          Dm.   C.
     vlci ho   pojedli,   ptáci rozklovali.
 
 [repeat Chorus]
@@ -43,8 +44,10 @@ media:
     C.              -.
     není, není tu.
 
-[Verse 3]  C F Dm Dm. C.  [2x]
+[Verse 3]
+    C         F         Dm         Dm.   C.
     Vítr ho   roznesl   po dalekém kraji,
+    C         F          Dm         Dm.   C.
     havrani   pro něho   po poli krákají.
 
 [repeat Chorus]
@@ -55,10 +58,12 @@ media:
     C.              -.
     není, není tu.
 
-[Verse 4]  C F Dm Dm. C.  [2x]
+[Verse 4]
+    C             F         Dm          Dm.   C.
     Kráká   starý havran,   krákat nepřestane,
+    C             F      Dm           Dm.   C.
     dokud   v Koločavě   živý chlap zůstane,
-    Dm.          C.
+    Dm           Dm.    C.
     živý chlap zůstane,
-    Dm.       C.
+    Dm        Dm.  C.
     a-a-a-a-a-a-

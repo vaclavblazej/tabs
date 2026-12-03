@@ -153,7 +153,9 @@ reference, is built by CI on every push to `main`. Python deps:
   `.rest` and duration suffixes in `.dur` (shown small and gray). Chords and
   rests with a suffix get beams above (`data-beams`, like note beams) that
   also cover the suffix: it sits in a `.gap` span, which also joins
-  neighbours within one beat (three quarter beats in 3/4 `time`).
+  neighbours within one bar (the first number of `time`; 4 if unset).
+  A plain chord lasts a whole bar; `.` = 2 beats, `;` = 3, `'` = 1,
+  `"` = ½, and the marks of one chord add up (`E'"` = 1½).
 - `beats.js` — hint bubble on song pages for chords and rests (hover with a
   mouse, tap on touch): the chord and what its duration mark means.
 - `textsize.js` — A−/A+ buttons on song pages; scales only the tab's font

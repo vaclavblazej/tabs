@@ -53,8 +53,9 @@ and fetch pages (the `source` and `media` links first). Never invent a value.
 If you find nothing reliable, say so and leave the item for the owner.
 
 - **tempo / time**: tempo databases (e.g. songbpm, tunebat, getsongbpm),
-  sheet music, other tabs. One beat = a chord without a duration mark, so
-  check the suggestion against how the tab uses duration marks. Watch for
+  sheet music, other tabs. A chord without a duration mark lasts a whole
+  bar (`.` = 2 beats, `;` = 3, `'` = 1, `"` = ½), so check the suggestion against
+  how the tab uses duration marks. Watch for
   half/double-time and for 6/8 vs. 3/4. Say when sources disagree.
 - **capo / pitch / tuning**: find the recording's key (key databases, other
   tabs, tutorials) and compare it with the key the tab's chords are written

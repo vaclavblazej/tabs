@@ -80,8 +80,9 @@ def playing_value(key, value):
     return text(value)
 
 
-BEAT_KEY = ('<p class="beat-key">Marks after a chord or rest: <b>.</b> half a beat, '
-            '<b>;</b> three quarters of a beat, <b>\'</b> a quarter beat or a single strum. '
+BEAT_KEY = ('<p class="beat-key">A chord or rest lasts a whole bar; marks after it: '
+            '<b>.</b> 2 beats, <b>;</b> 3 beats, <b>\'</b> 1 beat, <b>"</b> half a beat; '
+            'marks add up (<b>\'"</b> 1½ beats). '
             'Point at or tap a chord for its meaning.</p>')
 
 

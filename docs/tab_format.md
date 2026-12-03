@@ -52,9 +52,10 @@ Required fields: `title`, `artist`, `capo`, `pitch`, `tuning`, `time`,
 fields left out mean "not stated".
 
 `time` is the time signature (`4/4`, `3/4`, `6/8`, ...) and `tempo` the beats
-per minute of the recording; one beat is the length of a chord without a
-duration suffix (see [Duration suffixes](#duration-suffixes)). Both have no
-default: leave them out until counted from the recording.
+per minute of the recording. A chord without a duration suffix lasts a whole
+bar, as many beats as the first number of `time` (see
+[Duration suffixes](#duration-suffixes)). Both have no default: leave them
+out until counted from the recording.
 
 **Never guess a value.** The only exception are the defaults `capo: 0`,
 `pitch: 0` and `tuning: standard`: they are allowed while `status.state` is
@@ -298,23 +299,28 @@ F#m?        ← chord is present but may be wrong, needs verification
 
 ### Duration suffixes
 
-Append a duration suffix directly to a chord name or a rest (`-`) in a chord sequence. The baseline is one full beat.
+Append a duration suffix directly to a chord name or a rest (`-`) in a chord
+sequence. Without a suffix, a chord lasts a whole bar: as many beats as the
+first number of `time` (4 in `4/4`, 3 in `3/4`, 2 in `2/4`). A suffix sets a
+fixed number of beats, whatever the time signature:
 
 | Suffix | Duration |
 |---|---|
-| (none) | Full beat |
-| `.` (dot) | Half beat |
-| `;` (semicolon) | 3/4 beat |
-| `'` (apostrophe) | 1/4 beat or single strum |
+| (none) | Whole bar |
+| `.` (dot) | 2 beats |
+| `;` (semicolon) | 3 beats |
+| `'` (apostrophe) | 1 beat |
+| `"` (double quote) | Half a beat |
 
-> **INCOMPLETE:** The distinction between `'` as a strict 1/4 beat vs. a single strum (which may not map to a fixed subdivision) has not been fully settled. This may be differentiated in a future revision.
-
-Suffixes can be combined and chained:
+The marks of one chord add up: `E'"` is 1½ beats, `E'.` is 3 beats. Use the
+shortest spelling: `E;` rather than `E'.`, and in `4/4` a plain `E` rather
+than `E..`.
 
 ```
-G.G'        ← half-beat G, then quarter-beat G
-Am.C.       ← half-beat Am, half-beat C (two chords in one beat)
-Am;C'       ← three-quarter-beat Am, then quarter-beat C
+E'"         ← E for 1½ beats
+G.G'        ← G for 2 beats, then G for 1 beat
+Am.C.       ← Am for 2 beats, C for 2 beats (one bar of 4/4)
+Am;C'       ← Am for 3 beats, then C for 1 beat
 ```
 
 ---

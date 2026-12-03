@@ -1,7 +1,13 @@
 // A hint bubble for chords and rests: shown on hover with a mouse and on tap on touch screens.
 (function () {
   'use strict';
-  var MARKS = { '.': 'half a beat', ';': 'three quarters of a beat', "'": 'a quarter beat or a single strum' };
+  var HALF_BEATS = { '.': 4, ';': 6, "'": 2, '"': 1 };
+
+  function beats(halves) {
+    if (halves === 1) return 'half a beat';
+    var n = Math.floor(halves / 2) + (halves % 2 ? '½' : '');
+    return n + (halves === 2 ? ' beat' : ' beats');
+  }
   var tip = null;
   var mouse = false;
 
@@ -20,11 +26,9 @@
     if (next && next.classList.contains('gap')) next = next.firstElementChild;
     var mark = next && next.classList.contains('dur') ? next.textContent : '';
     var rest = el.classList.contains('rest');
-    if (!mark) return { shown: el.textContent, text: rest ? 'rest, no chord plays' : '' };
-    var parts = Array.from(mark, function (c) { return MARKS[c]; });
-    var same = parts.every(function (p) { return p === parts[0]; });
-    var length = same && parts.length > 1 ? parts.length + '× ' + parts[0] : parts.join(', then ');
-    return { shown: el.textContent + mark, text: (rest ? 'rest' : el.textContent) + ' for ' + length };
+    if (!mark) return { shown: el.textContent, text: rest ? 'rest for a whole bar' : 'for a whole bar' };
+    var halves = Array.from(mark).reduce(function (sum, c) { return sum + HALF_BEATS[c]; }, 0);
+    return { shown: el.textContent + mark, text: (rest ? 'rest' : el.textContent) + ' for ' + beats(halves) };
   }
 
   function hide() {
