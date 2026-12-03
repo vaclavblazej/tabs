@@ -9,6 +9,7 @@ status:
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - review the chords against the alternate YouTube version
     - "[repeat Chorus 1]: label chords \"G Em Am C Am D7 G G\" from the repeat and the chord lines copied from [Chorus 1] both apply; keep one"
     - "[repeat Chorus 2]: label chords \"G Em Am C Am D7 G G\" from the repeat and the chord lines copied from [Chorus 2] both apply; keep one"
 source:
@@ -16,6 +17,8 @@ source:
 media:
   - url: https://www.youtube.com/watch?v=ESNFWiGVnO8
     type: audio
+  - url: https://www.youtube.com/watch?v=67kNDHDD_9o
+    note: Alternate version
 ---
 
 [Intro]  G Em Am C Am D7 G G
