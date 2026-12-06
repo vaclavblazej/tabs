@@ -1,0 +1,99 @@
+---
+title: Jarošovský pivovar
+artist: Argema
+capo: 0
+pitch: 0
+tuning: standard
+time: 3/4
+tempo: 128
+status:
+  state: review
+  todo:
+    - owner review by playing through the chart with the Poprvé recording
+    - check capo, pitch, tuning, time and tempo against the recording
+    - verify chord changes against the sung syllables
+    - check the second Em in the chorus (one chart uses E) and the length of the intro and interlude
+    - check whether the recording has an extra unaccompanied chorus before the last chorus
+source:
+  - url: https://www.argema.cz/skladby/jarosovsky-pivovar
+    used: [lyrics, structure]
+    note: Official lyrics as supplied by the owner
+  - url: https://michaelamedek.com/videa/jarosovsky-pivovar/?crd-type=chords-lyrics
+    used: [chords]
+    note: G major shapes and the 3/4 meter
+  - url: https://hudba.zoznam.sk/argema/piesen/jarosovsky-pivovar/akordy/
+    used: [chords, structure]
+    note: Intro and interlude. This version also lists an extra unaccompanied chorus.
+  - url: https://spisnickou.cz/jarosovsky-pivovar
+    note: Time signature and tempo reference
+media:
+  - url: https://www.youtube.com/watch?v=rTMAs1eG5do
+    type: video
+    setting: studio
+    performer: artist
+    release: official
+notes:
+  - Basic guitar accompaniment in G major.
+---
+
+[Intro] G D C G
+
+[Verse 1]
+    G        D     C         G
+    Léta tam stál, stojí tam dál
+    G       D        C        D
+    pivovar u cesty, každý ho znal
+    G        D     C         G
+    léta tam stál, stát bude dál
+    G           D        C       G
+    ten kdo zná Jarošov, zná pivovar.
+
+[Chorus]
+    C    D     G        Em
+    Bílá pěna, láhev orosená
+    C        D         G
+    chmelový nektar já znám
+    C           D        G         Em
+    jen jsem to zkusil a jednou se napil
+    C           D     G
+    od těch dob žízeň mám.
+
+[Verse 2]
+    G      D     C         G
+    Bída a hlad, kolem šel strach
+    G         D          C        D
+    když bylo piva dost, mohl ses smát
+    G          D     C         G
+    třista let stál, stát bude dál
+    G           D       C       G
+    ten kdo zná Jarošov zná pivovar.
+
+[repeat Chorus]
+    C    D     G        Em
+    Bílá pěna, láhev orosená
+    C        D         G
+    chmelový nektar já znám
+    C           D        G         Em
+    jen jsem to zkusil a jednou se napil
+    C           D     G
+    od těch dob žízeň mám.
+
+[Interlude]
+    G D C G
+    G D C D
+    G D C G
+    G D C G
+
+[repeat Chorus]
+    C    D     G        Em
+    Bílá pěna, láhev orosená
+    C        D         G
+    chmelový nektar já znám
+    C           D        G         Em
+    jen jsem to zkusil a jednou se napil
+    C           D     G
+    od těch dob žízeň mám.
+
+[Ending]  (slow down)
+    C      D       G
+    Jarošovský pivovar.

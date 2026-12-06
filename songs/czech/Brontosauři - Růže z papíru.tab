@@ -1,0 +1,97 @@
+---
+title: Růže z papíru
+artist: Brontosauři
+capo: 0
+pitch: 0
+tuning: standard
+time: 4/4
+tempo: 187
+status:
+  state: incomplete
+  todo:
+    - owner review by playing through the chart with the Na kameni kámen recording
+    - check capo, pitch, tuning, time and tempo against the recording (the slower pulse is about 94 BPM)
+    - verify chord changes against the sung syllables
+    - check the interludes and the lead-in to the last chorus
+    - check the lyric variants against the recording
+source:
+  - url: https://textypisni.youradio.cz/brontosauri/na-kameni-kamen/ruze-z-papiru
+    used: [lyrics, structure]
+    note: Album lyrics as supplied by the owner
+  - url: https://www.supermusic.cz/piesen.php?idpiesne=1235
+    used: [chords]
+    note: D minor shapes for the verse and chorus
+  - url: https://guitartuna.com/chords/ruze-z-papiru-brontosauri-easy-guitar-chords-67ee56a2715970f5fb30d682
+    used: [chords, structure]
+    note: The capo 5 arrangement helps place the interludes and the last chorus
+  - url: https://songbpm.com/%40brontosauri/ruze-z-papiru
+    note: Meter and tempo reference
+media:
+  - url: https://www.youtube.com/watch?v=r8aGWmHpXyU
+    type: audio
+    setting: studio
+    performer: artist
+    release: official
+notes:
+  - Basic guitar accompaniment in D minor.
+---
+
+[Intro] Dm
+
+[Verse 1]
+             Dm                         E7           Gm
+    Do tvých oči jsem se zbláznil a teď nemám, nemám klid,
+    Am                       Dm
+    Hlava třeští, asi tě mám rád,
+                                E7         Gm
+    stále někdo řiká: vzbuď se, věčné trhá nit,
+    Am                          Dm
+    studenou sprchu měl bych si dát.
+
+[Chorus]
+    D7                      Gm
+    Na pouti jsem vystřelil růži z papírů,
+    C7                        F           A7
+    Dala sis ji do vlasů, kde hladívám tě já,
+    Dm                            Gm
+    v tomhle smutným světě jsi má naděj na víru,
+    Am                        Dm
+    že nebe modrý ještě smysl má.
+
+[Interlude 1] Dm
+
+[Verse 2]
+    Dm                     E7               Gm
+    Přines' jsem ti kytku, co koukáš, to se má,
+    Am                         Dm
+    Tak jsem asi jinej, teď to víš,
+                          E7                    Gm
+    možná trochu zvláštní v dnešní době, no tak ať,
+    Am                       Dm
+    třeba z ní mou lásku vytušíš.
+
+[repeat Chorus]
+    D7                      Gm
+    Na pouti jsem vystřelil růži z papírů,
+    C7                        F           A7
+    Dala sis ji do vlasů, kde hladívám tě já,
+    Dm                            Gm
+    v tomhle smutným světě jsi má naděj na víru,
+    Am                        Dm
+    že nebe modrý ještě smysl má.
+
+[Interlude 2] E7 Gm Am Dm  [2x]
+
+[Chorus Lead-in] D?
+
+[repeat Chorus]
+    D7                      Gm
+    Na pouti jsem vystřelil růži z papírů,
+    C7                        F           A7
+    Dala sis ji do vlasů, kde hladívám tě já,
+    Dm                            Gm
+    v tomhle smutným světě jsi má naděj na víru,
+    Am                        Dm
+    že nebe modrý ještě smysl má.
+
+[Outro] Dm

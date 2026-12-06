@@ -7,8 +7,8 @@
   print and offline use, song lists with search, a settings menu, and
   `review.html` with every song's todos and warnings.
   Details of each feature are in `AGENTS.md`.
-- 186 tabs, all parse and use YAML headers; 1 is `complete`, 177
-  `review`, 8 `incomplete`, so capo/pitch/tuning are mostly defaults.
+- 191 tabs, all parse and use YAML headers; 1 is `complete`, 181
+  `review`, 9 `incomplete`, so capo/pitch/tuning are mostly defaults.
 - Missing header data: `time` in 183 tabs, `tempo` in 184, `source` in 31,
   `artist` in 4 Czech folk-like tabs (owner to decide: real artist or
   `traditional`).

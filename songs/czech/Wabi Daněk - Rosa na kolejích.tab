@@ -1,0 +1,90 @@
+---
+title: Rosa na kolejích
+artist: Wabi Daněk
+capo: 0
+pitch: 0
+tuning: standard
+time: 4/4
+tempo: 68
+status:
+  state: review
+  todo:
+    - owner review by playing through the chart with the Rosa na kolejích album recording
+    - check capo, pitch, tuning, time and tempo against the recording
+    - verify chord changes against the sung syllables
+    - check when the sixth chords move up and down and verify the diminished chord in each verse
+source:
+  - url: https://michaelamedek.com/videa/rosa-na-kolejich/?crd-type=lyrics
+    used: [lyrics, structure]
+    note: Lyrics from the C major sheet as supplied by the owner
+  - url: https://www.pisnicky.cz/songs/detail/rosa-na-kolejich
+    used: [chords]
+    note: C major shapes with the chromatic sixth chords
+  - url: https://akordy.kytary.cz/song/rosa-na-kolejich
+    used: [chords, structure]
+    note: Intro and final tag
+  - url: https://spisnickou.cz/rosa-na-kolejich
+    note: Time signature and tempo reference
+media:
+  - url: https://www.youtube.com/watch?v=L155CmLgMNo
+    type: audio
+    setting: studio
+    performer: artist
+    release: official
+notes:
+  - Basic guitar accompaniment in C major.
+---
+
+[Intro] C F6 F#6 G6 F#6 F6 C
+
+[Verse 1]
+    C              F6        F#6 G6             C
+    Tak jako jazyk stále na- rá- ží na vylomený zub.
+                    F6        F#6  G6                C
+    Tak se vracím k svýmu ná- dra- ží, abych šel zas dál.
+               F        G        Am           Cdim7
+    Přede mnou stíny se plouží a nad krajinou krouží
+             F6   F#6 G6        C
+    podivnej pták,    pták nebo mrak.
+
+[Chorus]
+                F6         G6           C
+    Tak do toho šlápni, ať vidíš kousek světa.
+                  F6    G6          C
+    Vzít do dlaně dálku zase jednou zkus.
+               F6    G6           C
+    Telegrafní dráty hrajou ti už léta
+                 F6    F#6 G6    F#6  F6 C
+    to nekonečně dlou- hý  mono- tón- ní blues.
+    C
+    Je ráno, je ráno.
+           F6   F#6 G6      F#6 F6  C
+    Nohama stí- ráš rosu na ko- le- jích.
+
+[Verse 2]
+    C           F6        F#6   G6             C
+    Pajda dobře hlídá po- cest- ný, co se nocí toulaj.
+                F6      F#6   G6                C
+    Co si radši počkaj, až se stmí a pak šlapou dál.
+                F      G      Am          Cdim7
+    Po kolejích táhnou bosí a na špagátku nosí
+               F6  F#6 G6     C
+    celej svůj dům -   deku a rum.
+
+[repeat Chorus]
+                F6         G6           C
+    Tak do toho šlápni, ať vidíš kousek světa.
+                  F6    G6          C
+    Vzít do dlaně dálku zase jednou zkus.
+               F6    G6           C
+    Telegrafní dráty hrajou ti už léta
+                 F6    F#6 G6    F#6  F6 C
+    to nekonečně dlou- hý  mono- tón- ní blues.
+    C
+    Je ráno, je ráno.
+           F6   F#6 G6      F#6 F6  C
+    Nohama stí- ráš rosu na ko- le- jích.
+
+[Ending]
+           F6   F#6 G6      F#6 F6  C
+    Nohama stí- ráš rosu na ko- le- jích.

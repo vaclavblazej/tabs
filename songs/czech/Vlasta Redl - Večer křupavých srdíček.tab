@@ -1,0 +1,99 @@
+---
+title: Večer křupavých srdíček
+artist: Vlasta Redl
+capo: 0
+pitch: 0
+tuning: standard
+time: 4/4
+tempo: 70
+status:
+  state: review
+  todo:
+    - owner review by playing through the chart with the Staré pecky recording
+    - check capo, pitch, tuning, time and tempo against the recording
+    - verify chord changes against the sung syllables
+    - check the simplified verse voicings and the outro bass notes
+    - check the first word of verse 3 against the recording (the artist's lyrics page differs from the chord chart)
+source:
+  - url: https://www.redl.cz/desky/vlasta-redl-stare-pecky/text/vecer-krupavych-srdicek
+    used: [lyrics, structure]
+    note: Official Staré pecky lyrics as supplied by the owner
+  - url: https://kytaristka.cz/zpevnik/vlasta-redl/vecer-krupavych-srdicek
+    used: [chords]
+    note: Simplified chord shapes in D and G and the 4/4 meter
+  - url: https://akordy.kytary.cz/song/vecer-krupavych-srdicek
+    used: [chords, structure]
+    note: Extra voicings and outro
+  - url: https://www.xgmidi.cz/midi-mp3-a-karaoke-skladby/vlasta-redl/vecer-krupavych-srdicek
+    note: 70 BPM for the backing track based on the original recording
+media:
+  - url: https://www.youtube.com/watch?v=_D1Nb9AC_g4
+    type: audio
+    setting: studio
+    performer: artist
+    release: official
+notes:
+  - Basic guitar accompaniment with verses in D and choruses in G.
+---
+
+[Verse 1]
+    D                       Dmaj7      B7
+    Když jsi tehdy přinesla na talířku křupky
+    Em                        Gm        Asus4 A
+    Musel jsem se zasmát tomu co má být dál
+    D                    Dmaj7       B7
+    Ta křupavá srdíčka a zapálená svíčka
+       Em                                  Asus4 A      D
+    Mi prozradily že zas nejde o víc než o zaběhaný rituál
+
+[Chorus]
+              G             Cmaj7          D
+    Tak to má být a sklenku vína na dobrou noc
+               G             Cmaj7       D
+    K tomu pár vět o tom jak vzácný jsem host
+              G            Cmaj7               Cm
+    Tak to má být když tma nad městem převezme moc
+              Bm   Em  Am7 D       G
+    A chce se žít, žít víc než jen dost
+
+[Verse 2]
+    D                     Dmaj7       B7
+    Posbíral jsem sirky a pytlík na tabák
+    Em                         Gm          Asus4 A
+    Dopil jsem a vstal že bude líp to dnes vzdát
+              D                               Dmaj7     B7
+    A ty's mi sáhla dlaní na čelo v tu chvíli moc ti to slušelo
+            Em                             Asus4  A D
+    A navíc venku trochu pršelo a tak jsem zůstal a rád
+
+[Chorus 2]
+                G            Cmaj7         D
+    To se přece nedělá chtít víc než dá se dát
+            G              Cmaj7          D
+    To není fér hrát podle vlastních pravidel
+            G         Cmaj7           Cm
+    To není fér chtít jít když je čas spát
+              Bm     Em    Am7 D      G
+    A chce se létat, létat i   bez křídel
+
+[Verse 3]
+    D                                   Dmaj7              B7
+    Tak jsem si skládal na stůl srdíčka až mi z nich vyšla osmička
+    Em                             Gm         Asus4 A
+    Hle - nekonečno ze dvou malých vypečených nul
+             D                             Dmaj7      B7
+    A ty jsi bez váhání sáhla jen a špičku dovnitř otočila ven
+              Em                             Asus4  A      D
+    A vzniklo srdce z malých srdíček a já ho rychle propíchnul
+
+[repeat Chorus]
+              G             Cmaj7          D
+    Tak to má být a sklenku vína na dobrou noc
+               G             Cmaj7       D
+    K tomu pár vět o tom jak vzácný jsem host
+              G            Cmaj7               Cm
+    Tak to má být když tma nad městem převezme moc
+              Bm   Em  Am7 D       G
+    A chce se žít, žít víc než jen dost
+
+[Outro] G Em7 Cadd9 Cm/A G
