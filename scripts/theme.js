@@ -3,7 +3,7 @@
   'use strict';
   var STORE = 'theme';
   var MODES = ['auto', 'light', 'dark'];
-  var LABELS = { auto: 'Auto', light: 'Light', dark: 'Dark' };
+  var TITLES = { auto: 'Auto: follow the system', light: 'Light', dark: 'Dark' };
   var root = document.documentElement;
 
   function load() {
@@ -90,10 +90,10 @@
       if (e.key === 'Escape') {
         close();
         button.focus();
-      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      } else if (['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].indexOf(e.key) >= 0) {
         var all = items();
         var i = all.indexOf(document.activeElement);
-        var step = e.key === 'ArrowDown' ? 1 : all.length - 1;
+        var step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : all.length - 1;
         all[(i + step) % all.length].focus();
         e.preventDefault();
       }
@@ -107,8 +107,8 @@
     return list;
   }
 
-  // A titled section of the settings menu holding node; also used by offline.js.
-  window.settingItem = function (title, node) {
+  // A titled section of the settings menu holding the nodes; also used by offline.js.
+  window.settingItem = function (title) {
     var into = settings();
     if (!into) return;
     var group = document.createElement('div');
@@ -118,19 +118,22 @@
     heading.className = 'menu-heading';
     heading.setAttribute('aria-hidden', 'true');
     heading.textContent = title;
-    group.append(heading, node);
+    group.append.apply(group, [heading].concat(Array.prototype.slice.call(arguments, 1)));
     into.append(group);
   };
 
-  // A group of choices in the settings menu; also used by notation.js.
-  // o: title, choices [{value, html, title}], value, pick(value)
-  window.settingGroup = function (o) {
-    var choices = document.createDocumentFragment();
+  // Buttons for one choice; o: choices [{value, html, title}], value, pick(value), row (side by side).
+  window.settingChoices = function (o) {
+    var choices = document.createElement('div');
+    if (o.row) choices.className = 'menu-row';
     var buttons = o.choices.map(function (c) {
       var item = document.createElement('button');
       item.type = 'button';
       item.innerHTML = c.html;
-      if (c.title) item.title = c.title;
+      if (c.title) {
+        item.title = c.title;
+        if (o.row) item.setAttribute('aria-label', c.title);
+      }
       item.addEventListener('click', function () {
         o.pick(c.value);
         show(c.value);
@@ -144,15 +147,21 @@
       });
     }
     show(o.value);
-    window.settingItem(o.title, choices);
+    return choices;
+  };
+
+  // A titled section with one choice; o as for settingChoices plus title.
+  window.settingGroup = function (o) {
+    window.settingItem(o.title, window.settingChoices(o));
   };
 
   document.addEventListener('DOMContentLoaded', function () {
     window.settingGroup({
       title: 'Theme',
       value: mode,
+      row: true,
       choices: MODES.map(function (m) {
-        return { value: m, html: ICONS[m] + '<span>' + LABELS[m] + '</span>', title: m === 'auto' ? 'Follow the system' : '' };
+        return { value: m, html: ICONS[m], title: TITLES[m] };
       }),
       pick: function (m) {
         mode = m;

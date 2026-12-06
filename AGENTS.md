@@ -114,13 +114,16 @@ reference, is built by CI on every push to `main`. Python deps:
   nav, and a `.tools` box that the scripts fill with their buttons).
   `style.css` ends with the print rules.
 - `theme.js` — the gear Settings menu in the top bar on every page
-  (`settingGroup()`/`settingItem()` add sections to it) with the theme
-  section (Auto/Light/Dark); loaded without `defer` so the saved choice
-  (`data-theme` on `<html>`) applies before the first paint.
-- `notation.js` — Chord names section of the Settings menu:
-  Auto/English/German. German shows `B` as `H` and `Bb` as `B` (minor stays
-  `m`); Auto picks German when the browser's first language is Czech,
-  Slovak or German. `transpose.js` renders it; the files stay in English.
+  (`settingItem()`, `settingChoices()`, `settingGroup()` add sections to
+  it) with the theme section (Auto/Light/Dark, icons in a row); loaded
+  without `defer` so the saved choice (`data-theme` on `<html>`) applies
+  before the first paint.
+- `notation.js` — Chords section of the Settings menu, loaded without
+  `defer` like `theme.js`. Chord names Auto/English/German: German shows
+  `B` as `H` and `Bb` as `B` (minor stays `m`); Auto picks German when the
+  browser's first language is Czech, Slovak or German. `transpose.js`
+  renders it; the files stay in English. A Beat bars toggle hides the
+  beams above chords (`data-bars="hide"` on `<html>`).
 - `stage.js` — stage button (play icon; stop icon while on) on song pages
   (in the top bar; in the control bar while on): hides everything except
   the tab and the controls and keeps the screen on (Wake Lock API, where the browser has it); loaded

@@ -61,6 +61,8 @@ h2 { margin: 1.75rem 0 0; padding-bottom: .15rem; border-bottom: 1px solid var(-
 .tools .menu-list button { display: flex; align-items: center; gap: .5rem; min-height: 2.5rem; border-color: transparent; background: none; font-weight: 400; text-align: left; white-space: nowrap; }
 .tools .menu-list button[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
 .menu-list [role="group"] + [role="group"] { margin-top: .25rem; padding-top: .25rem; border-top: 1px solid var(--border); }
+.menu-row { display: flex; gap: .125rem; }
+.tools .menu-row button { flex: 1; justify-content: center; }
 .menu-heading { margin: 0; padding: .25rem .6rem 0; font-size: .8rem; font-weight: 700; color: var(--muted); }
 .offline { display: inline-flex; align-items: center; gap: .35rem; }
 .offline[data-state="saved"] { color: var(--ok-fg); }
@@ -85,7 +87,9 @@ pre { overflow-x: auto; font-size: .875rem; }
 code { font-size: .875em; }
 pre code { font-size: inherit; }
 /* tabs never wrap: shrink the font until the longest line (--cols) fits, then scroll inside */
-pre.tab { --tab-size: .875rem; margin: .25rem 0 0; line-height: 1.15; font-size: calc(var(--tab-size) * var(--text-size, 1)); }
+/* overflow-y: Firefox puts the bold labels' line boxes a fraction of a pixel lower, which made the tab
+   a vertical scroller that caught the page's wheel scrolling */
+pre.tab { --tab-size: .875rem; overflow-y: hidden; margin: .25rem 0 0; line-height: 1.15; font-size: calc(var(--tab-size) * var(--text-size, 1)); }
 @supports (width: 1cqi) {
   pre.tab { font-size: calc(clamp(.6875rem, 100cqi / (var(--cols) + 1) / .61, var(--tab-size)) * var(--text-size, 1)); }
 }
@@ -103,6 +107,7 @@ pre .chord, pre .rest, pre .dur { cursor: help; }
 [data-beams] { --beam: 1px; --beam-gap: max(1.5px, .1em); --beam-drop: -.02em; position: relative; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 [data-beams]::before { content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - var(--beam-drop)); height: var(--beam); background: currentColor; }
 .gap[data-beams] { color: var(--chord); }
+[data-bars="hide"] [data-beams]::before { content: none; }
 .bs::before { left: .1em; }
 .be::before { right: .1em; }
 [data-beams="2"]::before { height: calc(2 * var(--beam) + var(--beam-gap)); background: linear-gradient(currentColor, currentColor) top / 100% var(--beam) no-repeat, linear-gradient(currentColor, currentColor) bottom / 100% var(--beam) no-repeat; }
