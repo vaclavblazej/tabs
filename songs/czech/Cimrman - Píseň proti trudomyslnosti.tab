@@ -5,37 +5,36 @@ capo: 0
 pitch: 0
 tuning: standard
 status:
-  state: review
-  todo:
-    - check capo, pitch and tuning against the recording (defaults)
-    - review the whole tab against the recording
+  state: complete
 source:
   - url: https://tabs.ultimate-guitar.com/tab/3262286
 media:
-  - url: https://youtu.be/Xte4FqM2zcc?t=34
+  - url: https://www.youtube.com/watch?v=Xte4FqM2zcc&t=34s
     type: video
 notes:
   - plays only top 4 strings except E7
 ---
 
+[Intro]  D
+
 [Verse]
-    D                                                   A7
+    D             D                 D                   A7
     Polární noc   má zvláštní moc   každého přepadne smutek
-                                                     D
+    A7             A7                      A7        D
     Němec i Brit   křesťan i Žid  každý by nejradši utek
             G            D           E7            A7
     ba i ti šikovní Žaponci   se silami jsou na konci
-                D           G          D       A7         D
+                D           G          D.      A7.        D
     jen jeden z národů neskoná   hrůzy severu slavně překoná
 
 [Chorus]
-    D                                          A7
+    D                              D.          A7.
     Tam kde hy-   tam kde hy-  tam kde hynou vlci
-                                               D
+    A7                             A7.         D.
     tam kde hy-   tam kde hy-  tam kde hynou vlci
-                                               G'
+    D                              D.          G.
     tam kde hy-   tam kde hy-  tam kde hynou sobi
-    A7              D    A7              D'G'D'
+    A7              D    A7              D'G'D'-'
     Čech se přizpůsobí   Čech se přizpůsobí
 
 

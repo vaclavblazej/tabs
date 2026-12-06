@@ -33,7 +33,7 @@ COUNT_IN_LABEL = re.compile(r'(?<!\w)(\d+\s*[xX×]|[xX×]\s*\d+)(?!\w)')
 COUNT_IN_PARENS = re.compile(r'\(\s*(\d+\s*[xX×]|[xX×]\s*\d+)\s*\)')
 # a chord name: root, quality, optional bass ("C#m7", "Am(maj7)", "D6/9", "F#/C#")
 CHORD_NAME = r"[A-G][#b]?(?:maj|min|dim|aug|sus|add|-dim|[mM]|[#b]?\d+)*(?:\((?:maj|add|sus|[#b]|\d)+\))?(?:/(?:[A-G][#b]?|\d+))?"
-CHORD_ITEM = re.compile(rf"(?P<chord>{CHORD_NAME})(?![\w#])|[.;'\"*?+]|(?<!\S)(?:\|+|-+[.;'\"]*)(?!\S)|\s+")
+CHORD_ITEM = re.compile(rf"(?P<chord>{CHORD_NAME})(?![\w#])|[.;'\"*?+]|(?<!\S)\|+(?!\S)|(?<![^\s.;'\"])-+[.;'\"]*(?!\S)|\s+")
 GROUPS = {'(': ')', '[': ']', '{': '}'}
 TAB_LINE = re.compile(r'\|-|-\||^\s*\S?\s?\|\S')
 FINGERSTYLE = '[Fingerstyle]'
@@ -66,7 +66,7 @@ def chord_spans(text):
 
 SUFFIX = re.compile(r"[.;'\"]+")
 HALF_BEATS = {'.': 4, ';': 6, "'": 2, '"': 1}
-REST = re.compile(r"(?<!\S)-+(?=[.;'\"]*(?!\S))")
+REST = re.compile(r"(?<![^\s.;'\"])-+(?=[.;'\"]*(?!\S))")
 
 class Item:
     """A chord or rest of a chord line with its duration suffix, if any."""
