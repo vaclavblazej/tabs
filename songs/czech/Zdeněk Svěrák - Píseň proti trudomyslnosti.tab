@@ -4,6 +4,8 @@ artist: Zdeněk Svěrák
 capo: 0
 pitch: 0
 tuning: standard
+time: 4/4
+tempo: 125
 status:
   state: complete
 source:
