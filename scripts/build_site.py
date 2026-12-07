@@ -33,7 +33,7 @@ SCRIPTS = ROOT / 'scripts'
 SONG_SCRIPTS = ('transpose.js', 'textsize.js', 'beats.js')
 LIST_SCRIPTS = ('search.js',)
 REVIEW_SCRIPTS = ('review.js',)
-ASSETS = ('style.css', 'theme.js', 'notation.js', 'stage.js', 'keys.js', 'offline.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg')
+ASSETS = ('style.css', 'theme.js', 'notation.js', 'stage.js', 'keys.js', 'offline.js', 'suggest.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg')
 SITE_URL = 'https://vaclavblazej.github.io/tabs/'
 MARKER = '.build_site'
 
@@ -76,6 +76,7 @@ def page(title, body, depth, scripts=(), *, song=False, wide=False, description=
 <script src="{up}notation.js"></script>
 <script src="{up}keys.js" defer></script>
 <script src="{up}offline.js" defer></script>
+<script src="{up}suggest.js" defer></script>
 {stage_tag}{script_tag}</head>
 <body{body_attr}>
 <header class="bar">
@@ -116,7 +117,7 @@ def fit_tabs(fragment):
         content = m.group(1)
         lines = unescape(re.sub(r'<[^>]*>', '', content)).splitlines()
         width = max(map(len, lines), default=0)
-        sections = content.count('<span class="tab-section">')
+        sections = content.count('<span class="tab-section"')
         columns = max(1, min(sections, ceil(len(lines) / 24)))
         return (f'<pre class="tab" tabindex="0" role="region" aria-label="Tab" '
                 f'style="--cols:{width};--columns:{columns}">{content}</pre>')
@@ -207,7 +208,8 @@ def build_songs(out):
                 fragment = result.stdout.decode('utf-8')
             else:
                 fragment = f'<p>Could not convert this tab; showing it raw.</p>\n<pre>\n{escape(text)}</pre>'
-            body = f'''<main>
+            rel = path.resolve().relative_to(ROOT).as_posix()
+            body = f'''<main data-source="{escape(rel)}">
 <h1>{escape(stem)}</h1>
 {same_as(path, pages)}<div class="song-toolbar">
 {header}

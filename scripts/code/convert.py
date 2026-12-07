@@ -219,7 +219,7 @@ def song_to_html(song):
         return print_parse_error(song)
     parts = ['<pre>']
     for section, rows in groupby(body_lines(song), key=lambda row: row[0]):
-        parts.append('<span class="tab-section">')
+        parts.append(f'<span class="tab-section" data-line="{section.line_no}">')
         rows = list(rows)
         staff = [no != section.line_no and bool(TAB_LINE.search(text)) for _, no, text, _ in rows]
         for i, (_, no, text, transposable) in enumerate(rows):

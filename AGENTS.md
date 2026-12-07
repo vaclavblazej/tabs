@@ -161,6 +161,14 @@ reference, is built by CI on every push to `main`. Python deps:
   `"` = ½, and the marks of one chord add up (`E'"` = 1½).
 - `beats.js` — hint bubble on song pages for chords and rests (hover with a
   mouse, tap on touch): the chord and what its duration mark means.
+- `suggest.js` — "Suggest a change" on every page: selecting text shows a
+  button that opens a dialog to edit it, then a prefilled GitHub issue or
+  email (to the owner) with it. In a tab it quotes the whole selected lines
+  of the `.tab` file, with line numbers (`data-line` on each
+  `.tab-section` from `convert.py`, the file path in `data-source` on
+  `<main>`), as written before `transpose.js` changes the chords, so it
+  must load before that script. Song pages also have the button among the
+  source links, for a suggestion without a selection.
 - `textsize.js` — A−/A+ buttons on song pages; scales only the tab's font
   size, kept in the browser.
 - `review.js` — sorting and filters on `review.html`.
