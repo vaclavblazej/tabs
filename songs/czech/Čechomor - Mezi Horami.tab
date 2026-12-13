@@ -1,56 +1,58 @@
 ---
 title: Mezi Horami
 artist: Čechomor
-capo: 0
+capo: 3
 pitch: 0
 tuning: standard
+time: 4/4
+tempo: 125
 status:
-  state: review
-  todo:
-    - check capo, pitch and tuning against the recording (defaults)
-    - review the whole tab against the recording
-    - chords in [Verse 2], [Verse 3], [Verse 4] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
+  state: complete
 source:
+  - url: https://www.youtube.com/watch?v=gOv_-tcyr04
+media:
   - url: https://www.youtube.com/watch?v=I5POe8gT6XI
-notes:
-  - "Original cca: ~ Gm A# F Gm Gm D Gm"
+    type: audio
+    release: official
 ---
 
-[Violin solo]
+[Intro]  Em Em Em Em
+[Violin solo]  Em Em Bm7 Em  [2x]
 
 [Verse 1]
-       Am            Am
+       Em            Em
     [: Mezi horami   lipka zelená :]
-
-       C.            G'       Am'
-    [: Zabili Janka   Janička, Janka
-      Am'    Em'  Am.
-       miesto jeleňa :]
+       G.            D'       Em'    Em'    Bm7' Em.(-)
+    [: Zabili Janka  Janička, Janka  miesto jele-ňa :]
 
 [Verse 2]
+       Em              Em
     [: Keď ho zabili   zamordovali :]
-
-       C.     G'      Am'
-    [: Na jeho hrobě   na jeho hrobě
-      Am'  Em'    Am.
-       Kříž postavili :]
+       G.              D'      Em'    Em'     Bm7'   Em.(-)
+    [: Na jeho hrobě   na jeho hrobě  kříž postavili :]
 
 [Verse 3]
+       Em                 Em
     [: Ej, křížu, křížu   ukřižovaný :]
+       G.              D'       Em'    Em'   Bm7' Em.
+    [: Zde leží Janík  Janíček, Janík  zamor-dova-ný :]
 
-       C.      G'      Am'
-    [: Zde leží Janík   Janíček, Janík
-      Am'         Em' Am.
-       Zamordovaný :]
-
-[Violin solo]
+[Violin solo]  Em Em Bm7 Em  [4x]
 
 [Verse 4]
+       Em              Em
     [: Tu šla Anička   plakat Janička :]
+       G.                   D'        Em'    Em'   Bm7' Em.
+    [: Hned na hrob padla   A viac nevstala  dobrá Anič-ka :]
 
-       C.     G'   Am'
-    [: Hned na hrob padla   A viac nevstala
-      Am'   Em'  Am.
-       Dobrá Anička :]
+[Ending]  Em Em Bm7 Em  [2x]
+[Violin solo]  Em Em Bm7 Em  [4x]
 
-[Violin solo] Am Am G Am
+[Fingerstyle]
+    Em     Bm7
+e|---0------0---|
+B|----0------3--|
+G|--4------2----|
+D|-2------4-----|
+A|--------------|
+E|--------------|
