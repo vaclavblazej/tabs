@@ -10,7 +10,7 @@
   Details of each feature are in `AGENTS.md`.
 - 191 tabs, all parse and use YAML headers; 5 are `complete`, 178
   `review`, 8 `incomplete`, so capo/pitch/tuning are mostly defaults.
-- Missing header data: `time` in 180 tabs, `tempo` in 181, `source` in 31,
+- Missing header data: `time` in 179 tabs, `tempo` in 180, `source` in 31,
   `artist` in 4 Czech folk-like tabs (owner to decide: real artist or
   `traditional`).
 - Format warnings: 204 sections in 73 songs have lyrics without chords;

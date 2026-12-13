@@ -4,6 +4,8 @@ artist: Čechomor
 capo: 0
 pitch: 0
 tuning: standard
+time: 4/4
+tempo: 180
 status:
   state: review
   todo:
@@ -13,6 +15,10 @@ status:
 source:
   - url: https://pisnicky-akordy.cz/cechomor/vcelin
 media:
+  - url: https://www.youtube.com/watch?v=f-z6yyJ94tU
+    setting: studio
+    performer: artist
+    release: official
   - url: https://www.youtube.com/watch?v=0jloQtMSWaI
     type: video
     setting: live
