@@ -4,102 +4,111 @@ artist: Čechomor
 capo: 0
 pitch: 0
 tuning: standard
+time: 3/4
+tempo: 120
 status:
-  state: review
-  todo:
-    - check capo, pitch and tuning against the recording (defaults)
-    - review the whole tab against the recording
-    - chords in [Verse 2 - male], [Verse 3 - female], [Verse 4 - male], [Verse 5 - female], [Verse 6 - male], [Verse 7 - female], [Verse 8 - male], [Verse 9 - female], [Verse 10 - male] copied automatically from [Verse 1 - female] (same number of lines, placed by word position); check them against the recording
-    - add chords above the lyrics of [both] (no chords written there; put "-" on the chord line where no chords play)
-    - the ";" (three-quarter beat) marks in the verses are wrong; rewrite the rhythm from the recording (e.g. a double Am before the G in [Verse 1 - female])
+  state: complete
 source:
+  - url: https://www.youtube.com/watch?v=yxIXh0odCpA
+    note: 2025 source, chords placement, rhythm and text from this recording
   - url: https://pisnicky-akordy.cz/cechomor/promeny
+    used: [inspiration]
+media:
+  - url: https://www.youtube.com/watch?v=noOL_Iq1Dnc
+  - url: https://www.youtube.com/watch?v=N6fIyco-9H4
+    note: radio version; skips verses 5, 6, 8 and 9; shortens the end solo to [4x]
 ---
 
+[Intro]  Am Am Am Am  [2x]
+
 [Verse 1 - female]
-    Am                 G;        C;
-    Darmo sa ty trápíš můj milý synečku
-    C               E;          Am;
-    nenosím ja tebe nenosím v srdéčku
-    Am.     G' C' G.  C; Dm;       E;  Am;
-    A já tvoja ne bu  du ani jednu hodinu
+    Am           Am      G          C
+    Darmo sa ty  trápíš  můj milý synečku
+    C          C      E           Am
+    nenosím ja tebe   nenosím v srdéčku
+    Am.      G' C' G.  C    Dm        E    Am   +Am
+    Přece tvoja ne-bu--du   ani jednu hodi-nu
 
 [Verse 2 - male]
-    Am                   G;           C;
-    Copak sobě myslíš má milá panenko
-    C           E;        Am;
-    vždyť ty si to moje rozmilé srdénko
-    Am.     G' C'   G. C;   Dm;   E; Am;
-    A ty musíš býti má lebo mi tě Pán Bůh dá
+    Am            Am   G         C
+    Copak sobě myslíš  má milá panenko
+    C                C    E         Am
+    vždyť ty si to moje   rozmilé srdénko
+    Am.     G' C' G. C    Dm          E       Am   +Am
+    A ty musíš bý-ti má   lebo mi tě  Pán Bůh dá
 
 [Verse 3 - female]
-    Am             G;             C;
-    A já sa udělám malú veverečkú
-    C              E;      Am;
-    a uskočím tobě z dubu na jedličku
-    Am.             G' C'  G.    C;     Dm; E; Am;
-    Přece tvoja nebudu ani jednu hodinu
+    Am       Am     G        C
+    A já sa udělám  malú veveričku
+    C         C        E           Am
+    a uskočím tobě   z dubu na jed-ličku
+    Am.      G' C' G.  C    Dm        E    Am   +Am
+    Přece tvoja ne-bu--du   ani jednu hodi-nu
 
 [Verse 4 - male]
-    Am               G;             C;
-    A já chovám doma takú sekérečku
-    C              E;        Am;
-    ona mi podetne dúbek i jedličku
-    Am.     G' C'   G. C;   Dm;   E; Am;
-    A ty musíš býti má lebo mi tě Pán Bůh dá
+    Am          Am     G         C
+    A já chovám doma   takú seké-rečku
+    C        C      E            Am
+    ona mi podetne  dú-bek i jed-ličku
+    Am.     G' C' G. C    Dm          E       Am   +Am
+    A ty musíš bý-ti má   lebo mi tě  Pán Bůh dá
 
 [Verse 5 - female]
-    Am             G;       C;
-    A já sa udělám tú malú rybičkú
-    C       E;           Am;
-    a já ti uplynu preč po Dunajíčku
-    Am.             G' C'  G.    C;     Dm; E; Am;
-    Přece tvoja nebudu ani jednu hodinu
+    Am       Am     G         C
+    A já sa udělám  tú malú rybičkú
+    C        C       E           Am
+    a já ti uplynu   preč po Dunajíčku
+    Am.      G' C' G.  C    Dm        E   [Am skipped]
+    Přece tvoja ne-bu--du   ani jednu hodi-nu
 
 [Verse 6 - male]
-    Am               G;            C;
-    A já chovám doma takovú udičku
-    C        E;               Am;
-    co na ni ulovím kdejakú rybičku
-    Am.     G' C'    G. C;   Dm;   E; Am;
-    A ty přece budeš má lebo mi tě Pán Bůh dá
+    Am          Am     G       C
+    A já chovám doma   takovú udičku
+    C           C     E         Am
+    co na ni ulovím   kdejakú rybičku
+    Am.      G' C' G.  C    Dm         E      [Am skipped]
+    A ty pře-ce bu-deš má   lebo mi tě Pán Bůh dá
 
-[Solo] Am Am F C F C G G  [2x]
+[Solo]
+    Am Am F C  F C G G
+    Am Am F C  F C G G  Am Am
 
 [Verse 7 - female]
-    Am             G;         C;
-    A já sa udělám tú velikú vranú
-    C       E;          Am;
-    a já ti uletím na uherskú stranu
-    Am.             G' C'  G.    C;     Dm; E; Am;
-    Přece tvoja nebudu ani jednu hodinu
+    Am       Am     G         C
+    A já sa udělám  tú velikú vranú
+    C        C      E          Am
+    a já ti uletím  na uherskú stranu
+    Am.      G' C' G.  C    Dm        E   [Am skipped]
+    Přece tvoja ne-bu--du   ani jednu hodi-nu
 
 [Verse 8 - male]
-    Am               G;              C;
-    A já chovám doma starodávnú kušu
-    C               E;              Am;
-    co ona vystřelí všeckým vranám dušu
-    Am.     G' C'   G. C;   Dm;   E; Am;
-    A ty musíš býti má lebo mi tě Pán Bůh dá
+    Am          Am     G          C
+    A já chovám doma   starodávnú kušu
+    C         C       E              Am
+    co ona vystřelí   všeckým vranám dušu
+    Am.     G' C' G. C    Dm          E      [Am skipped]
+    A ty musíš bý-ti má   lebo mi tě  Pán Bůh dá
 
 [Verse 9 - female]
-    Am             G;            C;
-    A já sa udělám hvězdičkú na nebi
-    C         E;             Am;
-    a já budu lidem svítiti na zemi
-    Am.             G' C'  G.    C;     Dm; E; Am;
-    Přece tvoja nebudu ani jednu hodinu
+    Am       Am     G            C
+    A já sa udělám  hvězdičkú na nebi
+    C         C       E          Am
+    a já budu lidem   svítiti na zemi
+    Am.      G' C' G.  C    Dm        E   [Am skipped]
+    Přece tvoja ne-bu--du   ani jednu hodi-nu
 
 [Verse 10 - male]
-    Am         G;           C;
-    A sú u nás doma takoví hvězdáři
-    C                       E;      Am;
-    co vypočítajú hvězdičky na nebi
-    Am.     G' C'   G. C;   Dm;   E; Am;
-    A ty musíš býti má lebo mi tě Pán Bůh dá
+    Am         Am     G          C
+    A sú u nás doma   takoví hvězdáři
+    C        C     E            Am
+    co vypočítajú  hvězdičky na nebi
+    Am.     G' C' G. C    Dm          E      [Am skipepd]
+    A ty musíš bý-ti má   lebo mi tě  Pán Bůh -
 [both]
-    A ty musíš býti má lebo mi tě Pán Bůh dá
-[End Solo] Am Am F C F C G G  [8x]
+    Am.     G' C' G. C    Dm          E      [Am skipepd]
+    A ty musíš bý-ti má   lebo mi tě  Pán Bůh dá
+
+[End Solo]  Am Am F C  F C G G  [8x]
 
 
 [Fingerstyle]
@@ -132,7 +141,7 @@ D|-------------------|-------------------|-7-----------------|
 A|-------------------|-------------------|-------------------|
 E|-------------------|-------------------|-------------------|
 
-[End Solo]
+[Solo & End Solo]
 e|-------------------|-------5---------7-|-8--7--5-----------|-----------------7-|
 B|-5--5--------5--6--|-5-----------------|----------8--5-----|-------------------|
 G|----------7--------|-------------------|----------------7--|-5-----------------|
