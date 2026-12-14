@@ -95,7 +95,7 @@
   }
 
   function lineLabel(lines) {
-    return lines.to > lines.from ? 'lines ' + lines.from + '–' + lines.to : 'line ' + lines.from;
+    return i18n.t(lines.to > lines.from ? 'suggest.lines' : 'suggest.line', lines);
   }
 
   function splitLines(text) {
@@ -186,14 +186,14 @@
   // (when nothing was selected), note; markdown for GitHub, plain text for email
   function message(picked, parts, markdown) {
     var fence = function (text, lang) { return markdown ? '````' + (lang || '') + '\n' + text + '\n````' : text; };
-    var out = ['Page: ' + pageUrl()];
+    var out = [i18n.t('suggest.page') + ' ' + pageUrl()];
     if (source) {
       var file = source + (picked.lines ? ', ' + lineLabel(picked.lines) : '');
-      out.push('File: ' + (markdown ? '[' + file + '](' + fileUrl(picked.lines) + ')' : file));
+      out.push(i18n.t('suggest.file') + ' ' + (markdown ? '[' + file + '](' + fileUrl(picked.lines) + ')' : file));
     }
-    if (parts.diff) out.push('', 'Suggested change:', fence(parts.diff, 'diff'));
-    else if (parts.now) out.push('', picked.lines ? 'Selected lines:' : 'Selected text:', fence(parts.now));
-    if (parts.suggested) out.push('', 'Suggestion:', fence(parts.suggested));
+    if (parts.diff) out.push('', i18n.t('suggest.suggestedChange'), fence(parts.diff, 'diff'));
+    else if (parts.now) out.push('', i18n.t(picked.lines ? 'suggest.selectedLines' : 'suggest.selectedText'), fence(parts.now));
+    if (parts.suggested) out.push('', i18n.t('suggest.suggestion'), fence(parts.suggested));
     if (parts.note) out.push('', parts.note);
     return out.join('\n');
   }
@@ -235,7 +235,7 @@
   var pop = document.createElement('button');
   pop.type = 'button';
   pop.className = 'suggest-pop';
-  pop.textContent = 'Suggest a change';
+  i18n.bind(pop, 'text', 'suggest.button');
   pop.hidden = true;
   document.body.append(pop);
 
@@ -244,24 +244,24 @@
   dialog.setAttribute('aria-labelledby', 'suggest-title');
   dialog.innerHTML =
     '<form method="dialog">' +
-    '<h2 id="suggest-title">Suggest a change</h2>' +
+    '<h2 id="suggest-title" data-i18n="suggest.button"></h2>' +
     '<p class="suggest-where"></p>' +
-    '<div class="suggest-was" hidden><h3 class="suggest-label">Now</h3>' +
+    '<div class="suggest-was" hidden><h3 class="suggest-label" data-i18n="suggest.now"></h3>' +
     '<pre class="suggest-now"></pre></div>' +
     '<label for="suggest-text"></label>' +
     '<textarea id="suggest-text" class="suggest-text" spellcheck="false" wrap="off"></textarea>' +
-    '<div class="suggest-changes" hidden><h3 class="suggest-label">Changes</h3>' +
+    '<div class="suggest-changes" hidden><h3 class="suggest-label" data-i18n="suggest.changes"></h3>' +
     '<pre class="suggest-diff"></pre></div>' +
-    '<label for="suggest-note">Comment (optional)</label>' +
+    '<label for="suggest-note" data-i18n="suggest.note"></label>' +
     '<textarea id="suggest-note" rows="3"></textarea>' +
     '<p class="suggest-cut" role="status" hidden></p>' +
-    '<p class="suggest-help">Both buttons open a prefilled message; nothing is sent until you send it there. ' +
-    'A GitHub issue needs a GitHub account.</p>' +
+    '<p class="suggest-help" data-i18n="suggest.help"></p>' +
     '<div class="suggest-actions">' +
-    '<a class="suggest-github" target="_blank" rel="noopener">Open GitHub issue</a>' +
-    '<a class="suggest-email">Send email</a>' +
-    '<button type="submit" value="cancel">Cancel</button>' +
+    '<a class="suggest-github" target="_blank" rel="noopener" data-i18n="suggest.github"></a>' +
+    '<a class="suggest-email" data-i18n="suggest.email"></a>' +
+    '<button type="submit" value="cancel" data-i18n="suggest.cancel"></button>' +
     '</div></form>';
+  i18n.translate(dialog);
   document.body.append(dialog);
   var where = dialog.querySelector('.suggest-where');
   var label = dialog.querySelector('label[for="suggest-text"]');
@@ -299,7 +299,7 @@
     var make = function () {
       return { now: changed ? '' : now, diff: diff, suggested: now ? '' : text.value.trim(), note: note.value.trim() };
     };
-    var title = 'Suggestion: ' + document.title;
+    var title = i18n.t('suggest.issueTitle', { title: document.title });
     var issue = fit(function (parts) {
       return REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(message(picked, parts, true));
     }, make(), GITHUB_MAX, tight);
@@ -311,10 +311,9 @@
     email.href = mail.url;
     // only a tab's selection can be recovered from the file link
     var lossy = function (cut) { return picked.lines && cut.indexOf('now') >= 0 ? cut.length > 1 : cut.length > 0; };
-    var shortened = lossy(issue.cut) ? 'Too long: both messages are shortened; select fewer lines.'
-      : lossy(mail.cut) ? 'Too long for an email link: the email is shortened; use the GitHub issue or select fewer lines.'
-        : mail.cut.length ? 'The email quotes the selected text only in part; it names the file lines instead.' : '';
-    cut.textContent = shortened;
+    var shortened = lossy(issue.cut) ? 'suggest.cutBoth' : lossy(mail.cut) ? 'suggest.cutEmail'
+      : mail.cut.length ? 'suggest.cutQuote' : '';
+    cut.textContent = shortened && i18n.t(shortened);
     cut.hidden = !shortened;
   }
 
@@ -339,15 +338,14 @@
     picked = selection || { text: '', lines: null };
     hide();
     var now = picked.lines ? picked.lines.text : picked.text;
+    var args = { title: document.title };
     if (picked.lines) {
-      where.textContent = 'Selected ' + lineLabel(picked.lines) + ' of the tab, as written in the file ' +
-        '(original key, English chord names). Keep the spacing: it aligns the chords.';
-    } else if (picked.text) {
-      where.textContent = 'Selected text on the page “' + document.title + '”.';
+      var many = picked.lines.to > picked.lines.from;
+      where.textContent = i18n.t(many ? 'suggest.whereLines' : 'suggest.whereLine', picked.lines);
     } else {
-      where.textContent = 'Describe what should change in “' + document.title + '”; mention the section or line.';
+      where.textContent = i18n.t(picked.text ? 'suggest.whereText' : 'suggest.whereNone', args);
     }
-    label.textContent = now ? 'Change it to' : 'What should change?';
+    label.textContent = i18n.t(now ? 'suggest.changeTo' : 'suggest.what');
     was.hidden = !now;
     var first = picked.lines ? picked.lines.from : null;
     showLines(nowView, splitLines(now), function (line, k) {
@@ -440,7 +438,7 @@
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'suggest-link';
-    button.textContent = 'Suggest a change';
+    i18n.bind(button, 'text', 'suggest.button');
     button.addEventListener('click', function () { open(null); });
     footer.append(button);
   }

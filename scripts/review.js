@@ -31,7 +31,7 @@
       row.hidden = !match;
       if (match) shown++;
     });
-    count.textContent = shown + (shown === 1 ? ' song' : ' songs');
+    i18n.bind(count, 'text', 'list.count', { n: shown });
   }
 
   var buttons = table.querySelectorAll('thead button');

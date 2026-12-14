@@ -22,12 +22,12 @@
     } catch (e) { /* storage unavailable */ }
   }
 
-  function button(label, title) {
+  function button(label, name, title) {
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = label;
-    b.title = title;
-    b.setAttribute('aria-label', title);
+    i18n.bind(b, 'title', title);
+    i18n.bind(b, 'aria-label', name);
     return b;
   }
 
@@ -35,14 +35,12 @@
   var box = document.createElement('p');
   box.className = 'textsize';
   box.setAttribute('role', 'group');
-  box.setAttribute('aria-label', 'Text size');
-  var smaller = button('A−', 'Smaller text');
-  var larger = button('A+', 'Larger text');
+  i18n.bind(box, 'aria-label', 'textsize.group');
+  var smaller = button('A−', 'textsize.smaller', 'textsize.smallerTitle');
+  var larger = button('A+', 'textsize.larger', 'textsize.largerTitle');
   smaller.setAttribute('aria-keyshortcuts', '[');
   larger.setAttribute('aria-keyshortcuts', ']');
-  smaller.title += ' ([)';
-  larger.title += ' (])';
-  box.append('Text ', smaller, ' ', larger);
+  box.append(i18n.bind(document.createElement('span'), 'text', 'textsize.label'), ' ', smaller, ' ', larger);
 
   function set(i) {
     index = Math.max(0, Math.min(SIZES.length - 1, i));

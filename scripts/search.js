@@ -29,10 +29,6 @@
     return form.querySelector('input[name=lang]:checked').value;
   }
 
-  function plural(n, word) {
-    return n + ' ' + word + (n === 1 ? '' : 's');
-  }
-
   function update() {
     var words = fold(input.value).split(/\s+/).filter(Boolean);
     var lang = language();
@@ -46,7 +42,11 @@
     main.forEach(function (item) { item.li.hidden = false; list.append(item.li); });
     below.forEach(function (item) { item.li.hidden = false; more.append(item.li); });
     rule.hidden = more.hidden = below.length === 0;
-    count.textContent = plural(main.length, 'song') + (below.length ? ', ' + plural(below.length, 'extra') : '');
+    count.textContent = '';
+    count.append(i18n.bind(document.createElement('span'), 'text', 'list.count', { n: main.length }));
+    if (below.length) {
+      count.append(', ', i18n.bind(document.createElement('span'), 'text', 'list.extraCount', { n: below.length }));
+    }
     empty.hidden = main.length + below.length > 0;
     return main.concat(below);
   }

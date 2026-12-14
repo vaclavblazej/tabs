@@ -116,6 +116,21 @@ reference, is built by CI on every push to `main`. Python deps:
   Every page starts with a sticky top bar (`<header class="bar">`: site
   nav, and a `.tools` box that the scripts fill with their buttons).
   `style.css` ends with the print rules.
+- `strings.json`, `i18n.py`, `i18n.js` — the site in English (US) or
+  Czech. `strings.json` holds every UI text under a key, in both languages
+  (plural forms as `Intl.PluralRules` names them; `i18n.py` checks it on
+  every build). Pages are built in English and each text carries its key
+  (`data-i18n`, `data-i18n-html`, `data-i18n-title`, … with
+  `data-i18n-args`; use `i18n.tag()`, `i18n.markup()`, `i18n.attrs()`).
+  `build_site.py` writes `i18n.js` with the strings filled in; it is loaded
+  first, without `defer`, and translates the page while it is parsed. Its
+  Language section of the Settings menu (Auto/English/Čeština; Auto is
+  Czech for Czech or Slovak browsers) switches every text at once and fires
+  `langchange`; scripts make their texts with `i18n.t()` or `i18n.bind()`.
+  Song content, todos, notes, build warnings and the docs text stay as
+  written (the docs pages say so in Czech); tabs of Czech/English songs
+  get `lang="cs"`/`lang="en"`. A new UI text goes into `strings.json` in
+  both languages.
 - `theme.js` — the gear Settings menu in the top bar on every page
   (`settingItem()`, `settingChoices()`, `settingGroup()` add sections to
   it) with the theme section (Auto/Light/Dark, icons in a row); loaded
@@ -124,7 +139,7 @@ reference, is built by CI on every push to `main`. Python deps:
 - `notation.js` — Chords section of the Settings menu, loaded without
   `defer` like `theme.js`. Chord names Auto/English/German: German shows
   `B` as `H` and `Bb` as `B` (minor stays `m`); Auto picks German when the
-  browser's first language is Czech, Slovak or German. `transpose.js`
+  site is in Czech or the browser's first language is German. `transpose.js`
   renders it; the files stay in English. A Beat bars toggle hides the
   beams above chords (`data-bars="hide"` on `<html>`).
 - `stage.js` — stage button (play icon; stop icon while on) on song pages

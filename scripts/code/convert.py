@@ -6,6 +6,10 @@ import re
 import sys
 from html import escape
 from itertools import groupby
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import i18n  # noqa: E402
 
 
 class ParseError(Exception):
@@ -181,7 +185,7 @@ class Song:
 
 def print_parse_error(song):
     html_string = []
-    html_string.append(f'<p>Could not parse line {song.error.line_no}: {escape(song.error.msg)}; showing the raw tab.</p>')
+    html_string.append(i18n.tag('p', 'song.parseError', line=song.error.line_no, msg=song.error.msg))
     html_string.append('<pre>')
     html_string.append(escape(inputstream.get_all_input()))
     html_string.append('</pre>')

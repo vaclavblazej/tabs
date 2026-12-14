@@ -231,6 +231,9 @@ hr.more { border: 0; border-top: 1px solid var(--border); margin: .75rem 0; }
 .stage .transpose button, .stage .textsize button { font-size: 1rem; }
 .stage .song-toolbar { position: sticky; top: 0; z-index: 1; margin: 0; padding: .25rem 0; background: var(--bg); border-bottom: 1px solid var(--border); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* a note shown only while the site is in Czech: the docs are in English */
+html:not(:lang(cs)) .lang-note { display: none; }
+.lang-note { color: var(--soft); font-style: italic; }
 @media print {
   @page { margin: 1.5cm; }
   :root { color-scheme: light; --bg: #fff; --fg: #000; --muted: #444; --chord: #000; --text-size: 1 !important; }

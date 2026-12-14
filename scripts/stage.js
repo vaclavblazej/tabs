@@ -66,8 +66,8 @@
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'stage-toggle';
-    button.title = 'Stage mode: show only the tab and its controls (s)';
-    button.setAttribute('aria-label', 'Stage mode');
+    i18n.bind(button, 'title', 'stage.title');
+    i18n.bind(button, 'aria-label', 'stage.label');
     button.setAttribute('aria-keyshortcuts', 's');
     function show() {
       button.setAttribute('aria-pressed', String(on));

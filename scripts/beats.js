@@ -4,9 +4,8 @@
   var HALF_BEATS = { '.': 4, ';': 6, "'": 2, '"': 1 };
 
   function beats(halves) {
-    if (halves === 1) return 'half a beat';
-    var n = Math.floor(halves / 2) + (halves % 2 ? '½' : '');
-    return n + (halves === 2 ? ' beat' : ' beats');
+    if (halves === 1) return i18n.t('beats.half');
+    return i18n.t('beats.count', { n: halves / 2, s: Math.floor(halves / 2) + (halves % 2 ? '½' : '') });
   }
   var tip = null;
   var mouse = false;
@@ -26,9 +25,10 @@
     if (next && next.classList.contains('gap')) next = next.firstElementChild;
     var mark = next && next.classList.contains('dur') ? next.textContent : '';
     var rest = el.classList.contains('rest');
-    if (!mark) return { shown: el.textContent, text: rest ? 'rest for a whole bar' : 'for a whole bar' };
+    if (!mark) return { shown: el.textContent, text: i18n.t(rest ? 'beats.restWhole' : 'beats.whole') };
     var halves = Array.from(mark).reduce(function (sum, c) { return sum + HALF_BEATS[c]; }, 0);
-    return { shown: el.textContent + mark, text: (rest ? 'rest' : el.textContent) + ' for ' + beats(halves) };
+    var args = { chord: el.textContent, beats: beats(halves) };
+    return { shown: el.textContent + mark, text: i18n.t(rest ? 'beats.rest' : 'beats.chord', args) };
   }
 
   function hide() {
@@ -82,4 +82,5 @@
     if (e.target !== document) hide();
   }, true);
   window.addEventListener('resize', hide);
+  document.addEventListener('langchange', hide);
 })();

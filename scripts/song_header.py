@@ -1,18 +1,21 @@
 """Render the YAML header of a .tab file as the block on top of its song page.
 
 A capo, pitch or tuning value is "unchecked" when a status.todo item names
-that field as a word.
+that field as a word. Labels and the fixed values of the schema are
+translated (i18n.py); free text, such as notes and todo items, stays as written.
 """
 
 import re
 from html import escape
 from urllib.parse import urlsplit
 
+import i18n
 import yaml
 
 PLAYING = ('capo', 'pitch', 'tuning', 'time', 'tempo')
 SKIP = ('title', 'artist', 'status') + PLAYING
-STATES = {'complete': 'complete', 'review': 'needs review', 'incomplete': 'incomplete'}
+# state: string key of its label
+STATES = {'complete': 'state.complete', 'review': 'state.review', 'incomplete': 'state.incomplete'}
 PLAIN = ('type', 'setting', 'release', 'content', 'note')
 
 
@@ -31,6 +34,20 @@ def unchecked_fields(data, todo):
 
 def text(value):
     return ', '.join(map(str, value)) if isinstance(value, list) else str(value)
+
+
+def translated(key, value):
+    """The value as HTML, each item translated when the schema fixes it (value.KEY.VALUE)."""
+    def one(v):
+        k = f'value.{key}.{v}'
+        return i18n.tag('span', k) if i18n.has(k) else escape(str(v))
+    return ', '.join(map(one, value)) if isinstance(value, list) else one(value)
+
+
+def badge(state):
+    key = STATES.get(state)
+    label = i18n.tag('span', key) if key else escape(state)
+    return f'<span class="badge state-{escape(state)}">{label}</span>'
 
 
 def link(url):
@@ -52,12 +69,13 @@ def entry(item):
         if key == 'url':
             continue
         if key in PLAIN:
-            parts.append(text(value))
+            parts.append(translated(key, value))
         elif key == 'author':
-            parts.append(f'by {text(value)}')
+            parts.append(i18n.tag('span', 'entry.author', v=text(value)))
         else:
-            parts.append(f'{key} {text(value)}')
-    details = escape(', '.join(parts))
+            label = i18n.tag('span', f'entry.{key}') if i18n.has(f'entry.{key}') else escape(str(key))
+            parts.append(f'{label} {translated(key, value)}')
+    details = ', '.join(parts)
     if 'url' not in item:
         return details
     return link(item['url']) + (f' <span class="muted">{details}</span>' if details else '')
@@ -73,17 +91,12 @@ def value_html(value):
 
 
 def playing_value(key, value):
+    """The value as HTML."""
     if key == 'pitch' and isinstance(value, int) and value > 0:
         return f'+{value}'
     if key == 'tempo' and isinstance(value, int):
-        return f'{value} bpm'
-    return text(value)
-
-
-BEAT_KEY = ('<p class="beat-key">A chord or rest lasts a whole bar; marks after it: '
-            '<b>.</b> 2 beats, <b>;</b> 3 beats, <b>\'</b> 1 beat, <b>"</b> half a beat; '
-            'marks add up (<b>\'"</b> 1½ beats). '
-            'Point at or tap a chord for its meaning.</p>')
+        return i18n.tag('span', 'song.bpm', v=value)
+    return translated(key, value)
 
 
 def render(data, beats=False):
@@ -92,29 +105,32 @@ def render(data, beats=False):
     unchecked = unchecked_fields(data, todo)
 
     def mark(key):
-        return ' <span class="unchecked">(unchecked)</span>' if key in unchecked else ''
+        return ' ' + i18n.tag('span', 'song.unchecked', ' class="unchecked"') if key in unchecked else ''
+
+    def label(key):
+        k = f'field.{key}'
+        return i18n.tag('dt', k) if i18n.has(k) else f'<dt>{escape(str(key).capitalize())}</dt>'
 
     out = ['<div class="song-head">']
     play = [f'<span class="field{" is-unchecked" if k in unchecked else ""}">'
-            f'<span class="key">{k}</span> <b>{escape(playing_value(k, data[k]))}</b>{mark(k)}</span>'
+            + i18n.tag('span', f'play.{k}', ' class="key"')
+            + f' <b>{playing_value(k, data[k])}</b>{mark(k)}</span>'
             for k in PLAYING if k in data]
     if play:
         out.append('<p class="play">' + '\n'.join(play) + '</p>')
 
-    state = str(status.get('state', 'unknown'))
-    badge = f'<span class="badge state-{escape(state)}">{escape(STATES.get(state, state))}</span>'
-    rows = [f'<dt>{escape(str(k).capitalize())}</dt><dd>{value_html(v)}</dd>'
-            for k, v in data.items() if k not in SKIP]
+    state_badge = badge(str(status.get('state', 'unknown')))
+    rows = [f'{label(k)}<dd>{value_html(v)}</dd>' for k, v in data.items() if k not in SKIP]
     if todo or rows or beats:
-        out.append(f'<details><summary>Song details {badge}</summary>')
+        out.append(f'<details><summary>{i18n.tag("span", "song.details")} {state_badge}</summary>')
         if todo:
-            out.append('<ul class="todo">' + ''.join(f'<li>{escape(t)}</li>' for t in todo) + '</ul>')
+            out.append('<ul class="todo" lang="en">' + ''.join(f'<li>{escape(t)}</li>' for t in todo) + '</ul>')
         if rows:
             out.append('<dl class="about">\n' + '\n'.join(rows) + '\n</dl>')
         if beats:
-            out.append(BEAT_KEY)
+            out.append(i18n.markup('p', 'song.beatKey', ' class="beat-key"'))
         out.append('</details>')
     else:
-        out.append(badge)
+        out.append(state_badge)
     out.append('</div>')
     return '\n'.join(out)

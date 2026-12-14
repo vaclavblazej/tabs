@@ -38,28 +38,29 @@
     var status = document.createElement('span');
     status.className = 'visually-hidden';
     status.setAttribute('role', 'status');
-    window.settingItem('Offline', button);
+    window.settingItem('offline.heading', button);
     var menu = button.closest('.settings');
 
     var busy = false;
 
     var ICONS = { idle: '↓', busy: '…', saved: '✓', stale: '↻', failed: '!' };
 
-    function show(state, text, title, short) {
+    // text and title are string keys, args fill them
+    function show(state, text, title, args, short) {
       button.dataset.state = state;
       // a dot on the settings button while the menu is closed
       if (menu) menu.dataset.offline = state;
       icon.textContent = short || ICONS[state];
       button.setAttribute('aria-disabled', String(state === 'busy'));
-      label.textContent = text;
-      button.title = title;
-      button.setAttribute('aria-label', text);
+      i18n.bind(label, 'text', text, args);
+      i18n.bind(button, 'title', title);
+      i18n.bind(button, 'aria-label', text, args);
     }
 
     function idle(have, latest) {
-      if (!have) show('idle', 'Download all', 'Save every song in this browser for use without internet');
-      else if (latest && latest !== have) show('stale', 'Update offline', 'The songs changed since they were saved; save them again');
-      else show('saved', 'Saved offline', 'Every song is saved for use without internet; click to save again');
+      if (!have) show('idle', 'offline.download', 'offline.downloadTitle');
+      else if (latest && latest !== have) show('stale', 'offline.update', 'offline.updateTitle');
+      else show('saved', 'offline.saved', 'offline.savedTitle');
     }
 
     function fetchList() {
@@ -71,7 +72,7 @@
 
     function download() {
       busy = true;
-      show('busy', 'Saving…', 'Saving every song');
+      show('busy', 'offline.saving', 'offline.savingTitle');
       var list;
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
       return fetchList().then(function (data) {
@@ -92,7 +93,7 @@
             return cache.put(url, r);
           }).then(function () {
             done++;
-            show('busy', 'Saving ' + done + '/' + urls.length, 'Saving every song',
+            show('busy', 'offline.progress', 'offline.savingTitle', { done: done, total: urls.length },
               Math.floor(100 * done / urls.length) + '%');
             return worker();
           }, function (e) {
@@ -117,11 +118,11 @@
           return cache.put(versionKey, new Response(list.version));
         });
       }).then(function () {
-        status.textContent = 'All ' + list.pages.length + ' pages are saved for offline use.';
+        status.textContent = i18n.t('offline.done', { n: list.pages.length });
         idle(list.version, list.version);
       }, function () {
-        status.textContent = 'Saving failed; check the connection and try again.';
-        show('failed', 'Save failed', 'Saving failed; check the connection and click to try again');
+        status.textContent = i18n.t('offline.failedStatus');
+        show('failed', 'offline.failed', 'offline.failedTitle');
       }).then(function () {
         busy = false;
       });
@@ -131,7 +132,8 @@
       if (!busy) download();
     });
     document.body.append(status);
-    show('idle', 'Download all', 'Save every song for use without internet');
+    document.addEventListener('langchange', function () { status.textContent = ''; });
+    show('idle', 'offline.download', 'offline.downloadTitle');
     saved().then(function (have) {
       if (busy) return;
       idle(have, null);

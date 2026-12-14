@@ -3,7 +3,6 @@
   'use strict';
   var STORE = 'theme';
   var MODES = ['auto', 'light', 'dark'];
-  var TITLES = { auto: 'Auto: follow the system', light: 'Light', dark: 'Dark' };
   var root = document.documentElement;
 
   function load() {
@@ -58,8 +57,8 @@
     box.className = 'menu settings';
     var button = document.createElement('button');
     button.type = 'button';
-    button.title = 'Settings';
-    button.setAttribute('aria-label', 'Settings');
+    i18n.bind(button, 'title', 'settings.title');
+    i18n.bind(button, 'aria-label', 'settings.title');
     button.setAttribute('aria-haspopup', 'true');
     button.setAttribute('aria-expanded', 'false');
     button.innerHTML = GEAR;
@@ -107,32 +106,34 @@
     return list;
   }
 
-  // A titled section of the settings menu holding the nodes; also used by offline.js.
+  // A section of the settings menu holding the nodes, titled by a string key (i18n.js); also used by offline.js.
   window.settingItem = function (title) {
     var into = settings();
     if (!into) return;
     var group = document.createElement('div');
     group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', title);
+    i18n.bind(group, 'aria-label', title);
     var heading = document.createElement('p');
     heading.className = 'menu-heading';
     heading.setAttribute('aria-hidden', 'true');
-    heading.textContent = title;
+    i18n.bind(heading, 'text', title);
     group.append.apply(group, [heading].concat(Array.prototype.slice.call(arguments, 1)));
     into.append(group);
   };
 
-  // Buttons for one choice; o: choices [{value, html, title}], value, pick(value), row (side by side).
+  // Buttons for one choice; o: choices [{value, html, label, title}] (html as is, label and title
+  // string keys), value, pick(value), row (side by side).
   window.settingChoices = function (o) {
     var choices = document.createElement('div');
     if (o.row) choices.className = 'menu-row';
     var buttons = o.choices.map(function (c) {
       var item = document.createElement('button');
       item.type = 'button';
-      item.innerHTML = c.html;
+      if (c.html) item.innerHTML = c.html;
+      if (c.label) item.append(i18n.bind(document.createElement('span'), 'text', c.label));
       if (c.title) {
-        item.title = c.title;
-        if (o.row) item.setAttribute('aria-label', c.title);
+        i18n.bind(item, 'title', c.title);
+        if (o.row) i18n.bind(item, 'aria-label', c.title);
       }
       item.addEventListener('click', function () {
         o.pick(c.value);
@@ -150,18 +151,18 @@
     return choices;
   };
 
-  // A titled section with one choice; o as for settingChoices plus title.
+  // A titled section with one choice; o as for settingChoices plus title (a string key).
   window.settingGroup = function (o) {
     window.settingItem(o.title, window.settingChoices(o));
   };
 
   document.addEventListener('DOMContentLoaded', function () {
     window.settingGroup({
-      title: 'Theme',
+      title: 'theme.heading',
       value: mode,
       row: true,
       choices: MODES.map(function (m) {
-        return { value: m, html: ICONS[m], title: TITLES[m] };
+        return { value: m, html: ICONS[m], title: 'theme.' + m };
       }),
       pick: function (m) {
         mode = m;

@@ -121,12 +121,12 @@
     } catch (e) { /* storage unavailable */ }
   }
 
-  function button(label, title) {
+  function button(label, name, title) {
     var b = document.createElement('button');
     b.type = 'button';
     b.textContent = label;
-    b.title = title;
-    b.setAttribute('aria-label', title);
+    i18n.bind(b, 'title', title);
+    i18n.bind(b, 'aria-label', name);
     return b;
   }
 
@@ -134,27 +134,24 @@
   var box = document.createElement('p');
   box.className = 'transpose';
   box.setAttribute('role', 'group');
-  box.setAttribute('aria-label', 'Transpose');
-  var down = button('−1', 'Transpose down a semitone');
-  var reset = button('0', 'Back to the original key');
-  var up = button('+1', 'Transpose up a semitone');
+  i18n.bind(box, 'aria-label', 'transpose.label');
+  var down = button('−1', 'transpose.down', 'transpose.downTitle');
+  var reset = button('0', 'transpose.reset', 'transpose.resetTitle');
+  var up = button('+1', 'transpose.up', 'transpose.upTitle');
   down.setAttribute('aria-keyshortcuts', '-');
   reset.setAttribute('aria-keyshortcuts', '0');
   up.setAttribute('aria-keyshortcuts', 'Plus =');
-  down.title += ' (-)';
-  reset.title += ' (0)';
-  up.title += ' (+)';
   var status = document.createElement('span');
   status.className = 'visually-hidden';
   status.setAttribute('aria-live', 'polite');
-  box.append('Transpose ', down, ' ', reset, ' ', up, status);
+  box.append(i18n.bind(document.createElement('span'), 'text', 'transpose.label'), ' ', down, ' ', reset, ' ', up, status);
 
   function set(value, announce) {
     offset = Math.max(-MAX, Math.min(MAX, value));
     reset.textContent = offset > 0 ? '+' + offset : offset < 0 ? '−' + -offset : '0';
-    var state = offset ? 'transposed ' + reset.textContent + (Math.abs(offset) > 1 ? ' semitones' : ' semitone') : 'original key';
-    reset.setAttribute('aria-label', 'Back to the original key' + (offset ? ', now ' + state : ''));
-    if (announce) status.textContent = state[0].toUpperCase() + state.slice(1);
+    var args = { n: Math.abs(offset), s: reset.textContent };
+    i18n.bind(reset, 'aria-label', offset ? 'transpose.resetNow' : 'transpose.reset', args);
+    if (announce) status.textContent = i18n.t(offset ? 'transpose.status' : 'transpose.original', args);
     var focused = document.activeElement;
     reset.disabled = !offset;
     down.disabled = offset <= -MAX;
@@ -171,5 +168,6 @@
 
   document.querySelector('.song-controls').append(box);
   document.addEventListener('notationchange', function () { render(offset); });
+  document.addEventListener('langchange', function () { status.textContent = ''; });
   set(offset);
 })();
