@@ -5,7 +5,7 @@
 - The site (https://vaclavblazej.github.io/tabs/) is built and deployed by
   CI: song pages with transpose, English/German chord names, stage mode,
   print and offline use, song lists with search, a settings menu,
-  suggesting a change (prefilled GitHub issue or email), and
+  suggesting a change (a diff in a prefilled GitHub issue or email), and
   `review.html` with every song's todos and warnings.
   Details of each feature are in `AGENTS.md`.
 - 191 tabs, all parse and use YAML headers; 5 are `complete`, 178

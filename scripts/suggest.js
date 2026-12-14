@@ -1,5 +1,6 @@
-// Suggest a change: select any text on a page, then open a prefilled GitHub
-// issue or email with it; in a tab it quotes the selected lines of the .tab file.
+// Suggest a change: select any text on a page, edit it next to the original,
+// then open a prefilled GitHub issue or email with the diff; in a tab it uses
+// the selected lines of the .tab file.
 (function () {
   'use strict';
   var REPO = 'https://github.com/vaclavblazej/tabs';
@@ -97,31 +98,128 @@
     return lines.to > lines.from ? 'lines ' + lines.from + '–' + lines.to : 'line ' + lines.from;
   }
 
-  // parts: now (current text), suggested, note; markdown for GitHub, plain text for email
+  function splitLines(text) {
+    return text === '' ? [] : text.split('\n');
+  }
+
+  // line diff: [{op: ' ' | '-' | '+', text}]
+  function diffLines(a, b) {
+    var p = 0;
+    while (p < a.length && p < b.length && a[p] === b[p]) p++;
+    var q = 0;
+    while (q < a.length - p && q < b.length - p && a[a.length - 1 - q] === b[b.length - 1 - q]) q++;
+    var same = function (t) { return { op: ' ', text: t }; };
+    return a.slice(0, p).map(same)
+      .concat(diffMiddle(a.slice(p, a.length - q), b.slice(p, b.length - q)))
+      .concat(a.slice(a.length - q).map(same));
+  }
+
+  // longest common subsequence; too big a block becomes a plain replacement
+  function diffMiddle(a, b) {
+    if (a.length * b.length > 250000) {
+      return a.map(function (t) { return { op: '-', text: t }; })
+        .concat(b.map(function (t) { return { op: '+', text: t }; }));
+    }
+    var n = a.length;
+    var m = b.length;
+    var len = [];
+    for (var i = n; i >= 0; i--) {
+      len[i] = [];
+      for (var j = m; j >= 0; j--) {
+        len[i][j] = i === n || j === m ? 0
+          : a[i] === b[j] ? len[i + 1][j + 1] + 1 : Math.max(len[i + 1][j], len[i][j + 1]);
+      }
+    }
+    var out = [];
+    i = 0;
+    j = 0;
+    while (i < n || j < m) {
+      if (i < n && j < m && a[i] === b[j]) {
+        out.push({ op: ' ', text: a[i++] });
+        j++;
+      } else if (i < n && (j === m || len[i + 1][j] >= len[i][j + 1])) {
+        out.push({ op: '-', text: a[i++] });
+      } else {
+        out.push({ op: '+', text: b[j++] });
+      }
+    }
+    return out;
+  }
+
+  // unified diff with `context` unchanged lines around each change; `first` is
+  // the file line of the selection's first line (null outside a tab: no hunk headers)
+  function unified(ops, first, context) {
+    var keep = ops.map(function () { return false; });
+    ops.forEach(function (o, k) {
+      if (o.op === ' ') return;
+      for (var c = Math.max(0, k - context); c <= Math.min(ops.length - 1, k + context); c++) keep[c] = true;
+    });
+    var out = [];
+    var oldLine = first || 1;
+    var newLine = first || 1;
+    var k = 0;
+    while (k < ops.length) {
+      if (!keep[k]) {
+        if (ops[k].op !== '+') oldLine++;
+        if (ops[k].op !== '-') newLine++;
+        k++;
+        continue;
+      }
+      var hunk = [];
+      var a = oldLine;
+      var b = newLine;
+      var olds = 0;
+      var news = 0;
+      for (; k < ops.length && keep[k]; k++) {
+        hunk.push(ops[k].op + ops[k].text);
+        if (ops[k].op !== '+') { olds++; oldLine++; }
+        if (ops[k].op !== '-') { news++; newLine++; }
+      }
+      if (first === null && out.length) out.push('…');
+      if (first !== null) out.push('@@ -' + (olds ? a : a - 1) + ',' + olds + ' +' + (news ? b : b - 1) + ',' + news + ' @@');
+      out = out.concat(hunk);
+    }
+    return out.join('\n');
+  }
+
+  // parts: now (the selection, sent only when nothing changed), diff, suggested
+  // (when nothing was selected), note; markdown for GitHub, plain text for email
   function message(picked, parts, markdown) {
-    var fence = function (text) { return markdown ? '````\n' + text + '\n````' : text; };
+    var fence = function (text, lang) { return markdown ? '````' + (lang || '') + '\n' + text + '\n````' : text; };
     var out = ['Page: ' + pageUrl()];
     if (source) {
       var file = source + (picked.lines ? ', ' + lineLabel(picked.lines) : '');
       out.push('File: ' + (markdown ? '[' + file + '](' + fileUrl(picked.lines) + ')' : file));
     }
-    if (parts.now) out.push('', picked.lines ? 'Now:' : 'Selected text:', fence(parts.now));
-    if (parts.suggested && parts.suggested !== parts.now) {
-      out.push('', parts.now ? 'Suggested:' : 'Suggestion:', fence(parts.suggested));
-    }
+    if (parts.diff) out.push('', 'Suggested change:', fence(parts.diff, 'diff'));
+    else if (parts.now) out.push('', picked.lines ? 'Selected lines:' : 'Selected text:', fence(parts.now));
+    if (parts.suggested) out.push('', 'Suggestion:', fence(parts.suggested));
     if (parts.note) out.push('', parts.note);
     return out.join('\n');
   }
 
-  // Shortens the parts in order until the link fits: first the current text,
-  // which the file link recovers, the suggestion only as a last resort.
-  function fit(make, parts, max) {
+  function shorten(value) {
+    var lines = value.replace(/\n…$/, '').split('\n');
+    if (lines.length > 1) return lines.slice(0, Math.floor(lines.length * 0.8)).join('\n') + '\n…';
+    var chars = Array.from(value.replace(/…$/, ''));
+    return chars.length < 20 ? '' : chars.slice(0, Math.floor(chars.length * 0.8)).join('') + '…';
+  }
+
+  // Shortens the parts in order until the link fits: first the selected text,
+  // which the file link recovers, then the diff's context, the change itself last.
+  function fit(make, parts, max, tight) {
     var url = make(parts);
     var cut = [];
-    ['now', 'note', 'suggested'].forEach(function (key) {
+    ['now', 'context', 'note', 'diff', 'suggested'].forEach(function (key) {
+      if (key === 'context') {
+        if (url.length > max && parts.diff && tight) {
+          parts.diff = tight;
+          url = make(parts);
+        }
+        return;
+      }
       while (url.length > max && parts[key]) {
-        var chars = Array.from(parts[key].replace(/…$/, ''));
-        parts[key] = chars.length < 20 ? '' : chars.slice(0, Math.floor(chars.length * 0.8)).join('') + '…';
+        parts[key] = shorten(parts[key]);
         if (cut.indexOf(key) < 0) cut.push(key);
         url = make(parts);
       }
@@ -148,8 +246,12 @@
     '<form method="dialog">' +
     '<h2 id="suggest-title">Suggest a change</h2>' +
     '<p class="suggest-where"></p>' +
+    '<div class="suggest-was" hidden><h3 class="suggest-label">Now</h3>' +
+    '<pre class="suggest-now"></pre></div>' +
     '<label for="suggest-text"></label>' +
     '<textarea id="suggest-text" class="suggest-text" spellcheck="false" wrap="off"></textarea>' +
+    '<div class="suggest-changes" hidden><h3 class="suggest-label">Changes</h3>' +
+    '<pre class="suggest-diff"></pre></div>' +
     '<label for="suggest-note">Comment (optional)</label>' +
     '<textarea id="suggest-note" rows="3"></textarea>' +
     '<p class="suggest-cut" role="status" hidden></p>' +
@@ -168,25 +270,69 @@
   var github = dialog.querySelector('.suggest-github');
   var email = dialog.querySelector('.suggest-email');
   var cut = dialog.querySelector('.suggest-cut');
+  var was = dialog.querySelector('.suggest-was');
+  var nowView = dialog.querySelector('.suggest-now');
+  var changes = dialog.querySelector('.suggest-changes');
+  var diffView = dialog.querySelector('.suggest-diff');
+
+  // one line per span; the gutter number is CSS content, so copying skips it
+  function showLines(view, lines, number) {
+    view.textContent = '';
+    lines.forEach(function (line, k) {
+      var span = document.createElement('span');
+      var n = number(line, k);
+      if (n.cls) span.className = n.cls;
+      span.dataset.n = n.label;
+      span.textContent = n.text;
+      view.append(span);
+    });
+  }
 
   function links() {
     var now = picked.lines ? picked.lines.text : picked.text;
+    var first = picked.lines ? picked.lines.from : null;
+    var ops = now ? diffLines(splitLines(now), splitLines(text.value)) : [];
+    var changed = ops.some(function (o) { return o.op !== ' '; });
+    var diff = changed ? unified(ops, first, 3) : '';
+    var tight = changed ? unified(ops, first, 0) : '';
+    showDiff(ops, first, changed);
+    var make = function () {
+      return { now: changed ? '' : now, diff: diff, suggested: now ? '' : text.value.trim(), note: note.value.trim() };
+    };
     var title = 'Suggestion: ' + document.title;
     var issue = fit(function (parts) {
       return REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(message(picked, parts, true));
-    }, { now: now, suggested: text.value, note: note.value.trim() }, GITHUB_MAX);
+    }, make(), GITHUB_MAX, tight);
     var mail = fit(function (parts) {
       var body = message(picked, parts, false).replace(/\n/g, '\r\n');
       return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
-    }, { now: now, suggested: text.value, note: note.value.trim() }, MAIL_MAX);
+    }, make(), MAIL_MAX, tight);
     github.href = issue.url;
     email.href = mail.url;
-    var lossy = function (cut) { return cut.indexOf('suggested') >= 0 || cut.indexOf('note') >= 0; };
+    // only a tab's selection can be recovered from the file link
+    var lossy = function (cut) { return picked.lines && cut.indexOf('now') >= 0 ? cut.length > 1 : cut.length > 0; };
     var shortened = lossy(issue.cut) ? 'Too long: both messages are shortened; select fewer lines.'
       : lossy(mail.cut) ? 'Too long for an email link: the email is shortened; use the GitHub issue or select fewer lines.'
-        : mail.cut.length ? 'The email quotes the current text only in part; it names the file lines instead.' : '';
+        : mail.cut.length ? 'The email quotes the selected text only in part; it names the file lines instead.' : '';
     cut.textContent = shortened;
     cut.hidden = !shortened;
+  }
+
+  // the whole selection with its changes, numbered by the file line (new side for added lines)
+  function showDiff(ops, first, changed) {
+    changes.hidden = !changed;
+    if (!changed) return;
+    var oldLine = first || 1;
+    var newLine = first || 1;
+    var cls = { ' ': '', '-': 'del', '+': 'add' };
+    showLines(diffView, ops, function (o) {
+      var n = o.op === '+' ? newLine : oldLine;
+      if (o.op !== '+') oldLine++;
+      if (o.op !== '-') newLine++;
+      return { cls: cls[o.op], label: first === null ? o.op : n + ' ' + o.op, text: o.text };
+    });
+    var digits = first === null ? 0 : String(Math.max(oldLine, newLine)).length + 1;
+    diffView.style.setProperty('--gutter', digits + 2 + 'ch');
   }
 
   function open(selection) {
@@ -202,6 +348,14 @@
       where.textContent = 'Describe what should change in “' + document.title + '”; mention the section or line.';
     }
     label.textContent = now ? 'Change it to' : 'What should change?';
+    was.hidden = !now;
+    var first = picked.lines ? picked.lines.from : null;
+    showLines(nowView, splitLines(now), function (line, k) {
+      return { label: first === null ? '' : String(first + k), text: line };
+    });
+    // the same gutter on the edit box keeps the chords in the same columns
+    var gutter = first === null ? '0ch' : String(first + splitLines(now).length).length + 1 + 'ch';
+    dialog.style.setProperty('--gutter', gutter);
     text.value = now;
     text.rows = Math.min(12, Math.max(3, now.split('\n').length + 1));
     note.value = '';
@@ -268,6 +422,9 @@
   });
 
   text.addEventListener('input', links);
+  text.addEventListener('scroll', function () {
+    nowView.scrollLeft = text.scrollLeft;
+  });
   note.addEventListener('input', links);
   // the email link stays open: without a mail app the click does nothing visible
   github.addEventListener('click', function () {

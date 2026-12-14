@@ -126,7 +126,14 @@ dialog.suggest::backdrop { background: rgb(0 0 0 / .4); }
 .suggest-where, .suggest-help { margin: 0 0 .75rem; font-size: .9rem; color: var(--soft); }
 .suggest label { display: block; margin: .5rem 0 .25rem; font-weight: 600; }
 .suggest textarea { box-sizing: border-box; width: 100%; font: inherit; padding: .5rem; border: 1px solid var(--rule); border-radius: .25rem; background: var(--bg); color: var(--fg); resize: vertical; }
-.suggest .suggest-text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .875rem; line-height: 1.3; white-space: pre; overflow-x: auto; }
+.suggest .suggest-text, .suggest pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .875rem; line-height: 1.3; white-space: pre; overflow-x: auto; }
+.suggest .suggest-text { padding-left: calc(.5rem + var(--gutter, 0ch)); }
+.suggest-label { margin: .5rem 0 .25rem; padding: 0; border: 0; font-family: inherit; font-size: 1rem; font-weight: 600; }
+.suggest pre { display: grid; align-content: start; box-sizing: border-box; max-height: 15rem; max-height: 12.5lh; margin: 0; padding: .5rem; overflow-y: auto; border: 1px solid var(--border); border-radius: .25rem; background: var(--badge); }
+.suggest pre span { display: block; min-height: 1.3em; }
+.suggest pre span::before { content: attr(data-n); display: inline-block; width: var(--gutter, 0ch); color: var(--muted); user-select: none; }
+.suggest pre .del { background: var(--bad-bg); color: var(--bad-fg); }
+.suggest pre .add { background: var(--ok-bg); color: var(--ok-fg); }
 .suggest-help { margin-top: .75rem; }
 .suggest-cut { margin: .75rem 0 0; font-size: .9rem; color: var(--bad-fg); }
 .suggest-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
