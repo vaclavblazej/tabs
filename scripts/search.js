@@ -1,10 +1,16 @@
-// Search box on list pages: filter the song list by title and artist as you type.
+// Search on the song list: filter by title and artist as you type and by the facets
+// (the tags in data-tags); extras are listed below the other songs when few of those match.
 (function () {
   'use strict';
+  var FEW = 10;
   var form = document.querySelector('form.search');
-  var list = document.querySelector('ul.songs');
-  if (!form || !list) return;
-  var input = form.querySelector('input');
+  var list = document.querySelector('ul.songs:not(.more)');
+  var more = document.querySelector('ul.songs.more');
+  if (!form || !list || !more) return;
+  var input = form.elements.q;
+  var extras = form.querySelector('input[type=checkbox][data-tag]');
+  var extrasTag = extras.dataset.tag;
+  var rule = document.querySelector('hr.more');
   var count = document.querySelector('.count');
   var empty = document.querySelector('.empty');
 
@@ -13,23 +19,62 @@
     return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   }
 
-  var items = Array.prototype.map.call(list.children, function (li) {
-    return { li: li, text: fold(li.textContent) };
-  });
+  // both lists in one, sorted by folded name
+  var items = Array.prototype.map.call(document.querySelectorAll('ul.songs li'), function (li) {
+    var tags = li.dataset.tags.split(' ');
+    return { li: li, text: fold(li.textContent), tags: tags, extra: tags.indexOf(extrasTag) >= 0 };
+  }).sort(function (a, b) { return a.text < b.text ? -1 : a.text > b.text ? 1 : 0; });
+
+  function language() {
+    return form.querySelector('input[name=lang]:checked').value;
+  }
+
+  function plural(n, word) {
+    return n + ' ' + word + (n === 1 ? '' : 's');
+  }
 
   function update() {
     var words = fold(input.value).split(/\s+/).filter(Boolean);
-    var shown = items.filter(function (item) {
-      var match = words.every(function (word) { return item.text.indexOf(word) >= 0; });
-      item.li.hidden = !match;
-      return match;
+    var lang = language();
+    var matching = items.filter(function (item) {
+      return (!lang || item.tags.indexOf(lang) >= 0) &&
+        words.every(function (word) { return item.text.indexOf(word) >= 0; });
     });
-    count.textContent = shown.length + (shown.length === 1 ? ' song' : ' songs');
-    empty.hidden = shown.length > 0;
-    return shown;
+    var main = matching.filter(function (item) { return extras.checked || !item.extra; });
+    var below = extras.checked || main.length >= FEW ? [] : matching.filter(function (item) { return item.extra; });
+    items.forEach(function (item) { item.li.hidden = true; });
+    main.forEach(function (item) { item.li.hidden = false; list.append(item.li); });
+    below.forEach(function (item) { item.li.hidden = false; more.append(item.li); });
+    rule.hidden = more.hidden = below.length === 0;
+    count.textContent = plural(main.length, 'song') + (below.length ? ', ' + plural(below.length, 'extra') : '');
+    empty.hidden = main.length + below.length > 0;
+    return main.concat(below);
+  }
+
+  // the facets live in the address, so a link or the back button keeps them
+  function save() {
+    var url = new URL(location.href);
+    if (extras.checked) url.searchParams.set(extras.name, '1');
+    else url.searchParams.delete(extras.name);
+    if (language()) url.searchParams.set('lang', language());
+    else url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url.href);
+  }
+
+  function load() {
+    var params = new URLSearchParams(location.search);
+    extras.checked = params.get(extras.name) === '1';
+    var radio = form.querySelector('input[name=lang][value="' + CSS.escape(params.get('lang') || '') + '"]') ||
+      form.querySelector('input[name=lang][value=""]');
+    radio.checked = true;
   }
 
   input.addEventListener('input', update);
+  form.addEventListener('change', function (event) {
+    if (event.target === input) return;
+    save();
+    update();
+  });
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     var shown = update();
@@ -43,6 +88,7 @@
     }
   });
 
+  load();
   form.hidden = false;
   update();
   // not on touch screens, where the on-screen keyboard would cover the list

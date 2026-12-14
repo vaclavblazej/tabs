@@ -34,7 +34,8 @@ English songs popular among Czechs); songs the owner likes but the general publi
 wouldn't look for go to `extras/`.
 
 An extras song in another language gets an `extras/<language>/` directory.
-If a new category directory is added, also register it in `scripts/build_site.py` (`CATEGORIES`).
+If a new category directory is added, also register it in `scripts/build_site.py` (`CATEGORIES`);
+a new language directory also goes in `LANGUAGES` there.
 
 ## `.tab` files
 
@@ -99,9 +100,11 @@ reference, is built by CI on every push to `main`. Python deps:
   `warning: LINE: msg` lines on stderr, exit 24 on a parse error) with the
   header block from `song_header.py` and "Edit on GitHub"/"Raw .tab" links
   (to the symlink target for covers),
-  song lists (home with all songs except `extras/` (`HIDDEN`), which
-  have an `extras/index.html` with all of them and links to their categories; one per category, and the
-  unlinked `all.html` kept for old links), a `404.html` with the song list
+  the home page with every song, each tagged with the folders of its path
+  (`data-tags="extras czech"`) for the search facets and extras in a second
+  list below a line, pages that redirect old list links (one per category,
+  `extras/index.html`, `all.html`) to the home page with the facets of
+  their folders (`?extras=1&lang=czech`; melodies only get `?extras=1`), a `404.html` with the home page's song list
   (its links resolve against `<base href>` = `SITE_URL`, so in a local
   preview it loads the live site), `review.html` (every non-symlink song with state,
   todos, build warnings, `check_headers.py` warnings and unchecked
@@ -174,8 +177,13 @@ reference, is built by CI on every push to `main`. Python deps:
 - `textsize.js` — A−/A+ buttons on song pages; scales only the tab's font
   size, kept in the browser.
 - `review.js` — sorting and filters on `review.html`.
-- `search.js` — search box on song lists; filters by title and artist,
-  ignoring case and diacritics. Focused on load where there is a mouse
+- `search.js` — search box on the song list; filters by title and artist,
+  ignoring case and diacritics, and by the facets: an Extras toggle (with it
+  off, extras are hidden, but when fewer than 10 other songs match, matching
+  extras are listed below them after a line) and a language choice
+  (All/Czech/English; a language hides songs without one, like melodies).
+  The facets are kept in the address
+  (`?extras=1&lang=czech`). Focused on load where there is a mouse
   (not on touch screens, where the keyboard would cover the list).
 - `measure_layout.py` — counts tabs that fit at phone, tablet, laptop and
   desktop sizes in headless Chrome.

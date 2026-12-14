@@ -4,7 +4,8 @@
 
 - The site (https://vaclavblazej.github.io/tabs/) is built and deployed by
   CI: song pages with transpose, English/German chord names, stage mode,
-  print and offline use, song lists with search, a settings menu,
+  print and offline use, a song list with search and facets (extras,
+  language), a settings menu,
   suggesting a change (a diff in a prefilled GitHub issue or email), and
   `review.html` with every song's todos and warnings.
   Details of each feature are in `AGENTS.md`.

@@ -44,8 +44,10 @@ CATEGORIES = [
     ('extras-english', ROOT / 'extras' / 'english', 'Extras: English'),
     ('melodies', ROOT / 'extras' / 'melodies', 'Extras: Melodies'),
 ]
-# left out of the home page's song list; reachable through their category pages
-HIDDEN = {'extras-czech', 'extras-english', 'melodies'}
+# each song is tagged with the folders of its path (extras/czech: extras, czech);
+# the search on the home page filters by these tags
+EXTRAS = 'extras'
+LANGUAGES = {'czech': 'Czech', 'english': 'English'}
 KINDS = {'melodies': 'guitar melody tab'}
 DOCS = [
     ('tab_format', 'Tab format', lambda: (ROOT / 'docs' / 'tab_format.md').read_text(encoding='utf-8')),
@@ -99,16 +101,53 @@ def link_list(items, cls=''):
     return f'<ul{attr}>\n{lis}\n</ul>'
 
 
-def song_list(items):
-    """The song links with a search box that search.js shows and uses to filter them."""
-    items = list(items)
-    count = f'{len(items)} song' + ('' if len(items) == 1 else 's')
+def tags(src):
+    return src.relative_to(ROOT).parts
+
+
+def faceted_list(songs):
+    """All songs with their tags, extras in a second list; search.js filters them by the facet
+    controls and shows extras below the other songs only when few of those match."""
+    everything = sorted(((slug, src, stem) for slug, src, _ in CATEGORIES for stem in songs[slug]),
+                        key=lambda s: sort_key(s[2]))
+
+    def lis(extras):
+        return '\n'.join(f'<li data-tags="{escape(" ".join(tags(src)))}">'
+                         f'<a href="{song_href(slug, stem)}">{escape(stem)}</a></li>'
+                         for slug, src, stem in everything if (EXTRAS in tags(src)) == extras)
+    main = sum(EXTRAS not in tags(src) for _, src, _ in everything)
+    present = {tag for _, src, _ in everything for tag in tags(src)}
+    languages = '\n'.join(f'<label><input type="radio" name="lang" value="{code}"> {escape(label)}</label>'
+                          for code, label in LANGUAGES.items() if code in present)
     return f"""<form class="search" role="search" hidden>
 <input type="search" name="q" placeholder="Search title or artist" aria-label="Search songs by title or artist" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" enterkeyhint="go">
+<div class="facets">
+<label class="toggle"><input type="checkbox" name="{EXTRAS}" data-tag="{EXTRAS}"> Extras</label>
+<fieldset class="choice"><legend class="visually-hidden">Language</legend>
+<label><input type="radio" name="lang" value="" checked> All</label>
+{languages}
+</fieldset>
+</div>
 </form>
-<p class="count" aria-live="polite">{count}</p>
-{link_list(items, 'songs')}
+<p class="count" aria-live="polite">{main} song{'' if main == 1 else 's'}</p>
+<ul class="songs">
+{lis(False)}
+</ul>
+<hr class="more">
+<ul class="songs more" aria-label="Extras">
+{lis(True)}
+</ul>
 <p class="empty" hidden>No song matches the search.</p>"""
+
+
+def redirect(title, target, depth):
+    """A page kept so old links work; it sends the reader to the home page with the matching facets."""
+    up = '../' * depth
+    url = escape(up + target)
+    body = f'<h1>{escape(title)}</h1>\n<p>This list is now on the <a href="{url}">home page</a>.</p>'
+    html = page(title, body, depth)
+    charset = '<meta charset="utf-8">\n'
+    return html.replace(charset, f'{charset}<meta http-equiv="refresh" content="0; url={url}">\n', 1)
 
 
 def fit_tabs(fragment):
@@ -224,36 +263,18 @@ def build_songs(out):
 
 
 def build_lists(out, songs):
-    for slug, _, label in CATEGORIES:
-        body = f'<h1>{escape(label)}</h1>\n' + song_list((quote(stem) + '.html', stem) for stem in songs[slug])
-        description = f'{label}: guitar tabs.' if slug in KINDS else f'{label} songs with guitar chords and lyrics.'
-        (out / slug / 'index.html').write_text(page(label, body, 1, LIST_SCRIPTS, description=description),
+    # the song lists of old links, now home page searches
+    for slug, src, label in CATEGORIES:
+        query = '&'.join([f'{EXTRAS}=1'] * (EXTRAS in tags(src))
+                         + [f'lang={tag}' for tag in tags(src) if tag in LANGUAGES])
+        (out / slug / 'index.html').write_text(redirect(label, 'index.html' + '?' * bool(query) + query, 1),
                                                encoding='utf-8')
-
-    everything = sorted(((slug, stem) for slug in songs if slug not in HIDDEN for stem in songs[slug]),
-                        key=lambda s: sort_key(s[1]))
-    all_songs = song_list((song_href(slug, stem), stem) for slug, stem in everything)
-    # not linked any more (home lists all songs); kept so old links work
-    (out / 'all.html').write_text(page('All songs', '<h1>All songs</h1>\n' + all_songs, 0, LIST_SCRIPTS),
-                                  encoding='utf-8')
-
-    hidden = [(slug, label) for slug, _, label in CATEGORIES if slug in HIDDEN]
-    extras = sorted(((slug, stem) for slug, _ in hidden for stem in songs[slug]), key=lambda s: sort_key(s[1]))
+    (out / 'all.html').write_text(redirect('All songs', 'index.html', 0), encoding='utf-8')
     (out / 'extras').mkdir()
-    body = ('<h1>Extras</h1>\n'
-            + link_list(((f'../{slug}/index.html', f'{label.removeprefix("Extras: ")} ({len(songs[slug])})')
-                         for slug, label in hidden), 'categories')
-            + '\n' + song_list((song_href(slug, stem, '../'), stem) for slug, stem in extras))
-    (out / 'extras' / 'index.html').write_text(
-        page('Extras', body, 1, LIST_SCRIPTS, description='Extras: less known songs and guitar melodies.'),
-        encoding='utf-8')
+    (out / 'extras' / 'index.html').write_text(redirect('Extras', f'index.html?{EXTRAS}=1', 1), encoding='utf-8')
 
-    categories = link_list([(f'{slug}/index.html', f'{label} ({len(songs[slug])})')
-                            for slug, _, label in CATEGORIES if slug not in HIDDEN]
-                           + [('extras/index.html', f'Extras ({len(extras)})')], 'categories')
+    all_songs = faceted_list(songs)
     body = f"""<h1 class="visually-hidden">Tabs</h1>
-{categories}
-<h2>Songs</h2>
 {all_songs}
 <h2>Documentation</h2>
 <p><a href="docs/index.html">Tab format and header reference</a></p>
