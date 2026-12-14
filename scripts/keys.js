@@ -5,7 +5,8 @@
   document.addEventListener('keydown', function (event) {
     var target = event.target;
     if (document.querySelector('dialog[open]')) return;
-    if (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+    if (target.isContentEditable || /^(TEXTAREA|SELECT)$/.test(target.tagName)) return;
+    if (target.tagName === 'INPUT' && !/^(checkbox|radio)$/.test(target.type)) return;
     // AltGr reports Ctrl+Alt on Windows; it types [ ] on Czech and German layouts
     if (event.metaKey || ((event.ctrlKey || event.altKey) && !event.getModifierState('AltGraph'))) return;
     var key = event.key === '+' ? 'Plus' : event.key;
