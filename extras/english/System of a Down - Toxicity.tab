@@ -4,6 +4,7 @@ artist: System of a Down
 capo: 0
 pitch: 0
 tuning: standard
+key: Cm
 status:
   state: review
   todo:
@@ -12,6 +13,7 @@ status:
     - chords in 2nd [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
     - chords in 2nd [Chorus], 3rd [Chorus] copied automatically from 1st [Chorus] (same number of lines, placed by word position); check them against the recording
     - add chords above the lyrics of [Outro] (no chords written there; put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://genius.com/System-of-a-down-toxicity-lyrics
     used: [lyrics]

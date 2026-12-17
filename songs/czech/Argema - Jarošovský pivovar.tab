@@ -4,6 +4,7 @@ artist: Argema
 capo: 0
 pitch: 0
 tuning: standard
+key: G
 time: 3/4
 tempo: 128
 status:
@@ -14,6 +15,7 @@ status:
     - verify chord changes against the sung syllables
     - check the second Em in the chorus (one chart uses E) and the length of the intro and interlude
     - check whether the recording has an extra unaccompanied chorus before the last chorus
+    - check key (guessed from the chords)
 source:
   - url: https://www.argema.cz/skladby/jarosovsky-pivovar
     used: [lyrics, structure]

@@ -4,6 +4,7 @@ artist: Kabát
 capo: 0
 pitch: 0
 tuning: standard
+key: A
 status:
   state: review
   todo:
@@ -11,6 +12,7 @@ status:
     - review the whole tab against the recording
     - add chords above the lyrics of [Verse 2], [Verse 3], [repeat Verse 2], [repeat Verse 3] (no chords written there; put "-" on the chord line where no chords play)
     - add chords above the lyric lines without a chord line in [Verse 1], [repeat Verse 1] (put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/kabat/saman
     used: [chords]

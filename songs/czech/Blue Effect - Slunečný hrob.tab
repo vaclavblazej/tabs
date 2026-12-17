@@ -4,12 +4,14 @@ artist: Blue Effect
 capo: 0
 pitch: 0
 tuning: standard
+key: F#m
 time: 4/4
 tempo: 85
 status:
   state: review
   todo:
     - check pitch against the recording (sounds slightly off standard pitch)
+    - check key (guessed from the chords)
 source:
   - url: https://www.brnkni.cz/b/blue-effect/slunecny-hrob/
 media:

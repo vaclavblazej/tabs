@@ -4,12 +4,14 @@ artist: Chinaski
 capo: 0
 pitch: 0
 tuning: standard
+key: D
 status:
   state: review
   todo:
     - original recording is tuned -1; check pitch
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/chinaski/vino
 media:

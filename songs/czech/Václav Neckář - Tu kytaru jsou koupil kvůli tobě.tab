@@ -4,12 +4,14 @@ artist: Václav Neckář
 capo: 0
 pitch: 0
 tuning: standard
+key: D
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - check whether B means Bb (Czech B = Bb) in the last two chord lines (D B7, Bb B C)
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/vaclav-neckar/tu-kytaru-jsem-koupil-kvuli-tobe
 ---

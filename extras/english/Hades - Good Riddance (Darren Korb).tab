@@ -4,6 +4,7 @@ artist: Hades
 capo: 0
 pitch: 0
 tuning: standard
+key: Cm
 status:
   state: review
   todo:
@@ -11,6 +12,7 @@ status:
     - review the whole tab against the recording
     - chords in [Verse 2] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
     - add chords above the lyric lines without a chord line in [Verse 3] (put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/misc-computer-games/hades-good-riddance-tabs-3363956
   - url: https://www.youtube.com/watch?v=dnq8dZYH_tg

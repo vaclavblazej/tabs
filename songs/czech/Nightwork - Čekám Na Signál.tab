@@ -4,6 +4,7 @@ artist: Nightwork
 capo: 0
 pitch: 0
 tuning: standard
+key: C
 status:
   state: review
   todo:
@@ -12,6 +13,7 @@ status:
     - "[Chorus 2] (1 tone up): chords B G#m C#7 F7 do not match the chorus A F#m Bm7 E moved up a tone (B G#m C#m7 F#); check"
     - chords in 2nd [Chorus] copied automatically from [Chorus 2] (same number of lines, placed by word position); check them against the recording
     - add chords above the lyric lines without a chord line in [pre-Verse], 1st [Chorus], [repeat pre-Verse] (put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/nightwork/cekam-na-signal
 media:

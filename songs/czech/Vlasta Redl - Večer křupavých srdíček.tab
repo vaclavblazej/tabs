@@ -4,6 +4,7 @@ artist: Vlasta Redl
 capo: 0
 pitch: 0
 tuning: standard
+key: G
 time: 4/4
 tempo: 70
 status:
@@ -14,6 +15,7 @@ status:
     - verify chord changes against the sung syllables
     - check the simplified verse voicings and the outro bass notes
     - check the first word of verse 3 against the recording (the artist's lyrics page differs from the chord chart)
+    - check key (guessed from the chords)
 source:
   - url: https://www.redl.cz/desky/vlasta-redl-stare-pecky/text/vecer-krupavych-srdicek
     used: [lyrics, structure]

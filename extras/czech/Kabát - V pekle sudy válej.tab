@@ -4,12 +4,14 @@ artist: Kabát
 capo: 0
 pitch: 0
 tuning: standard
+key: G
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - add chords above the lyrics of [Verse 1], [Verse 2], [Verse 3], [Verse 4], [Verse 5] (no chords written there; put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/kabat/v-pekle-sudy-valej
 ---

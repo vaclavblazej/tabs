@@ -4,6 +4,7 @@ artist: Waldemar Matuška
 capo: 0
 pitch: 0
 tuning: standard
+key: G
 status:
   state: review
   todo:
@@ -12,6 +13,7 @@ status:
     - review the chords against the alternate YouTube version
     - "[repeat Chorus 1]: label chords \"G Em Am C Am D7 G G\" from the repeat and the chord lines copied from [Chorus 1] both apply; keep one"
     - "[repeat Chorus 2]: label chords \"G Em Am C Am D7 G G\" from the repeat and the chord lines copied from [Chorus 2] both apply; keep one"
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/waldemar-matuska/tisic-mil
 media:

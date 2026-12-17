@@ -4,6 +4,7 @@ artist: Hop Trop
 capo: 0
 pitch: 0
 tuning: standard
+key: A
 time: 4/4
 tempo: 115
 status:
@@ -13,6 +14,7 @@ status:
     - check capo, pitch, tuning, time and tempo against the recording
     - verify chord changes against the sung syllables
     - check the intro and the placement of the descending C#m to Cm to Bm change
+    - check key (guessed from the chords)
 source:
   - url: https://www.youtube.com/watch?v=plgFQPmf-DU
     used: [lyrics, structure]

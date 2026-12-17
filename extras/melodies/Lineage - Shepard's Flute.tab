@@ -4,11 +4,13 @@ artist: Lineage
 capo: 0
 pitch: 0
 tuning: standard
+key: Em
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check key (guessed from the chords)
 media:
   - url: https://www.youtube.com/watch?v=CBVXNJHrEwU
     type: audio

@@ -4,6 +4,7 @@ artist: The Monkees
 capo: 0
 pitch: -1
 tuning: standard
+key: C
 status:
   state: incomplete
   todo:
@@ -12,6 +13,7 @@ status:
     - review the whole tab against the recording
     - "[Chorus end]: check the ending; the tab had \"[2x repeat Chorus]\" then \"...\", \"Of doubt in my mind.\" and the new lines (one full chorus and then this end, or both choruses changed?)"
     - add chords above the lyric lines without a chord line in [Chorus end] (put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 media:
   - url: https://www.youtube.com/watch?v=_DQBtCW_1i8
     type: audio

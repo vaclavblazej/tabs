@@ -4,12 +4,14 @@ artist: Kryštof
 capo: 0
 pitch: 0
 tuning: standard
+key: E
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "[repeat Verse]: label chords \"C#m  E A B  [4x]\" from the repeat and the chord lines copied from [Verse] both apply; keep one"
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/krystof/zeny
   - url: https://tabs.ultimate-guitar.com/tab/4956133

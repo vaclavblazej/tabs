@@ -4,6 +4,7 @@ artist: Mike Oldfield ft. Maggie Reilly
 capo: 4
 pitch: 0
 tuning: standard
+key: Am
 status:
   state: review
   todo:
@@ -12,6 +13,7 @@ status:
     - chords in [Verse 2], [Verse 3] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
     - add chords above the lyrics of [Outro] (no chords written there; put "-" on the chord line where no chords play)
     - add chords above the lyric lines without a chord line in [Verse 4 & Solo] (put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/mike-oldfield/moonlight-shadow-chords-969267
 media:

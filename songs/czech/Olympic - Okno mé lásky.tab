@@ -4,12 +4,14 @@ artist: Olympic
 capo: 0
 pitch: 0
 tuning: standard
+key: C
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "[repeat guitar Solo]: its label line replaced the chords \"C Am F C  [2x]\" of [guitar Solo] with \"C Am F C  [3x]\"; check it"
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/olympic/okno-me-lasky
   - url: https://supermusic.cz/skupina.php?idpiesne=161749

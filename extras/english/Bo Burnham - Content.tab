@@ -4,11 +4,13 @@ artist: Bo Burnham
 capo: 0
 pitch: 0
 tuning: standard
+key: E
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check key (guessed from the chords)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/bo-burnham/inside-chords-3756128
     author: ladybugfan1515

@@ -4,12 +4,14 @@ artist: UDG
 capo: 0
 pitch: 0
 tuning: standard
+key: D
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - add chords above the lyrics of [Verse 2] (no chords written there; put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/udg/hvezdar
 media:

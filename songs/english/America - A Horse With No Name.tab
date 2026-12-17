@@ -4,11 +4,13 @@ artist: America
 capo: 0
 pitch: 0
 tuning: standard
+key: Em
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check key (guessed from the chords)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/america/a-horse-with-no-name-chords-59609
 media:

@@ -4,12 +4,14 @@ artist: Jaromír Nohavica
 capo: 0
 pitch: 0
 tuning: standard
+key: Em
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - chords in 2nd [Verse], 3rd [Verse], 4th [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/jarek-nohavica/u-nas-na-severu
 media:

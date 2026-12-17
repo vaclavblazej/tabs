@@ -4,11 +4,13 @@ artist: Lucie
 capo: 0
 pitch: 0
 tuning: standard
+key: G
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check key (guessed from the chords)
 source:
   - url: https://supermusic.cz/skupina.php?idpiesne=2171&sid=
 media:

@@ -4,6 +4,7 @@ artist: Red Hot Chili Peppers
 capo: 0
 pitch: 0
 tuning: standard
+key: Am
 status:
   state: review
   todo:
@@ -12,6 +13,7 @@ status:
     - chords in 2nd [Pre-Chorus], 3rd [Pre-Chorus] copied automatically from 1st [Pre-Chorus] (same number of lines, placed by word position); check them against the recording
     - chords in 2nd [Chorus], 3rd [Chorus] copied automatically from 1st [Chorus] (same number of lines, placed by word position); check them against the recording
     - add chords above the lyrics of 1st [Verse], 2nd [Verse], 3rd [Verse] (no chords written there; put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/red-hot-chili-peppers/californication-tabs-202766
   - url: https://genius.com/Red-hot-chili-peppers-californication-lyrics

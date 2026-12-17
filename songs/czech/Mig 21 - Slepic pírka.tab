@@ -4,11 +4,13 @@ artist: Mig 21
 capo: 0
 pitch: 0
 tuning: standard
+key: A
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/mig-21/slepic-pirka
 media:

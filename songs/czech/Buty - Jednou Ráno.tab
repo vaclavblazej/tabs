@@ -4,11 +4,13 @@ artist: Buty
 capo: 0
 pitch: 0
 tuning: standard
+key: Gm
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/buty/jednou-rano
   - url: https://www.youtube.com/watch?v=k3xFvP38LiU

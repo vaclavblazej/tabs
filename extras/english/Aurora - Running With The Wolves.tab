@@ -4,6 +4,7 @@ artist: Aurora
 capo: 0
 pitch: 0
 tuning: standard
+key: Dm
 status:
   state: review
   todo:
@@ -12,6 +13,7 @@ status:
     - "1st [repeat Chorus]: label line joins \"A# Gm Dm F\" of [Chorus] and \"[2x]\" of the repeat; check what it means"
     - "2nd [repeat Chorus]: label line joins \"A# Gm Dm F\" of [Chorus] and \"[4x]\" of the repeat; check what it means"
     - add chords above the lyrics of [easier version] (no chords written there; put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/aurora/running-with-the-wolves-chords-1746035
 media:

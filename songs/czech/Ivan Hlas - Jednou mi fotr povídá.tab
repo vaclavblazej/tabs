@@ -4,6 +4,7 @@ artist: Ivan Hlas
 capo: 0
 pitch: 0
 tuning: standard
+key: A
 status:
   state: review
   todo:
@@ -11,6 +12,7 @@ status:
     - review the whole tab against the recording
     - chords in [Verse 2], [Verse 3] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
     - add chords above the lyric lines without a chord line in 2nd [repeat Chorus] (put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/ivan-hlas/jednou-mi-fotr-povida
 media:

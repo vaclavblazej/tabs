@@ -4,12 +4,14 @@ artist: Eiffel 65
 capo: 0
 pitch: 0
 tuning: standard
+key: Gm
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - add chords above the lyrics of [Verse 4] (no chords written there; put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/eiffel-65/blue-chords-1069218
 media:

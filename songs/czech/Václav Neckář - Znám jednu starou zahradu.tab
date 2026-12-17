@@ -4,6 +4,7 @@ artist: Václav Neckář
 capo: 0
 pitch: 0
 tuning: standard
+key: G
 status:
   state: review
   todo:
@@ -11,6 +12,7 @@ status:
     - review the whole tab against the recording
     - check G4 in Verse 1, it probably means Gsus4
     - add chords above the lyric lines without a chord line in [Verse 1] (put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/vaclav-neckar/znam-jednu-starou-zahradu
 media:

@@ -4,12 +4,14 @@ artist: Divokej Bill
 capo: 0
 pitch: 0
 tuning: standard
+key: Am
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "[Ending]: write out the real order of the interlaced Chorus and Verse 1 lines"
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/divokej-bill/pocit
 media:

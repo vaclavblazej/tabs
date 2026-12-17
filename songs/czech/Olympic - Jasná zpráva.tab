@@ -4,6 +4,7 @@ artist: Olympic
 capo: 0
 pitch: 0
 tuning: standard
+key: G
 status:
   state: review
   todo:
@@ -12,6 +13,7 @@ status:
     - "last [repeat Intro Solo]: check how many times it is played (the tab said \"[2x repeat Solo] ... [2x]\")"
     - "1st [repeat Intro Solo]: its label line replaced the chords \"G Em.C. D Am.C. G  [2x]\" of [Intro Solo] with \"G Em. C. D Am. C. G\"; check it"
     - "2nd [repeat Intro Solo]: its label line replaced the chords \"G Em.C. D Am.C. G  [2x]\" of [Intro Solo] with \"G Em. C. D Am. C. G  [2x]\"; check it"
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/olympic/jasna-zprava
   - url: https://supermusic.cz/skupina.php?idpiesne=53215

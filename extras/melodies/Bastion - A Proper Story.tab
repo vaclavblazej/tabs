@@ -4,11 +4,13 @@ artist: Bastion
 capo: 3
 pitch: 0
 tuning: standard
+key: Am
 status:
   state: review
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check key (guessed from the chords)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/misc-computer-games/bastion-a-proper-story-tabs-1174543
 ---

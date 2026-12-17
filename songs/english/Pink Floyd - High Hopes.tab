@@ -4,6 +4,7 @@ artist: Pink Floyd
 capo: 0
 pitch: 0
 tuning: standard
+key: Cm
 status:
   state: review
   todo:
@@ -12,6 +13,7 @@ status:
     - chords in 2nd [Verse], 3rd [Verse], 4th [Verse] copied automatically from 1st [Verse] (same number of lines, placed by word position); check them against the recording
     - chords in 2nd [Verse v2] copied automatically from 1st [Verse v2] (same number of lines, placed by word position); check them against the recording
     - add chords above the lyrics of 2nd [Chorus] (no chords written there; put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/pink-floyd/high-hopes-chords-1407550
   - url: https://www.bigchords.com/pink_floyd_chords/high_hopes_tab.html

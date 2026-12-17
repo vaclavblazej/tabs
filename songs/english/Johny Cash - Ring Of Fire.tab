@@ -4,6 +4,7 @@ artist: Johny Cash
 capo: 0
 pitch: 0
 tuning: standard
+key: G
 status:
   state: review
   todo:
@@ -11,6 +12,7 @@ status:
     - review the whole tab against the recording
     - chords in [Verse 2] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
     - add chords above the lyrics of [Outro] (no chords written there; put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/johnny-cash/ring-of-fire
 media:

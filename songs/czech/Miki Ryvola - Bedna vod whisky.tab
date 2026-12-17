@@ -4,12 +4,14 @@ artist: Miki Ryvola
 capo: 0
 pitch: 0
 tuning: standard
+key: Am
 status:
   state: review
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - "[Chorus alt end]: check the chords of the last line (the source wrote it as \"... tak kopni do tý bedny.\" with A and D)"
+    - check key (guessed from the chords)
 media:
   - url: https://www.youtube.com/watch?v=bDSNVdsHbqA
     type: audio

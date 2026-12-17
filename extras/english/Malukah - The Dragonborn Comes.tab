@@ -4,12 +4,14 @@ artist: Malukah
 capo: 2
 pitch: 0
 tuning: standard
+key: Bm
 status:
   state: review
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - add chords above the lyric lines without a chord line in 1st [Chorus], [repeat Chorus] (put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/malukah/the-dragonborn-comes-tabs-1423606
     note: by user 'i am steve [a]'

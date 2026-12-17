@@ -4,12 +4,14 @@ artist: Alt-J
 capo: 0
 pitch: 0
 tuning: drop D
+key: F
 status:
   state: review
   todo:
     - check capo and pitch against the recording (defaults)
     - review the whole tab against the recording
     - add chords above the lyric lines without a chord line in [Verse 1], [Bridge], [Outro] (put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://tabs.ultimate-guitar.com/tab/alt-j/breezeblocks-chords-1169023
 media:

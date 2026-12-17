@@ -4,6 +4,7 @@ artist: Metallica
 capo: 0
 pitch: 0
 tuning: standard
+key: Em
 status:
   state: review
   todo:
@@ -12,6 +13,7 @@ status:
     - chords in 1st [Verse 2], 1st [Verse 3], 2nd [Verse 1], 2nd [Verse 2], 2nd [Verse 3], 3rd [Verse 1] copied automatically from 1st [Verse 1] (same number of lines, placed by word position); check them against the recording
     - chords in 2nd [Chorus] copied automatically from 1st [Chorus] (same number of lines, placed by word position); check them against the recording
     - add chords above the lyrics of [More Chorus] (no chords written there; put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 media:
   - url: https://www.youtube.com/watch?v=tAGnKpE4NCI
     type: video

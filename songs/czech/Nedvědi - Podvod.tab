@@ -4,11 +4,13 @@ artist: Nedvědi
 capo: 2
 pitch: 0
 tuning: standard
+key: Em
 status:
   state: review
   todo:
     - check pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check key (guessed from the chords)
 source:
   - url: https://www.youtube.com/watch?v=OoCNvcBMP8E
 media:

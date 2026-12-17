@@ -4,12 +4,14 @@ artist: Two Steps From Hell
 capo: 0
 pitch: 0
 tuning: standard
+key: Dm
 status:
   state: incomplete
   todo:
     - check capo, pitch and tuning against the recording (defaults)
     - review the whole tab against the recording
     - a part is missing between [Part 3] and [Part 4] (the tab only said "TODO" there)
+    - check key (guessed from the chords)
 ---
 
 [Part 1]

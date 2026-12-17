@@ -4,6 +4,7 @@ artist: Arakain
 capo: 0
 pitch: -1
 tuning: standard
+key: Em
 status:
   state: review
   todo:
@@ -11,6 +12,7 @@ status:
     - review the whole tab against the recording
     - chords in [Verse 2], [Verse 4] copied automatically from [Verse 1] (same number of lines, placed by word position); check them against the recording
     - add chords above the lyric lines without a chord line in [Chorus], [Verse 3], 1st [repeat Chorus], 2nd [repeat Chorus], 3rd [repeat Chorus] (put "-" on the chord line where no chords play)
+    - check key (guessed from the chords)
 source:
   - url: https://pisnicky-akordy.cz/arakain/apage-satanas
   - url: https://youtu.be/oOtoSHttBRo?t=330

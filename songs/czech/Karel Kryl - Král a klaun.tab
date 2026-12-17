@@ -4,11 +4,13 @@ artist: Karel Kryl
 capo: 0
 pitch: -1
 tuning: standard
+key: G
 status:
   state: review
   todo:
     - check capo and tuning against the recording (defaults)
     - review the whole tab against the recording
+    - check key (guessed from the chords)
 media:
   - url: https://www.youtube.com/watch?v=Wj8BuvEj56I
     type: video
