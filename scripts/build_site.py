@@ -264,7 +264,8 @@ def build_songs(out):
             else:
                 fragment = f'{i18n.tag("p", "song.convertFailed")}\n<pre>\n{escape(text)}</pre>'
             rel = path.resolve().relative_to(ROOT).as_posix()
-            body = f'''<main data-source="{escape(rel)}">
+            key = f' data-key="{escape(str(data["key"]))}"' if 'key' in data else ''
+            body = f'''<main data-source="{escape(rel)}"{key}>
 <h1{lang_attr}>{escape(stem)}</h1>
 {same_as(path, pages)}<div class="song-toolbar">
 {header}
@@ -421,6 +422,9 @@ def main(argv):
     songs, records = build_songs(out)
     for name in SONG_SCRIPTS + LIST_SCRIPTS + REVIEW_SCRIPTS + ASSETS:
         shutil.copy(SCRIPTS / name, out / name)
+    transpose = (SCRIPTS / 'transpose.js').read_text(encoding='utf-8')
+    difficulty = json.dumps(json.loads((SCRIPTS / 'chord_difficulty.json').read_text(encoding='utf-8')), ensure_ascii=False)
+    (out / 'transpose.js').write_text(transpose.replace('null /* chord_difficulty.json */', difficulty), encoding='utf-8')
     (out / 'i18n.js').write_text(i18n.script((SCRIPTS / 'i18n.js').read_text(encoding='utf-8')), encoding='utf-8')
     build_lists(out, songs)
     build_review(out, records)

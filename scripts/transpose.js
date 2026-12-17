@@ -26,9 +26,10 @@
     return names[((s % 12) + 12) % 12];
   }
 
-  // The song's key is guessed from its first chord: a minor chord stands for
-  // its relative major. The transposed key decides between sharps and flats.
-  var first = pres[0].querySelector('.chord').textContent;
+  // The song's key is the header's key, or else its first chord; a minor key
+  // stands for its relative major. The transposed key decides between sharps and flats.
+  var main = document.querySelector('main[data-key]');
+  var first = main ? main.dataset.key : pres[0].querySelector('.chord').textContent.trim();
   function namesFor(offset) {
     var m = CHORD.exec(first);
     if (!m) return NAMES.sharp;
@@ -121,6 +122,69 @@
     } catch (e) { /* storage unavailable */ }
   }
 
+  // How hard the song is to play in each key: chord levels 1-5 from
+  // chord_difficulty.json (build_site.py fills DIFFICULTY in).
+  var DIFFICULTY = null /* chord_difficulty.json */;
+  var ENHARMONIC = { 'C#': 'Db', 'Db': 'C#', 'D#': 'Eb', 'Eb': 'D#', 'F#': 'Gb', 'Gb': 'F#', 'G#': 'Ab', 'Ab': 'G#', 'A#': 'Bb', 'Bb': 'A#' };
+  var used = {};
+  blocks.forEach(function (nodes) {
+    nodes.forEach(function (item) {
+      var node = item.node;
+      if (node.nodeType !== 1 || !node.classList.contains('chord')) return;
+      var chord = item.text.trim().replace(/\?$/, '');
+      if (CHORD.test(chord)) used[chord] = (used[chord] || 0) + 1;
+    });
+  });
+
+  function lookup(root, rest, bass) {
+    var table = DIFFICULTY.chords;
+    var roots = [root, ENHARMONIC[root]];
+    var basses = bass ? [bass, ENHARMONIC[bass]] : [null];
+    for (var i = 0; i < roots.length; i++) {
+      for (var j = 0; j < basses.length; j++) {
+        if (!roots[i] || (bass && !basses[j])) continue;
+        var level = table[roots[i] + rest + (basses[j] ? '/' + basses[j] : '')];
+        if (level) return level;
+      }
+    }
+    return 0;
+  }
+
+  // a chord missing from the table counts as its plain triad
+  function level(chord) {
+    var m = CHORD.exec(chord);
+    if (!m) return 0;
+    return lookup(m[1], m[2], m[3]) || lookup(m[1], m[2]) ||
+      (/dim|aug/.test(m[2]) ? 3 : lookup(m[1], /^m(?!aj)/.test(m[2]) ? 'm' : '')) || 4;
+  }
+
+  // mostly the average chord, partly the hardest one; a chord played
+  // more often weighs only slightly more (16 times = twice once)
+  function difficulty(offset) {
+    var sum = 0, weights = 0, max = 0;
+    Object.keys(used).forEach(function (chord) {
+      var l = level(transpose(chord, offset, NAMES.sharp));
+      var w = Math.pow(used[chord], 0.25);
+      sum += l * w;
+      weights += w;
+      max = Math.max(max, l);
+    });
+    return weights ? 0.6 * sum / weights + 0.4 * max : 0;
+  }
+
+  // green (1) to red (5)
+  function hue(d) {
+    return Math.round(120 * (5 - Math.max(1, Math.min(5, d))) / 4);
+  }
+
+  function key(offset) {
+    return transpose(first, offset, namesFor(offset));
+  }
+
+  function signed(n) {
+    return n > 0 ? '+' + n : n < 0 ? '−' + -n : '0';
+  }
+
   function button(label, name, title) {
     var b = document.createElement('button');
     b.type = 'button';
@@ -130,35 +194,138 @@
     return b;
   }
 
+  function dot(d) {
+    var span = document.createElement('span');
+    span.className = 'key-dot';
+    span.setAttribute('aria-hidden', 'true');
+    if (d) span.style.setProperty('--hue', hue(d));
+    return span;
+  }
+
   var offset = load();
-  var box = document.createElement('p');
+  var rated = DIFFICULTY && Object.keys(used).length;
+  var box = document.createElement('div');
   box.className = 'transpose';
   box.setAttribute('role', 'group');
   i18n.bind(box, 'aria-label', 'transpose.label');
   var down = button('−1', 'transpose.down', 'transpose.downTitle');
-  var reset = button('0', 'transpose.reset', 'transpose.resetTitle');
   var up = button('+1', 'transpose.up', 'transpose.upTitle');
+  var reset = button('0', 'transpose.reset', 'transpose.resetTitle');
   down.setAttribute('aria-keyshortcuts', '-');
-  reset.setAttribute('aria-keyshortcuts', '0');
   up.setAttribute('aria-keyshortcuts', 'Plus =');
+  reset.setAttribute('aria-keyshortcuts', '0');
+  // only for the 0 key; the menu shows the original key
+  reset.className = 'visually-hidden';
+  reset.tabIndex = -1;
+
+  // the key menu: every key from a fifth down to a fifth up, highest first
+  var menu = document.createElement('div');
+  menu.className = 'menu key-menu';
+  var toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'key-toggle';
+  toggle.setAttribute('aria-haspopup', 'true');
+  toggle.setAttribute('aria-expanded', 'false');
+  i18n.bind(toggle, 'title', rated ? 'transpose.chooseRated' : 'transpose.choose');
+  var list = document.createElement('div');
+  list.className = 'menu-list';
+  list.hidden = true;
+  var heading = i18n.bind(document.createElement('p'), 'text', rated ? 'transpose.chooseRated' : 'transpose.choose');
+  heading.className = 'menu-heading';
+  list.append(heading);
+  var options = [];
+  for (var o = 6; o >= -5; o--) {
+    var item = document.createElement('button');
+    item.type = 'button';
+    item.dataset.offset = o;
+    var d = rated ? difficulty(o) : 0;
+    var shift = document.createElement('span');
+    shift.className = 'key-shift';
+    shift.textContent = signed(o);
+    var keyName = document.createElement('span');
+    keyName.className = 'key-name chord';
+    item.append(dot(d), shift, keyName);
+    if (d) {
+      var score = document.createElement('span');
+      score.className = 'key-score';
+      score.textContent = d.toFixed(1);
+      i18n.bind(score, 'title', 'transpose.score', { d: d.toFixed(1) });
+      item.append(score);
+    }
+    item.addEventListener('click', function () {
+      set(parseInt(this.dataset.offset, 10), true);
+      close();
+      toggle.focus();
+    });
+    list.append(item);
+    options.push(item);
+  }
+  menu.append(toggle, list);
+
+  function open() {
+    list.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    (list.querySelector('[aria-pressed="true"]') || options[0]).focus();
+  }
+  function close() {
+    list.hidden = true;
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  toggle.addEventListener('click', function () {
+    if (list.hidden) open();
+    else close();
+  });
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target)) close();
+  });
+  menu.addEventListener('keydown', function (e) {
+    if (list.hidden) return;
+    if (e.key === 'Escape') {
+      close();
+      toggle.focus();
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      var i = options.indexOf(document.activeElement);
+      options[(i + (e.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length].focus();
+      e.preventDefault();
+    }
+  });
+  menu.addEventListener('focusout', function (e) {
+    if (!menu.contains(e.relatedTarget)) close();
+  });
+
   var status = document.createElement('span');
   status.className = 'visually-hidden';
   status.setAttribute('aria-live', 'polite');
-  box.append(i18n.bind(document.createElement('span'), 'text', 'transpose.label'), ' ', down, ' ', reset, ' ', up, status);
+  box.append(i18n.bind(document.createElement('span'), 'text', 'transpose.label'), ' ', down, ' ', menu, ' ', up, reset, status);
+
+  // key names follow the chord notation setting, like the chords in the tab
+  function labels() {
+    options.forEach(function (item) {
+      item.querySelector('.key-name').textContent = localize(key(parseInt(item.dataset.offset, 10)));
+    });
+    var d = rated ? difficulty(offset) : 0;
+    toggle.replaceChildren(dot(d), signed(offset) + ' ', Object.assign(document.createElement('span'), { className: 'chord', textContent: localize(key(offset)) }));
+    var args = { s: signed(offset), key: localize(key(offset)) };
+    i18n.bind(toggle, 'aria-label', d ? 'transpose.nowRated' : 'transpose.now', Object.assign(args, { d: d.toFixed(1) }));
+  }
 
   function set(value, announce) {
     offset = Math.max(-MAX, Math.min(MAX, value));
-    reset.textContent = offset > 0 ? '+' + offset : offset < 0 ? '−' + -offset : '0';
-    var args = { n: Math.abs(offset), s: reset.textContent };
-    i18n.bind(reset, 'aria-label', offset ? 'transpose.resetNow' : 'transpose.reset', args);
+    var args = { n: Math.abs(offset), s: signed(offset) };
     if (announce) status.textContent = i18n.t(offset ? 'transpose.status' : 'transpose.original', args);
     var focused = document.activeElement;
     reset.disabled = !offset;
     down.disabled = offset <= -MAX;
     up.disabled = offset >= MAX;
     // a button disabled under keyboard focus would drop the focus to the page
-    if (focused && focused.disabled) (focused === reset ? up : reset).focus();
+    if (focused && focused.disabled) toggle.focus();
+    // keys an octave apart are the same menu entry
+    var same = ((offset + 5) % 12 + 12) % 12 - 5;
+    options.forEach(function (item) {
+      item.setAttribute('aria-pressed', String(parseInt(item.dataset.offset, 10) === same));
+    });
     render(offset);
+    labels();
     save(offset);
   }
 
@@ -167,7 +334,7 @@
   reset.addEventListener('click', function () { set(0, true); });
 
   document.querySelector('.song-controls').append(box);
-  document.addEventListener('notationchange', function () { render(offset); });
+  document.addEventListener('notationchange', function () { render(offset); labels(); });
   document.addEventListener('langchange', function () { status.textContent = ''; });
   set(offset);
 })();

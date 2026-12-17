@@ -95,6 +95,7 @@
   "play.capo": {"en": "capo", "cs": "kapodastr"},
   "play.pitch": {"en": "pitch", "cs": "posun"},
   "play.tuning": {"en": "tuning", "cs": "ladění"},
+  "play.key": {"en": "key", "cs": "tónina"},
   "play.time": {"en": "time", "cs": "takt"},
   "play.tempo": {"en": "tempo", "cs": "tempo"},
   "field.composer": {"en": "Composer", "cs": "Skladatel"},
@@ -145,10 +146,11 @@
   "transpose.upTitle": {"en": "Transpose up a semitone (+)", "cs": "O půltón výš (+)"},
   "transpose.reset": {"en": "Back to the original key", "cs": "Zpět do původní tóniny"},
   "transpose.resetTitle": {"en": "Back to the original key (0)", "cs": "Zpět do původní tóniny (0)"},
-  "transpose.resetNow": {
-    "en": {"one": "Back to the original key, now transposed {s} semitone", "other": "Back to the original key, now transposed {s} semitones"},
-    "cs": {"one": "Zpět do původní tóniny, teď posunuto o {s} půltón", "few": "Zpět do původní tóniny, teď posunuto o {s} půltóny", "many": "Zpět do původní tóniny, teď posunuto o {s} půltónu", "other": "Zpět do původní tóniny, teď posunuto o {s} půltónů"}
-  },
+  "transpose.choose": {"en": "Choose a key", "cs": "Vyber tóninu"},
+  "transpose.chooseRated": {"en": "Choose a key (color: how hard)", "cs": "Vyber tóninu (barva: obtížnost)"},
+  "transpose.now": {"en": "Key {key} ({s}), choose a key", "cs": "Tónina {key} ({s}), vyber tóninu"},
+  "transpose.nowRated": {"en": "Key {key} ({s}), difficulty {d} of 5, choose a key", "cs": "Tónina {key} ({s}), obtížnost {d} z 5, vyber tóninu"},
+  "transpose.score": {"en": "Difficulty {d} of 5", "cs": "Obtížnost {d} z 5"},
   "transpose.status": {
     "en": {"one": "Transposed {s} semitone", "other": "Transposed {s} semitones"},
     "cs": {"one": "Posunuto o {s} půltón", "few": "Posunuto o {s} půltóny", "many": "Posunuto o {s} půltónu", "other": "Posunuto o {s} půltónů"}

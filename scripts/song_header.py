@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 import i18n
 import yaml
 
-PLAYING = ('capo', 'pitch', 'tuning', 'time', 'tempo')
+PLAYING = ('capo', 'pitch', 'tuning', 'key', 'time', 'tempo')
 SKIP = ('title', 'artist', 'status') + PLAYING
 # state: string key of its label
 STATES = {'complete': 'state.complete', 'review': 'state.review', 'incomplete': 'state.incomplete'}

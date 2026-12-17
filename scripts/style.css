@@ -220,6 +220,17 @@ hr.more { border: 0; border-top: 1px solid var(--border); margin: .75rem 0; }
 .about dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .transpose, .textsize { display: inline-flex; align-items: center; gap: .25rem; margin: 0; }
 .transpose button:disabled, .textsize button:disabled { opacity: .45; }
+.key-toggle { display: inline-flex; align-items: center; gap: .4rem; }
+.key-toggle::after { content: ""; width: .35rem; height: .35rem; margin-left: .1rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-.15rem) rotate(45deg); }
+.key-menu .menu-list { left: 0; right: auto; font-family: var(--head-font); }
+.key-menu .menu-heading { white-space: nowrap; }
+.key-menu .menu-list button { display: grid; grid-template-columns: auto 2.5rem 3rem auto; align-items: center; gap: .5rem; min-height: 2.25rem; border-color: transparent; background: none; font-weight: 400; text-align: left; white-space: nowrap; }
+.key-menu .menu-list button:hover { border-color: var(--accent); }
+.key-menu .menu-list button[aria-pressed="true"] { border-color: var(--border); background: var(--badge); font-weight: 700; }
+.key-dot { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; background: hsl(var(--hue, 0) 70% 45%); }
+.key-dot:not([style]) { display: none; }
+.key-shift { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.key-score { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .stage-toggle { display: inline-flex; align-items: center; justify-content: center; }
 .stage-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .stage-toggle[aria-pressed="true"]:hover { filter: brightness(1.12); }

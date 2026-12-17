@@ -1,6 +1,6 @@
 ---
 name: review-song
-description: Help the owner review one song tab towards `complete`. Assess whether the song is well known enough for the collection, prepare suggestions for every todo and missing header field (capo, pitch, tuning, time, tempo, source, missing chords), have the owner confirm each, then apply only the confirmed ones. Use when the owner asks to review a song, continue the review, or do the "next song".
+description: Help the owner review one song tab towards `complete`. Assess whether the song is well known enough for the collection, prepare suggestions for every todo and missing header field (capo, pitch, tuning, key, time, tempo, source, missing chords), have the owner confirm each, then apply only the confirmed ones. Use when the owner asks to review a song, continue the review, or do the "next song".
 ---
 
 # Review a song
@@ -57,6 +57,9 @@ If you find nothing reliable, say so and leave the item for the owner.
   bar (`.` = 2 beats, `;` = 3, `'` = 1, `"` = ½), so check the suggestion against
   how the tab uses duration marks. Watch for
   half/double-time and for 6/8 vs. 3/4. Say when sources disagree.
+- **key**: the key the tab's chords are written in (usually the chord the
+  song resolves to, often its first and last chord). Suggest it from the
+  chords themselves, not from the recording's key.
 - **capo / pitch / tuning**: find the recording's key (key databases, other
   tabs, tutorials) and compare it with the key the tab's chords are written
   in. Capo shifts the shapes up; pitch -1 means strings tuned a semitone down

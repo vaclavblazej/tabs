@@ -69,6 +69,19 @@
       ],
       "x-fix": "add \"tuning: standard\" or the tuning name (e.g. \"tuning: drop D\")"
     },
+    "key": {
+      "type": "string",
+      "pattern": "^[A-G][#b]?m?$",
+      "title": "Key",
+      "description": "Key the chords are written in (the shapes played, before capo and pitch): the root and 'm' for minor. Names the key in the transpose menu; without it the first chord stands for the key.",
+      "examples": [
+        "G",
+        "Em",
+        "F#m",
+        "Bb"
+      ],
+      "x-fix": "write the key as \"key: G\", \"key: Em\", ... (English names: B, Bb, F#)"
+    },
     "time": {
       "type": "string",
       "pattern": "^[1-9][0-9]?/(1|2|4|8|16)$",

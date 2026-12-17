@@ -47,11 +47,12 @@ a new language directory also goes in `LANGUAGES` there.
   `docs/tab-header.schema.json` (field reference: `scripts/schema_docs.py`).
   `title`/`artist` must equal the filename. Required: `title`, `artist`,
   `capo`, `pitch`, `tuning`, `time` (time signature, `4/4`), `tempo`
-  (beats per minute), `status`, `source`. Never guess a value; if a
-  field is unknown, leave it out so the checker flags it. Only exception: the
-  defaults `capo: 0`, `pitch: 0`, `tuning: standard` are allowed while
-  `status.state` is `review` or `incomplete` and a `todo` item says to check
-  that field.
+  (beats per minute), `status`, `source`. Optional `key`: the key the
+  chords are written in (`G`, `Em`). Never guess a value; if a
+  field is unknown, leave it out so the checker flags it. Only exceptions:
+  the defaults `capo: 0`, `pitch: 0`, `tuning: standard`, and a `key`
+  guessed from the chords, are allowed while `status.state` is `review` or
+  `incomplete` and a `todo` item says to check that field.
 - `status.state`: `review` = filled with defaults or not yet checked by a
   human; `incomplete` = parts missing; both need a non-empty `todo`.
   `complete` = checked, with no `todo`.
@@ -161,7 +162,14 @@ reference, is built by CI on every push to `main`. Python deps:
 - `keys.js` — keyboard shortcuts on every page: a key clicks the button (or
   focuses the input) whose `aria-keyshortcuts` lists it. Keys: `+`/`=`, `-`,
   `0` transpose; `[`, `]` text size; `s` stage mode; `/` search.
-- `transpose.js` — transpose buttons on song pages; rewrites the
+- `transpose.js` — transpose controls on song pages: −1/+1 and a key menu
+  (−5 to +6, highest first; named from the header's `key`, which
+  `build_site.py` puts in `data-key` on `<main>`, or else from the first
+  chord), each key colored green to red by how hard the
+  song is in it (chord levels from `chord_difficulty.json`, which
+  `build_site.py` writes into the script: 0.6 × average level, each chord
+  weighted by the fourth root of its uses, + 0.4 × the hardest chord; a
+  chord missing from the table counts as its plain triad). Rewrites the
   `<span class="chord">` that `convert.py` puts around the chords of chord
   lines and label patterns (not above ASCII tab or in `[Fingerstyle]`).
 - ASCII tab lines are drawn like a typeset staff: `convert.py` wraps their
@@ -200,6 +208,10 @@ reference, is built by CI on every push to `main`. Python deps:
   The facets are kept in the address
   (`?extras=1&lang=czech`). Focused on load where there is a mouse
   (not on touch screens, where the keyboard would cover the list).
+- `chord_difficulty.json` — hand-made rating 1–5 of how hard each chord
+  used in the songs is to play (no capo, usual hold), with easier holds
+  for some barre chords (not used yet). Rate a new chord when a song adds
+  one.
 - `measure_layout.py` — counts tabs that fit at phone, tablet, laptop and
   desktop sizes in headless Chrome.
 - `preview.sh [PORT]` — builds the site with `uv` and serves it at

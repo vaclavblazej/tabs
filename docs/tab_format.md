@@ -57,9 +57,15 @@ bar, as many beats as the first number of `time` (see
 [Duration suffixes](#duration-suffixes)). Both have no default: leave them
 out until counted from the recording.
 
-**Never guess a value.** The only exception are the defaults `capo: 0`,
-`pitch: 0` and `tuning: standard`: they are allowed while `status.state` is
-`review` or `incomplete` and a `todo` item says to check that field.
+`key` (optional) is the key the chords are written in, as played before
+capo and pitch: the root, plus `m` for minor (`G`, `Em`, `F#m`, `Bb`). The
+transpose menu on the website names each key by it; without it, the first
+chord stands for the key.
+
+**Never guess a value.** The only exceptions are the defaults `capo: 0`,
+`pitch: 0` and `tuning: standard`, and a `key` guessed from the chords: they
+are allowed while `status.state` is `review` or `incomplete` and a `todo`
+item says to check that field.
 
 `status.state` is one of:
 
@@ -68,7 +74,7 @@ out until counted from the recording.
 - `complete` — checked, nothing known to be missing or wrong.
 
 `review` and `incomplete` must list the remaining work in `todo`; `complete`
-has no `todo`. A `capo`, `pitch`, `tuning`, `time` or `tempo` value is
+has no `todo`. A `capo`, `pitch`, `tuning`, `key`, `time` or `tempo` value is
 *unchecked* when a `todo` item names that field as a word (e.g. `check capo
 and pitch ...`); the website shows its value as unchecked.
 
@@ -83,6 +89,7 @@ artist: Example Band
 capo: 2
 pitch: -1
 tuning: standard
+key: Am
 time: 4/4
 tempo: 96
 status:
