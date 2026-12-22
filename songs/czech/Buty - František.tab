@@ -5,18 +5,17 @@ capo: 0
 pitch: 0
 tuning: standard
 key: G
+time: 4/4
+tempo: 140
 status:
-  state: review
-  todo:
-    - check capo, pitch and tuning against the recording (defaults)
-    - review the whole tab against the recording
-    - add chords above the lyric lines without a chord line in [Chorus + Flute solo] (put "-" on the chord line where no chords play)
-    - check key (guessed from the chords)
+  state: complete
 source:
   - url: https://pisnicky-akordy.cz/buty/frantisek
 media:
   - url: https://www.youtube.com/watch?v=V4KqOjveYnE
     type: video
+notes:
+  - The outro solo is shown as backing chords only.
 ---
 
 [Intro + First solo part]  G C G C
@@ -31,10 +30,11 @@ media:
     Am                     D
     jmenoval se  František Dobrota.
 
+[Verse 2]
     G                                  C
-    František Dobrota,  rodák z blízke vesnice,
+    František Dobrota,  rodák z blízké vesnice,
     Em                             G
-    měl hodně detí  a jednu starou babičku,
+    měl hodně dětí  a jednu starou babičku,
     Am                                 Bm
     která když umírala,  tak mu řekla: Františku,
     Am                                    D
@@ -43,12 +43,14 @@ media:
 [Chorus + Flute solo]
     C            C             C   C'C'D'C'
       Balabambam   balabambam,
+    C            C             C   C'C'D'C'
       balabambam   balabambam,
+    C            C             C   C'C'D'C'
       balabambam   balabambam,
     Am                              D
     a kolem rybníka nahusto nasázet topoly
 
-[Verse 2]
+[Verse 3]
     G                                      C
     František udělal všechno, co mu řekla,  (balabambam balabambam)
     Em                        G
@@ -58,6 +60,7 @@ media:
     Am                       D
     vykopal díry   a zasadil topoly.
 
+[Verse 4]
     G                               C
     Od té doby vítr na hladinu nefouká,
     Em                           G
@@ -67,7 +70,7 @@ media:
     Am                               D
     protože v něm vidí   Františkovu babičku.
 
-[Solo]  G C Em G Am Bm Am D  [3x]
+[Solo]  G C Em G  Am Bm Am D  [3x]
 
 
 [Fingerstyle]
