@@ -94,7 +94,7 @@ pre.tab { --tab-size: .875rem; overflow-y: hidden; margin: .25rem 0 0; line-heig
   pre.tab { font-size: calc(clamp(.6875rem, 100cqi / (var(--cols) + 1) / .61, var(--tab-size)) * var(--text-size, 1)); }
 }
 .tab-section { display: block; break-inside: avoid; }
-.chord { color: var(--chord); }
+.chord, .skipped-chord { color: var(--chord); }
 /* a chord line sits close to the lyric below it, with the space above it instead */
 .above { display: inline-block; margin-top: .4em; }
 .above.lyric { position: relative; top: .15em; }

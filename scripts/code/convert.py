@@ -38,6 +38,7 @@ COUNT_IN_PARENS = re.compile(r'\(\s*(\d+\s*[xX×]|[xX×]\s*\d+)\s*\)')
 # a chord name: root, quality, optional bass ("C#m7", "Am(maj7)", "D6/9", "F#/C#")
 CHORD_NAME = r"[A-G][#b]?(?:maj|min|dim|aug|sus|add|-dim|[mM]|[#b]?\d+)*(?:\((?:maj|add|sus|[#b]|\d)+\))?(?:/(?:[A-G][#b]?|\d+))?"
 CHORD_ITEM = re.compile(rf"(?P<chord>{CHORD_NAME})(?![\w#])|[.;'\"*?+]|(?<!\S)\|+(?!\S)|(?<![^\s.;'\"])-+[.;'\"]*(?!\S)|\s+")
+SKIPPED_CHORD = re.compile(rf"\[({CHORD_NAME}) skipped\]")
 GROUPS = {'(': ')', '[': ']', '{': '}'}
 TAB_LINE = re.compile(r'\|-|-\||^\s*\S?\s?\|\S')
 FINGERSTYLE = '[Fingerstyle]'
@@ -114,6 +115,7 @@ def mark_chords(text, beam_size=8):
     if spans is None:
         return escape(text)
     items = [Item(text, a, b, 'chord') for a, b in spans]
+    items += [Item(text, *m.span(1), 'skipped-chord') for m in SKIPPED_CHORD.finditer(text)]
     items += [Item(text, m.start(), m.end(), 'rest') for m in REST.finditer(text)]
     items.sort(key=lambda item: item.a)
     following, first, last = {}, set(), {}

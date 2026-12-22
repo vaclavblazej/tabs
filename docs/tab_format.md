@@ -224,6 +224,9 @@ a lone run of `|` or `-`, and notes in `()`, `[]` or `{}` such as `[2x]` or
 a line with any other word is not transposed. Chords above ASCII tab lines and
 in the `[Fingerstyle]` block are not transposed, as they name the frets below.
 
+Use `[Am skipped]` to mark a chord omitted from the arrangement. The chord
+name follows transposition and the chord notation setting.
+
 Every lyric line has a chord line directly above it, unless the section has
 chords on its label line (B). Where a lyric line is sung with no chords playing,
 its chord line is a lone `-`:

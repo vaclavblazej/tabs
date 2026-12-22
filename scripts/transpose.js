@@ -1,4 +1,4 @@
-// Transpose buttons on a song page: rewrite the text of each <span class="chord">.
+// Transpose buttons on a song page: rewrite played and skipped chord names.
 (function () {
   'use strict';
   var NAMES = {
@@ -87,7 +87,7 @@
       var drift = 0;
       nodes.forEach(function (item) {
         var node = item.node;
-        if (node.nodeType === 1 && node.classList.contains('chord')) {
+        if (node.nodeType === 1 && node.matches('.chord, .skipped-chord')) {
           var text = localize(offset ? transpose(item.text, offset, names) : item.text);
           node.textContent = text;
           drift += text.length - item.text.length;
