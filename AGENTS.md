@@ -142,9 +142,16 @@ reference, is built by CI on every push to `main`. Python deps:
   written (the docs pages say so in Czech); tabs of Czech/English songs
   get `lang="cs"`/`lang="en"`. A new UI text goes into `strings.json` in
   both languages.
-- `theme.js` — the gear Settings menu in the top bar on every page
-  (`settingItem()`, `settingChoices()`, `settingGroup()` add sections to
-  it, each titled left of its options) with the theme section (Auto/Light/Dark, icons in a row); loaded
+- `theme.js` — the Settings menu on every page: the gear in the top bar
+  opens it over the shaded page, like the pages of `overlay.js` but only as
+  tall as its content, so changes show in the song below. The gear, the
+  shade, Escape, Back and the song name close it. `setOver()` keeps what is
+  open (`"settings"` or a page address) in one history entry
+  (`history.state.overlay`) and fires `overlaychange`; `coverPage()` makes the
+  page below inert.
+  `settingItem()`, `settingChoices()`, `settingGroup()` add sections to
+  it, each titled left of its options; `settingIcon()` draws the icon that
+  each option has. Has the theme section (Auto/Light/Dark); loaded
   without `defer` so the saved choice (`data-theme` on `<html>`) applies
   before the first paint.
 - `notation.js` — Show and Chord names sections of the Settings menu, loaded without
@@ -157,19 +164,20 @@ reference, is built by CI on every push to `main`. Python deps:
 - `offline.js`, `sw.js`, `manifest.webmanifest` — offline use: a "Download
   all" button in the Settings menu saves every file listed in
   `offline.json`
-  (written by `build_site.py`, with a version hash of the whole site) into
+  (written by `build_site.py`, with their size and a version hash of the whole site) into
   the browser cache, straight from the network (the `X-Tabs-Save` header
   makes `sw.js` let those requests through). The service worker serves
   pages from the network and falls back to that cache (and to `404.html`
   for unsaved pages; a saved copy also answers after 4 s for a page or 1 s
   for other files on a slow connection), refreshing saved
   entries as they are visited. The button offers an update when the site's
-  version changed; a dot on the gear shows that, a running save or a
+  version changed; Delete drops the saved copy; beside them a line tells the space the saved copy takes or
+  the download size, with a progress bar while saving (files and MB); a dot on the gear shows that, a running save or a
   failure.
 - `overlay.js` — on song pages: opens the links Chords, Tempo and Docs over the song in an
   `<iframe name="overlay">` below the bar, with the song shaded behind it.
-  The song name, the shade, Escape and Back close it (one history entry,
-  `history.state.overlay`); a link in it to any other page replaces the
+  The song name, the shade, Escape and Back close it, and opening
+  the settings replaces it; a link in it to any other page replaces the
   song. In the frame `theme.js` sets `class="embedded"` on `<html>`, which
   hides the page's own bar, and the page follows the settings changed in
   the song's bar (`storage` events). Also points the `♪` at the list as it
@@ -217,8 +225,19 @@ reference, is built by CI on every push to `main`. Python deps:
   `data-source` on `<main>`), as written before `transpose.js` changes the
   chords, so it must load before that script. Song pages also have the button among the
   source links, for a suggestion without a selection.
-- `textsize.js` — Text size section (A−/A+) of the Settings menu on song pages; scales only the tab's font
-  size, kept in the browser.
+- `textsize.js` — Text size section (A−/A+ and an Auto switch) of the Settings menu on
+  song pages; scales only the tab's font size, kept in the browser. With Auto
+  (the default) the chosen size is the smallest one and `fit.js` may enlarge
+  it; off (`data-autosize="off"` on `<html>`) it is used exactly.
+- `fit.js` — Columns section (Auto, 1–4) of the Settings menu on song pages,
+  and the layout of the tab. Auto picks the fewest columns with which the tab
+  overflows the window (below the song's header, unscrolled) the least; a
+  chosen number is reduced when the columns would be empty or not fit side by
+  side. If the tab then fits, the font grows by up to 4 px (`GROW`) while it
+  still fits, unless Auto in the Text size section is off. The columns are
+  centered (`.fitted` in `style.css`). Runs again when the window, the text
+  size, the key or the shown parts change. In print and without scripts,
+  `style.css` alone sets the layout.
 - `metronome.js` — metronome clicks timed by the Web Audio clock
   (`window.Metronome`: bpm, time signature, subdivision; accents bar 1 and,
   in `6/8`-like times, each group). On song pages with an integer `tempo`

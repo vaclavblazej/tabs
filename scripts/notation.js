@@ -62,7 +62,7 @@
       title: 'display.heading',
       value: display,
       choices: DISPLAYS.map(function (d) {
-        return { value: d, label: 'display.' + d, title: 'display.' + d + 'Title' };
+        return { value: d, html: window.settingIcon(d), label: 'display.' + d, title: 'display.' + d + 'Title' };
       }),
       pick: function (d) {
         applyDisplay(d);
@@ -73,7 +73,7 @@
       title: 'chords.heading',
       value: mode,
       choices: MODES.map(function (m) {
-        return { value: m, label: 'chords.' + m, title: m === 'auto' ? 'chords.autoTitle' : '' };
+        return { value: m, html: window.settingIcon({ auto: 'globe', english: 'B', german: 'H' }[m]), label: 'chords.' + m, title: m === 'auto' ? 'chords.autoTitle' : '' };
       }),
       pick: function (m) {
         mode = m;

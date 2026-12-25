@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO_URL = 'https://github.com/vaclavblazej/tabs'
 RAW_URL = 'https://raw.githubusercontent.com/vaclavblazej/tabs/main'
 SCRIPTS = ROOT / 'scripts'
-SONG_SCRIPTS = ('chords.js', 'transpose.js', 'textsize.js', 'beats.js', 'bars.js', 'metronome.js', 'overlay.js')
+SONG_SCRIPTS = ('chords.js', 'transpose.js', 'textsize.js', 'beats.js', 'bars.js', 'metronome.js', 'overlay.js', 'fit.js')
 LIST_SCRIPTS = ('search.js',)
 REVIEW_SCRIPTS = ('review.js',)
 TEMPO_SCRIPTS = ('metronome.js', 'tempo.js')
@@ -485,19 +485,22 @@ def build_docs(out):
 
 
 def write_offline_list(out):
-    """offline.json: every page and asset for "Download all", and a version that changes with the site."""
+    """offline.json: every page and asset for "Download all", their size in bytes, and a version that changes with the site."""
     skip = {MARKER, 'offline.json', 'sw.js'}
     files = sorted(p for p in out.rglob('*') if p.is_file() and p.name not in skip)
     digest = hashlib.sha256()
     pages = []
+    size = 0
     for path in files:
         rel = path.relative_to(out).as_posix()
         digest.update(rel.encode() + b'\0' + path.read_bytes())
         pages.append(quote(rel))
+        size += path.stat().st_size
         if path.name == 'index.html':
             # the folder URL serves the same page
             pages.append(quote(rel[:-len('index.html')]) or './')
-    data = {'version': digest.hexdigest()[:16], 'pages': pages}
+            size += path.stat().st_size
+    data = {'version': digest.hexdigest()[:16], 'size': size, 'pages': pages}
     (out / 'offline.json').write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
 
 

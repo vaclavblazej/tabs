@@ -3,7 +3,6 @@
 (function () {
   'use strict';
   var bar = document.querySelector('.bar');
-  var main = document.querySelector('main');
   var home = bar.querySelector('.site-title');
   var song = bar.querySelector('h1 .name');
   var links = Array.from(bar.querySelectorAll('.pages a'));
@@ -71,8 +70,7 @@
     shade.append(frame);
     overlay.append(shade);
     bar.after(overlay);
-    main.inert = true;
-    document.documentElement.classList.add('has-overlay');
+    window.coverPage();
     frame.focus();
   }
 
@@ -80,18 +78,19 @@
     if (!overlay) return;
     overlay.remove();
     overlay = frame = null;
-    main.inert = false;
-    document.documentElement.classList.remove('has-overlay');
+    window.coverPage();
     links.forEach(function (a) { a.removeAttribute('aria-current'); });
-    song.focus({ preventScroll: true });
+    if (!window.openOver()) song.focus({ preventScroll: true });
   }
 
+  // the address of the page open over the song (theme.js opens the settings itself)
   function opened() {
-    return history.state && history.state.overlay;
+    var over = window.openOver();
+    return over === 'settings' ? null : over;
   }
 
   function close() {
-    if (opened()) history.back(); // popstate hides it
+    if (window.openOver()) history.back(); // popstate hides it
     else hide();
   }
 
@@ -100,22 +99,21 @@
     else hide();
   }
 
-  // theme.js moves it between the bar and the settings menu
+  // theme.js moves it between the bar and the settings
   bar.querySelector('.pages').addEventListener('click', function (event) {
     var link = event.target.closest('a');
     if (!link || !plain(event)) return;
     event.preventDefault();
-    if (overlay) history.replaceState({ overlay: link.href }, '');
-    else history.pushState({ overlay: link.href }, '');
-    show(link.href);
+    window.setOver(link.href);
   });
   song.addEventListener('click', function (event) {
     if (!plain(event)) return;
     event.preventDefault();
-    if (overlay) close();
+    if (window.openOver()) close();
     else scrollTo(0, 0);
   });
   document.addEventListener('keydown', onKey, true);
   window.addEventListener('popstate', sync);
+  document.addEventListener('overlaychange', sync);
   if (opened()) sync();
 })();

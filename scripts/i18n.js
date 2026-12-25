@@ -140,9 +140,9 @@
       title: 'settings.language',
       value: mode,
       choices: [
-        { value: 'auto', label: 'settings.languageAuto', title: 'settings.languageAutoTitle' },
-        { value: 'en', html: '<span lang="en">English</span>' },
-        { value: 'cs', html: '<span lang="cs">Čeština</span>' }
+        { value: 'auto', html: window.settingIcon('globe'), label: 'settings.languageAuto', title: 'settings.languageAutoTitle' },
+        { value: 'en', html: window.settingIcon('EN') + '<span lang="en">English</span>' },
+        { value: 'cs', html: window.settingIcon('CS') + '<span lang="cs">Čeština</span>' }
       ],
       pick: function (value) {
         mode = value;
