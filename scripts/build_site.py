@@ -11,7 +11,6 @@ import hashlib
 import json
 import re
 import shutil
-import subprocess
 import sys
 import unicodedata
 from html import escape, unescape
@@ -26,10 +25,12 @@ import schema_docs
 import song_header
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'code'))
+import convert  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 REPO_URL = 'https://github.com/vaclavblazej/tabs'
 RAW_URL = 'https://raw.githubusercontent.com/vaclavblazej/tabs/main'
-CONVERT = ROOT / 'scripts' / 'code' / 'convert.py'
 SCRIPTS = ROOT / 'scripts'
 SONG_SCRIPTS = ('chords.js', 'transpose.js', 'textsize.js', 'beats.js', 'bars.js', 'metronome.js')
 LIST_SCRIPTS = ('search.js',)
@@ -39,6 +40,7 @@ CHORD_SCRIPTS = ('chords.js',)
 ASSETS = ('style.css', 'theme.js', 'notation.js', 'stage.js', 'keys.js', 'offline.js', 'suggest.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg')
 SITE_URL = 'https://vaclavblazej.github.io/tabs/'
 MARKER = '.build_site'
+SONG_CACHE = {}
 
 # slug, folder, string key of the category name (strings.json)
 CATEGORIES = [
@@ -182,9 +184,8 @@ def song_href(slug, stem, prefix=''):
     return f'{prefix}{slug}/{quote(stem)}.html'
 
 
-def report(name, result, counts):
+def report(name, fragment, lines, counts):
     found = []
-    lines = result.stderr.decode('utf-8').splitlines()
     if any(line.startswith('warning: ') for line in lines):
         counts['songs'] += 1
     for line in lines:
@@ -194,7 +195,7 @@ def report(name, result, counts):
             counts[kind] += 1
             print(f'warning: {name}:{no}: {msg}' + (' (rendered raw)' if kind == 'error' else ''))
             found.append(f'line {no}: {msg}')
-    if result.returncode not in (0, 24):
+    if fragment is None:
         counts['error'] += 1
         print(f'warning: {name}: convert.py failed: {"".join(lines[-1:])}')
         found.append(f'convert.py failed: {"".join(lines[-1:])}')
@@ -218,11 +219,11 @@ def same_as(path, pages):
     return i18n.markup('p', 'song.sameAs', ' class="same-as"', href=song_href(slug, stem, '../'), title=stem) + '\n'
 
 
-def review_record(slug, stem, path, data, build_warnings, schema):
+def review_record(slug, stem, path, data, build_warnings, header_problems):
     status = data.get('status') if isinstance(data.get('status'), dict) else {}
     todo = status.get('todo')
     todo = [str(t) for t in todo] if isinstance(todo, list) else []
-    header_warnings = [f'{field}: {problem}' for field, problem, _, _ in check_headers.check_file(path, schema)]
+    header_warnings = [f'{field}: {problem}' for field, problem, _, _ in header_problems]
     return {
         'slug': slug, 'stem': stem, 'state': str(status.get('state', 'unknown')), 'todo': todo,
         'build': build_warnings, 'header': header_warnings,
@@ -235,6 +236,26 @@ def song_heading(stem, attrs):
     artist, _, name = stem.rpartition(' - ')
     by = f' <span class="artist">{escape(artist)}</span>' if artist else ''
     return f'\n<h1{attrs} title="{escape(stem)}"><span class="name">{escape(name)}</span>{by}</h1>'
+
+
+def read_song(path, schema):
+    """(text, HTML fragment or None if convert.py failed, its messages, header data, header problems), kept until the file changes (for preview.py)"""
+    source = path.read_bytes()
+    known = SONG_CACHE.get(path)
+    if known and known[0] == source:
+        return known[1]
+    text = path.read_text(encoding='utf-8', errors='replace')
+    try:
+        fragment, messages = convert.convert(source.decode('utf-8'))
+    except Exception as e:  # one broken song must not stop the build
+        fragment, messages = None, [f'{type(e).__name__}: {e}']
+    try:
+        data = song_header.front_matter(text)
+    except yaml.YAMLError:
+        data = {}
+    song = text, fragment, messages, data, check_headers.check_file(path, schema)
+    SONG_CACHE[path] = source, song
+    return song
 
 
 def build_songs(out):
@@ -253,23 +274,13 @@ def build_songs(out):
         lang_attr = f' lang="{lang}"' if lang else ''
         for stem in songs[slug]:
             path = src / f'{stem}.tab'
-            with open(path, 'rb') as f:
-                result = subprocess.run([sys.executable, str(CONVERT)], stdin=f,
-                                        capture_output=True, check=False)
-            warnings = report(f'{src.name}/{stem}.tab', result, counts)
-            text = path.read_text(encoding='utf-8', errors='replace')
-            try:
-                data = song_header.front_matter(text)
-            except yaml.YAMLError:
-                data = {}
+            text, fragment, messages, data, header_problems = read_song(path, schema)
+            warnings = report(f'{src.name}/{stem}.tab', fragment, messages, counts)
             if not path.is_symlink():
-                records.append(review_record(slug, stem, path, data, warnings, schema))
+                records.append(review_record(slug, stem, path, data, warnings, header_problems))
             header = ''
-            if result.returncode == 0:
-                fragment = result.stdout.decode('utf-8')
+            if fragment is not None:
                 header = song_header.render(data, chords='<span class="chord' in fragment)
-            elif result.returncode == 24:
-                fragment = result.stdout.decode('utf-8')
             else:
                 fragment = f'{i18n.tag("p", "song.convertFailed")}\n<pre>\n{escape(text)}</pre>'
             rel = path.resolve().relative_to(ROOT).as_posix()

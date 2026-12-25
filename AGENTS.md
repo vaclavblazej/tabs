@@ -247,8 +247,11 @@ reference, is built by CI on every push to `main`. Python deps:
   missing.
 - `measure_layout.py` — counts tabs that fit at phone, tablet, laptop and
   desktop sizes in headless Chrome.
-- `preview.sh [PORT]` — builds the site with `uv` and serves it at
-  http://localhost:8000/. Use it to check how the site looks before pushing.
+- `preview.sh [PORT]` (`./run` in the repo root links to it), `preview.py` —
+  serves the site at http://localhost:8000/ and opens it; watches the files,
+  rebuilds after a change (only changed songs are converted again) and
+  reloads the open pages. Prints new warnings; a failed build keeps the last
+  good site. Use it to check how the site looks before pushing.
 - `check_links.py [SITE]` — fails (exit 1) on internal links, assets or
   `#fragments` in the built site that don't exist; CI runs it after the
   build.

@@ -17,20 +17,6 @@ class ParseError(Exception):
         super().__init__(line_no, msg)
         self.line_no, self.msg = line_no, msg
 
-class Input:
-    def __init__(self):
-        self.lines = []
-        try:
-            while True:
-                self.lines.append(input().rstrip('\r'))
-        except EOFError:
-            pass
-
-    def get_all_input(self):
-        return '\n'.join(self.lines)
-
-inputstream = Input()
-
 REPEAT = 'repeat '
 REPEAT_ANY_CASE = re.compile(r'repeat\s', re.IGNORECASE)
 COUNT_IN_LABEL = re.compile(r'(?<!\w)(\d+\s*[xX×]|[xX×]\s*\d+)(?!\w)')
@@ -185,11 +171,11 @@ class Song:
     def warn(self, line_no, msg):
         self.warnings.append(f'warning: {line_no}: {msg}')
 
-def print_parse_error(song):
+def print_parse_error(song, lines):
     html_string = []
     html_string.append(i18n.tag('p', 'song.parseError', line=song.error.line_no, msg=song.error.msg))
     html_string.append('<pre>')
-    html_string.append(escape(inputstream.get_all_input()))
+    html_string.append(escape('\n'.join(lines)))
     html_string.append('</pre>')
     return '\n'.join(html_string)
 
@@ -220,9 +206,9 @@ def staff_line(text, edge):
     out.append(escape(text[pos:]))
     return ''.join(out)
 
-def song_to_html(song):
+def song_to_html(song, lines):
     if song.error:
-        return print_parse_error(song)
+        return print_parse_error(song, lines)
     parts = ['<pre>']
     for section, rows in groupby(body_lines(song), key=lambda row: row[0]):
         parts.append(f'<span class="tab-section" data-line="{section.line_no}">')
@@ -371,9 +357,8 @@ def parse_header(lines):
         raise ParseError(1, 'header is not a YAML mapping')
     return end + 1, data
 
-def parse_song_from_tab():
+def parse_song_from_tab(lines):
     song = Song()
-    lines = inputstream.lines
     try:
         start, header = parse_header(lines)
         # a beam group holds one bar
@@ -388,14 +373,22 @@ def parse_song_from_tab():
         song.error = e
     return song
 
-def main():
-    song = parse_song_from_tab()
-    print(song_to_html(song))
-    for warning in song.warnings:
-        print(warning, file=sys.stderr)
+def convert(source):
+    """(HTML fragment, warning and error lines) of the text of a .tab file"""
+    lines = [line.rstrip('\r') for line in source.split('\n')]
+    if lines[-1] == '':
+        lines.pop()
+    song = parse_song_from_tab(lines)
+    messages = list(song.warnings)
     if song.error is not None:
-        print(f'error: {song.error.line_no}: {song.error.msg}', file=sys.stderr)
-        sys.exit()
+        messages.append(f'error: {song.error.line_no}: {song.error.msg}')
+    return song_to_html(song, lines) + '\n', messages
+
+def main():
+    html, messages = convert(sys.stdin.read())
+    print(html, end='')
+    for message in messages:
+        print(message, file=sys.stderr)
 
 if __name__ == '__main__':
     main()

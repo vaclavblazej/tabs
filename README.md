@@ -17,6 +17,10 @@ An existing song in the same directory is a good model.
 * Songs I like that few others would look for go in *extras* under their language (*extras/czech*, *extras/english*).
 * Melodies / solos (without the rest of the song) go in *extras/melodies*.
 
+## Preview the website
+
+Run `./run` with [`uv`](https://docs.astral.sh/uv/) installed. It opens the site in your browser and updates it whenever you save a file.
+
 ## Measure song layout
 
 Run `python3 scripts/measure_layout.py` with `uv` and `agent-browser` installed.
