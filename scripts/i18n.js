@@ -127,6 +127,13 @@
     if (mode === 'auto') apply(browser());
   });
 
+  // over a song, follow the language chosen in its top bar (overlay.js)
+  window.addEventListener('storage', function () {
+    if (!root.classList.contains('embedded')) return;
+    mode = LANGS.hasOwnProperty(stored()) ? stored() : 'auto';
+    apply(mode === 'auto' ? browser() : mode);
+  });
+
   document.addEventListener('DOMContentLoaded', function () {
     if (!window.settingGroup) return;
     window.settingGroup({

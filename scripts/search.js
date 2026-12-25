@@ -48,21 +48,30 @@
       count.append(', ', i18n.bind(document.createElement('span'), 'text', 'list.extraCount', { n: below.length }));
     }
     empty.hidden = main.length + below.length > 0;
+    try { sessionStorage.setItem('list', address().search); } catch (e) { /* storage unavailable */ }
     return main.concat(below);
   }
 
-  // the facets live in the address, so a link or the back button keeps them
-  function save() {
+  // the search and the facets live in the address, so a link, the back button or
+  // leaving a song (overlay.js) keeps them
+  function address() {
     var url = new URL(location.href);
+    if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+    else url.searchParams.delete('q');
     if (extras.checked) url.searchParams.set(extras.name, '1');
     else url.searchParams.delete(extras.name);
     if (language()) url.searchParams.set('lang', language());
     else url.searchParams.delete('lang');
-    history.replaceState(history.state, '', url.href);
+    return url;
+  }
+
+  function save() {
+    history.replaceState(history.state, '', address().href);
   }
 
   function load() {
     var params = new URLSearchParams(location.search);
+    input.value = params.get('q') || '';
     extras.checked = params.get(extras.name) === '1';
     var radio = form.querySelector('input[name=lang][value="' + CSS.escape(params.get('lang') || '') + '"]') ||
       form.querySelector('input[name=lang][value=""]');
@@ -71,19 +80,21 @@
 
   input.addEventListener('input', update);
   form.addEventListener('change', function (event) {
-    if (event.target === input) return;
     save();
-    update();
+    // the list already matches the text; rebuilding it would swallow the click that left the field
+    if (event.target !== input) update();
   });
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     var shown = update();
+    save();
     if (shown.length === 1) location.href = shown[0].li.querySelector('a').href;
     else input.blur();
   });
   input.addEventListener('keydown', function (event) {
     if (event.key === 'Escape' && input.value) {
       input.value = '';
+      save();
       update();
     }
   });

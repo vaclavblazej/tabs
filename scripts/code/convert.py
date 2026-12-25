@@ -228,7 +228,11 @@ def song_to_html(song, lines):
                 line = mark_chords(text, song.beam_size) if transposable else escape(text)
             if no == section.line_no:
                 line = f'<b>{escape(section.label)}</b>{line}'
-            parts.append(line + '\n')
+            if transposable and no != section.line_no and is_chord_line(text):
+                # with its line break, so the whole line can be hidden
+                parts.append(f'<span class="chord-line">{line}\n</span>')
+            else:
+                parts.append(line + '\n')
         parts.append('</span>')
     parts.append('</pre>')
     return ''.join(parts)

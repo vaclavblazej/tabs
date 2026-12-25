@@ -1,12 +1,13 @@
-// Chords section of the settings menu. Chord names: English (B, Bb) or German (H, B); sets
-// data-notation on <html> and fires "notationchange" on the document, transpose.js renders the
-// chords. Auto is German when the site is in Czech (i18n.js) or the browser in German. Beat
-// bars: data-bars="hide" on <html> hides the beams above chords. Loaded without defer so the
-// saved choices apply before the first paint.
+// Show and Chord names sections of the settings menu. Show: data-display on <html> is "text" (chords
+// hidden), "chords" (no beams above them) or unset (everything). Chord names: English (B, Bb) or
+// German (H, B); sets data-notation on <html> and fires "notationchange" on the document,
+// transpose.js renders the chords. Auto is German when the site is in Czech (i18n.js) or the
+// browser in German. Loaded without defer so the saved choices apply before the first paint.
 (function () {
   'use strict';
   var STORE = 'notation';
-  var BARS_STORE = 'bars';
+  var DISPLAY_STORE = 'display';
+  var DISPLAYS = ['text', 'chords', 'bars'];
   var MODES = ['auto', 'english', 'german'];
   var root = document.documentElement;
 
@@ -34,17 +35,42 @@
     document.dispatchEvent(new Event('notationchange'));
   }
 
-  var mode = MODES.indexOf(get(STORE)) >= 0 ? get(STORE) : 'auto';
-  var bars = get(BARS_STORE) !== 'hide';
+  function load() {
+    return MODES.indexOf(get(STORE)) >= 0 ? get(STORE) : 'auto';
+  }
+
+  var mode = load();
+  var display = DISPLAYS.indexOf(get(DISPLAY_STORE)) >= 0 ? get(DISPLAY_STORE) : 'bars';
   root.setAttribute('data-notation', effective(mode));
   document.addEventListener('langchange', show);
-  if (!bars) root.setAttribute('data-bars', 'hide');
+  // over a song, follow the choice made in its top bar (overlay.js)
+  window.addEventListener('storage', function () {
+    if (!root.classList.contains('embedded')) return;
+    mode = load();
+    show();
+  });
 
-  var BARS_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 10h7"/><path d="M5 20h5M13 20h6" stroke-width="2.5"/></svg>';
+  function applyDisplay(value) {
+    if (value === 'bars') root.removeAttribute('data-display');
+    else root.setAttribute('data-display', value);
+  }
+  applyDisplay(display);
 
   document.addEventListener('DOMContentLoaded', function () {
-    if (!window.settingItem) return;
-    var names = window.settingChoices({
+    if (!window.settingGroup) return;
+    window.settingGroup({
+      title: 'display.heading',
+      value: display,
+      choices: DISPLAYS.map(function (d) {
+        return { value: d, label: 'display.' + d, title: 'display.' + d + 'Title' };
+      }),
+      pick: function (d) {
+        applyDisplay(d);
+        set(DISPLAY_STORE, d === 'bars' ? null : d);
+      }
+    });
+    window.settingGroup({
+      title: 'chords.heading',
       value: mode,
       choices: MODES.map(function (m) {
         return { value: m, label: 'chords.' + m, title: m === 'auto' ? 'chords.autoTitle' : '' };
@@ -55,19 +81,5 @@
         show();
       }
     });
-    var toggle = document.createElement('button');
-    toggle.type = 'button';
-    i18n.bind(toggle, 'title', 'chords.barsTitle');
-    toggle.innerHTML = BARS_ICON;
-    toggle.append(i18n.bind(document.createElement('span'), 'text', 'chords.bars'));
-    toggle.setAttribute('aria-pressed', String(bars));
-    toggle.addEventListener('click', function () {
-      bars = !bars;
-      toggle.setAttribute('aria-pressed', String(bars));
-      set(BARS_STORE, bars ? null : 'hide');
-      if (bars) root.removeAttribute('data-bars');
-      else root.setAttribute('data-bars', 'hide');
-    });
-    window.settingItem('chords.heading', names, toggle);
   });
 })();

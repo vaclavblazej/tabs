@@ -1,9 +1,13 @@
-// Theme menu (auto/light/dark). Loaded without defer in <head> so the saved theme applies before the first paint.
+// Settings menu with the theme (auto/light/dark), and the page links of the top bar, which move
+// into the menu when the bar is too narrow. Loaded without defer in <head> so the saved theme applies before the first paint.
 (function () {
   'use strict';
   var STORE = 'theme';
   var MODES = ['auto', 'light', 'dark'];
   var root = document.documentElement;
+  // shown over a song (overlay.js), which has the top bar
+  if (window.name === 'overlay' && window.parent !== window) root.classList.add('embedded');
+  root.classList.add('fitting'); // hides the page links until fitPages() places them
 
   function load() {
     try {
@@ -37,6 +41,10 @@
 
   var mode = load();
   apply(mode);
+  // over a song, follow the settings changed in its top bar
+  window.addEventListener('storage', function () {
+    if (root.classList.contains('embedded')) apply(load());
+  });
 
   var ICON = '<svg class="theme-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';
   var ICONS = {
@@ -66,7 +74,7 @@
     list.className = 'menu-list';
     list.hidden = true;
 
-    function items() { return Array.from(list.querySelectorAll('button')); }
+    function items() { return Array.from(list.querySelectorAll('button:not(:disabled), a')); }
     function open() {
       list.hidden = false;
       button.setAttribute('aria-expanded', 'true');
@@ -119,6 +127,7 @@
     i18n.bind(heading, 'text', title);
     group.append.apply(group, [heading].concat(Array.prototype.slice.call(arguments, 1)));
     into.append(group);
+    return group;
   };
 
   // Buttons for one choice; o: choices [{value, html, label, title}] (html as is, label and title
@@ -133,7 +142,7 @@
       if (c.label) item.append(i18n.bind(document.createElement('span'), 'text', c.label));
       if (c.title) {
         i18n.bind(item, 'title', c.title);
-        if (o.row) i18n.bind(item, 'aria-label', c.title);
+        if (!c.label) i18n.bind(item, 'aria-label', c.title);
       }
       item.addEventListener('click', function () {
         o.pick(c.value);
@@ -156,7 +165,47 @@
     window.settingItem(o.title, window.settingChoices(o));
   };
 
+  // The page links stand left of the settings button while the song name fits on one line beside
+  // them, or else in the first section of the menu.
+  function fitPages() {
+    var bar = document.querySelector('.bar-in');
+    var pages = bar && bar.querySelector('.pages');
+    var tools = bar && bar.querySelector('.tools');
+    if (!pages || !tools) return;
+    var group = window.settingItem('nav.pages');
+    list.prepend(group);
+    var width;
+
+    function place(inBar) {
+      pages.classList.toggle('menu-row', !inBar);
+      if (inBar) tools.before(pages);
+      else group.append(pages);
+      group.hidden = inBar;
+    }
+    function fit() {
+      var focused = document.activeElement;
+      place(true);
+      bar.classList.add('measuring');
+      var end = bar.getBoundingClientRect().right - parseFloat(getComputedStyle(bar).paddingRight);
+      var fits = tools.getBoundingClientRect().right <= end + .5;
+      bar.classList.remove('measuring');
+      if (!fits) place(false);
+      // moving a link drops its focus
+      if (pages.contains(focused)) focused.focus();
+    }
+
+    new ResizeObserver(function () {
+      if (bar.clientWidth === width) return;
+      width = bar.clientWidth;
+      fit();
+    }).observe(bar);
+    document.addEventListener('langchange', fit);
+    fit();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    fitPages();
+    root.classList.remove('fitting');
     window.settingGroup({
       title: 'theme.heading',
       value: mode,

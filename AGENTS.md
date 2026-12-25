@@ -116,10 +116,16 @@ reference, is built by CI on every push to `main`. Python deps:
   line (`--cols`) so CSS shrinks the font to fit narrow screens (tabs never
   wrap). Runs from any directory.
 - `style.css`, `favicon.svg` — copied to the site root; every page links them.
-  Every page starts with a sticky top bar (`<header class="bar">`: site
-  nav, and a `.tools` box that the scripts fill with their buttons; on song pages also
-  the title: the song name, then the artist, which moves below it or is cut
-  off first on narrow screens, where the nav shows only Tabs).
+  Every page starts with the same sticky top bar (`<header class="bar">`),
+  whose content (`.bar-in`) is at most `60rem` wide, however wide the page
+  is (on song pages everything but the tab lines up with it; only the tab
+  uses the whole width): `♪ Tabs`, on the right the links Chords, Tempo and Docs (`.pages`) and
+  a `.tools` box that the scripts fill with their buttons. When the bar is
+  too narrow for the links beside the song name on one line, `theme.js`
+  moves them into the first section of the Settings menu. On song pages the `♪` leads back to the
+  song list, the song name and the artist (which moves below it or is cut
+  off first on narrow screens; it links to the list searched for the
+  artist, `?q=`) stand in place of `Tabs`.
   `style.css` ends with the print rules.
 - `strings.json`, `i18n.py`, `i18n.js` — the site in English (US) or
   Czech. `strings.json` holds every UI text under a key, in both languages
@@ -138,19 +144,16 @@ reference, is built by CI on every push to `main`. Python deps:
   both languages.
 - `theme.js` — the gear Settings menu in the top bar on every page
   (`settingItem()`, `settingChoices()`, `settingGroup()` add sections to
-  it) with the theme section (Auto/Light/Dark, icons in a row); loaded
+  it, each titled left of its options) with the theme section (Auto/Light/Dark, icons in a row); loaded
   without `defer` so the saved choice (`data-theme` on `<html>`) applies
   before the first paint.
-- `notation.js` — Chords section of the Settings menu, loaded without
+- `notation.js` — Show and Chord names sections of the Settings menu, loaded without
   `defer` like `theme.js`. Chord names Auto/English/German: German shows
   `B` as `H` and `Bb` as `B` (minor stays `m`); Auto picks German when the
   site is in Czech or the browser's first language is German. `transpose.js`
-  renders it; the files stay in English. A Beat bars toggle hides the
-  beams above chords (`data-bars="hide"` on `<html>`).
-- `stage.js` — stage button (play icon; stop icon while on) on song pages
-  (in the top bar; in the control bar while on): hides everything except
-  the tab and the controls and keeps the screen on (Wake Lock API, where the browser has it); loaded
-  without `defer`, like `theme.js`.
+  renders it; the files stay in English. Show is Text (hides all
+  chords; ASCII tab stays), Chords (no beams above them) or Beat bars
+  (everything, the default): `data-display` on `<html>`.
 - `offline.js`, `sw.js`, `manifest.webmanifest` — offline use: a "Download
   all" button in the Settings menu saves every file listed in
   `offline.json`
@@ -163,9 +166,17 @@ reference, is built by CI on every push to `main`. Python deps:
   entries as they are visited. The button offers an update when the site's
   version changed; a dot on the gear shows that, a running save or a
   failure.
+- `overlay.js` — on song pages: opens the links Chords, Tempo and Docs over the song in an
+  `<iframe name="overlay">` below the bar, with the song shaded behind it.
+  The song name, the shade, Escape and Back close it (one history entry,
+  `history.state.overlay`); a link in it to any other page replaces the
+  song. In the frame `theme.js` sets `class="embedded"` on `<html>`, which
+  hides the page's own bar, and the page follows the settings changed in
+  the song's bar (`storage` events). Also points the `♪` at the list as it
+  was left.
 - `keys.js` — keyboard shortcuts on every page: a key clicks the button (or
   focuses the input) whose `aria-keyshortcuts` lists it. Keys: `+`/`=`, `-`,
-  `0` transpose; `[`, `]` text size; `s` stage mode; `m` song tempo; `/` search.
+  `0` transpose; `[`, `]` text size; `m` song tempo; `/` search.
 - `transpose.js` — transpose controls on song pages: −1/+1 and a key menu
   (−5 to +6, highest first; named from the header's `key`, which
   `build_site.py` puts in `data-key` on `<main>`, or else from the first
@@ -180,7 +191,8 @@ reference, is built by CI on every push to `main`. Python deps:
   dashes (`.st`) and bars (`.bl`, with `top`/`bottom` on the outer strings)
   in spans, and `style.css` hides those characters and draws lines instead;
   the text stays the same for copying.
-- Chord lines: `convert.py` wraps each in `<span class="above">` (CSS
+- Chord lines: `convert.py` wraps each with its line break in `.chord-line`
+  (hidden when only the text is shown) and in `<span class="above">` (CSS
   puts the space above it; with `lyric`, when a lyric line follows, it also
   moves down toward it), rests (`-`) in
   `.rest` and duration suffixes in `.dur` (shown small and gray). Chords and
@@ -205,7 +217,7 @@ reference, is built by CI on every push to `main`. Python deps:
   `data-source` on `<main>`), as written before `transpose.js` changes the
   chords, so it must load before that script. Song pages also have the button among the
   source links, for a suggestion without a selection.
-- `textsize.js` — A−/A+ buttons on song pages; scales only the tab's font
+- `textsize.js` — Text size section (A−/A+) of the Settings menu on song pages; scales only the tab's font
   size, kept in the browser.
 - `metronome.js` — metronome clicks timed by the Web Audio clock
   (`window.Metronome`: bpm, time signature, subdivision; accents bar 1 and,
@@ -222,8 +234,9 @@ reference, is built by CI on every push to `main`. Python deps:
   off, extras are hidden, but when fewer than 10 other songs match, matching
   extras are listed below them after a line) and a language choice
   (All/Czech/English; a language hides songs without one, like melodies).
-  The facets are kept in the address
-  (`?extras=1&lang=czech`). Focused on load where there is a mouse
+  The search and the facets are kept in the address
+  (`?q=nohavica&extras=1&lang=czech`) and, for the `♪` of song pages, in
+  `sessionStorage`. Focused on load where there is a mouse
   (not on touch screens, where the keyboard would cover the list).
 - `chord_difficulty.json` — hand-made rating 1–5 of how hard each chord
   used in the songs is to play (no capo, usual hold), with easier holds

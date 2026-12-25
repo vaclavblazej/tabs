@@ -32,12 +32,12 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO_URL = 'https://github.com/vaclavblazej/tabs'
 RAW_URL = 'https://raw.githubusercontent.com/vaclavblazej/tabs/main'
 SCRIPTS = ROOT / 'scripts'
-SONG_SCRIPTS = ('chords.js', 'transpose.js', 'textsize.js', 'beats.js', 'bars.js', 'metronome.js')
+SONG_SCRIPTS = ('chords.js', 'transpose.js', 'textsize.js', 'beats.js', 'bars.js', 'metronome.js', 'overlay.js')
 LIST_SCRIPTS = ('search.js',)
 REVIEW_SCRIPTS = ('review.js',)
 TEMPO_SCRIPTS = ('metronome.js', 'tempo.js')
 CHORD_SCRIPTS = ('chords.js',)
-ASSETS = ('style.css', 'theme.js', 'notation.js', 'stage.js', 'keys.js', 'offline.js', 'suggest.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg')
+ASSETS = ('style.css', 'theme.js', 'notation.js', 'keys.js', 'offline.js', 'suggest.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg')
 SITE_URL = 'https://vaclavblazej.github.io/tabs/'
 MARKER = '.build_site'
 SONG_CACHE = {}
@@ -72,7 +72,12 @@ def page(title, body, depth, scripts=(), *, title_key=None, song=False, wide=Fal
         key, args = description
         description_tag = f'<meta name="description"{i18n.attrs(args=args, content=key)}>\n'
     script_tag = ''.join(f'<script src="{up}{name}" defer></script>\n' for name in scripts)
-    stage_tag = f'<script src="{up}stage.js"></script>\n' if song else ''
+    # with a song open, its name stands in the place of the site's
+    note = ('<svg class="note" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'
+            '<ellipse cx="9" cy="18" rx="4.5" ry="3.5" transform="rotate(-20 9 18)"/>'
+            '<path d="M11.5 2h2c.3 3.5 6 4.5 5 11-.8-3-2.8-4.3-5-4.8V18h-2z"/></svg>')
+    home = (f'<a class="site-title" href="{up}index.html"{i18n.attrs(title="nav.songs", aria_label="nav.songs")}>{note}</a>' if song
+            else f'<a class="site-title" href="{up}index.html">{note}Tabs</a>')
     body_attr = ' class="song-page"' if song else ' class="wide"' if wide else ''
     return f"""<!doctype html>
 <html lang="{i18n.LANGS['en']}">
@@ -92,12 +97,13 @@ def page(title, body, depth, scripts=(), *, title_key=None, song=False, wide=Fal
 <script src="{up}keys.js" defer></script>
 <script src="{up}offline.js" defer></script>
 <script src="{up}suggest.js" defer></script>
-{stage_tag}{script_tag}</head>
+{script_tag}</head>
 <body{body_attr}>
-<header class="bar">
-<nav{i18n.attrs(aria_label='nav.label')}><a class="site-title" href="{up}index.html">Tabs</a>{i18n.tag('a', 'nav.chords', f' href="{up}chords.html"')}{i18n.tag('a', 'nav.tempo', f' href="{up}tempo.html"')}{i18n.tag('a', 'nav.docs', f' href="{up}docs/index.html"')}</nav>{heading}
+<header class="bar"><div class="bar-in">
+<nav{i18n.attrs(aria_label='nav.label')}>{home}</nav>{heading}
+<nav class="pages"{i18n.attrs(aria_label='nav.pages')}>{i18n.tag('a', 'nav.chords', f' href="{up}chords.html"')}{i18n.tag('a', 'nav.tempo', f' href="{up}tempo.html"')}{i18n.tag('a', 'nav.docs', f' href="{up}docs/index.html"')}</nav>
 <div class="tools"></div>
-</header>
+</div></header>
 {body}
 </body>
 </html>
@@ -232,10 +238,11 @@ def review_record(slug, stem, path, data, build_warnings, header_problems):
 
 
 def song_heading(stem, attrs):
-    """The song name, then the artist, which gives way when the top bar is narrow."""
+    """The song name, then the artist (a link to their songs), which gives way when the top bar is narrow."""
     artist, _, name = stem.rpartition(' - ')
-    by = f' <span class="artist">{escape(artist)}</span>' if artist else ''
-    return f'\n<h1{attrs} title="{escape(stem)}"><span class="name">{escape(name)}</span>{by}</h1>'
+    search = i18n.attrs(title='song.byArtist', args={'artist': artist})
+    by = f' <a class="artist" href="../index.html?q={quote(artist, safe="")}"{search}>{escape(artist)}</a>' if artist else ''
+    return f'\n<h1{attrs}><a class="name" href="{quote(stem)}.html" title="{escape(stem)}">{escape(name)}</a>{by}</h1>'
 
 
 def read_song(path, schema):
