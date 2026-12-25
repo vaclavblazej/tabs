@@ -4,14 +4,11 @@ artist: Blue Effect
 capo: 0
 pitch: 0
 tuning: standard
-key: F#m
+key: E
 time: 4/4
-tempo: 85
+tempo: 170
 status:
-  state: review
-  todo:
-    - check pitch against the recording (sounds slightly off standard pitch)
-    - check key (guessed from the chords)
+  state: complete
 source:
   - url: https://www.brnkni.cz/b/blue-effect/slunecny-hrob/
 media:
@@ -19,77 +16,77 @@ media:
     type: audio
 ---
 
-[Intro Recitative]  E. F#m. G#m. F#m.  [2x]
+[Intro Recitative]  E F#m G#m F#m  [2x]
     Usínám a chtěl bych se vrátit o nějakej ten rok zpátky
     bejt zase malým klukem, kterej si rád hraje a který je s tebou.
 
-[Intro Solo]  E. F#m. G#m. F#m.  [2x]
+[Intro Solo]  E F#m G#m F#m  [2x]
 
 [Verse 1]
-    E.      F#m. G#m.    F#m.
+    E       F#m  G#m     F#m
     Zdá- se mi,    je to moc let,
-    E.      F#m.  G#m.     F#m.
+    E       F#m   G#m      F#m
     já- byl kluk,   kterej chtěl
-    E.     F#m.  G#m.      F#m.     E.
+    E      F#m   G#m       F#m      E
     zná-ti svět,   s tebou jsem si -hrál.
 
-[Bridge] E. E. E.
+[Bridge] E E E
 
 [Verse 2]
-    E.      F#m.    G#m.       F#m.
+    E       F#m     G#m        F#m
     Vrá-tím se    a chtěl bych rád
-    E.       F#m. G#m.    F#m.
+    E        F#m  G#m     F#m
     bý-t s tebou,   zavzpomínat,
-    E.      F#m. G#m.  F#m.   E     E7
+    E       F#m  G#m   F#m    E  E  E7 E7
     má-m tu teď    ale zprávu zlou.
 
 [Chorus]
-    C#m;D#m' A
-      Suchá- hlí-na tady,
-    C#m;  D#m'A
-      bez kví-tí-, bez vody,
-    G#m       F#m
-    já na ni- pokleká-m,
-    G#m              B7
+    C#m C#m'D#m. A'A    A/G#. A/F#.
+        Su--chá- hlí-na tady,
+    C#m C#m'D#m.A'A      A/G#. A/F#.
+        bez kví-tí-, bez vody,
+    G#m   G#m  F#m    F#m
+    já na ni-   pokle-ká-m,
+    G#m     G#m      B7    B7
      vzpomínkou   pocta se vzdává.
 
 [Verse 3]
-    E.     F#m. G#m. F#m.
+    E      F#m  G#m  F#m
     Loučím se    a něco však
-        E.   F#m. G#m.      F#m.
+        E    F#m  G#m       F#m
     tam zůstalo    z těch našich dnů,
-    E.     F#m. G#m.   F#m.  E.
+    E      F#m  G#m    F#m   E
     já teď vím,   věrný zůstanu.
 
-[Bridge]  E. E. E.
+[Bridge]  E E E
 [Solo]
-    E. F#m. G#m. F#m.  [3x]
-    E E7
+    E F#m G#m F#m  [3x]
+    E E E7 E7
 
 [repeat Chorus]
-    C#m;D#m' A
-      Suchá- hlí-na tady,
-    C#m;  D#m'A
-      bez kví-tí-, bez vody,
-    G#m       F#m
-    já na ni- pokleká-m,
-    G#m              B7
+    C#m C#m'D#m. A'A    A/G#. A/F#.
+        Su--chá- hlí-na tady,
+    C#m C#m'D#m.A'A      A/G#. A/F#.
+        bez kví-tí-, bez vody,
+    G#m   G#m  F#m    F#m
+    já na ni-   pokle-ká-m,
+    G#m     G#m      B7    B7
      vzpomínkou   pocta se vzdává.
 
 [repeat Verse 3]
-    E.     F#m. G#m. F#m.
+    E      F#m  G#m  F#m
     Loučím se    a něco však
-        E.   F#m. G#m.      F#m.
+        E    F#m  G#m       F#m
     tam zůstalo    z těch našich dnů,
-    E.     F#m. G#m.   F#m.  E.
+    E      F#m  G#m    F#m   E
     já teď vím,   věrný zůstanu.
 
-[Outro Recitative & intro Solo]  E. F#m. G#m. F#m.  [4x]
+[Outro Recitative & intro Solo]  E F#m G#m F#m  [4x]
     -
     Nemohu spát, probouzím se a zase se nemohu ubránit myšlence,
     vrátit se o nějakej ten rok zpátky, bejt zase malým klukem,
     který si rád hraje, který je s tebou.
-    E7'
+    E7
 
 
 [Fingerstyle]

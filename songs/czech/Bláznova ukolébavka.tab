@@ -7,17 +7,16 @@ capo: 0
 pitch: 0
 tuning: standard
 key: D
+time: 3/4
+tempo: 154
 status:
-  state: review
-  todo:
-    - check capo, pitch and tuning against the recording (defaults)
-    - review the whole tab against the recording
-    - check key (guessed from the chords)
+  state: complete
 source:
   - url: https://pisnicky-akordy.cz/taborove-pisne/blaznova-ukolebavka
 media:
-  - url: https://www.youtube.com/watch?v=pPV6uMQYIFI
+  - url: https://www.youtube.com/watch?v=SU94PlwmwwM
     type: audio
+    note: in F (3 semitones above the tab); has an extra solo and a third chorus at the end
 ---
 
 [Verse 1]

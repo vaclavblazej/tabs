@@ -10,14 +10,14 @@
   tap tempo page with a metronome (song pages play their `tempo`), and
   `review.html` with every song's todos and warnings.
   Details of each feature are in `AGENTS.md`.
-- 191 tabs, all parse and use YAML headers; 6 are `complete`, 177
+- 191 tabs, all parse and use YAML headers; 9 are `complete`, 174
   `review`, 8 `incomplete`, so capo/pitch/tuning are mostly defaults.
 - Every tab with chords has a `key` except five complete tabs. Guessed keys
   have a todo to check them.
-- Missing header data: `time` in 179 tabs, `tempo` in 180, `source` in 31,
+- Missing header data: `time` in 177 tabs, `tempo` in 178, `source` in 31,
   `artist` in 4 Czech folk-like tabs (owner to decide: real artist or
   `traditional`).
-- Format warnings: 204 sections in 73 songs have lyrics without chords;
+- Format warnings: 204 sections in 72 songs have lyrics without chords;
   Jim Croce - Time in a bottle needs a notation for "once on the repeat".
   42 tabs have a todo to check copied chords.
 

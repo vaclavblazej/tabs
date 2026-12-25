@@ -142,13 +142,19 @@ dialog.suggest::backdrop { background: rgb(0 0 0 / .4); }
 .suggest-actions a:hover, .suggest-actions button:hover { border-color: var(--accent); }
 .suggest-actions button { margin-left: auto; }
 /* ASCII tab drawn like a typeset staff: dashes become a line, bars span between the strings */
+/* zoomed out, a 1px line is thinner than a screen pixel and may vanish */
+:root { --line: 1px; }
+@media (max-resolution: .99dppx) { :root { --line: 1.25px; } }
+@media (max-resolution: .79dppx) { :root { --line: 1.5px; } }
+@media (max-resolution: .66dppx) { :root { --line: 2px; } }
+@media (max-resolution: .49dppx) { :root { --line: 3.4px; } }
 .st, .bl { --mid: calc(50% + var(--staff-shift, -.06em)); color: transparent; position: relative; }
 .st, .bl { --staff: linear-gradient(var(--muted), var(--muted)); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 /* one dash per character over a lighter joining line, so the time steps stay countable */
-.st { background: linear-gradient(to right, transparent 1px, var(--muted) 1px calc(100% - 1px), transparent 0) 0 var(--mid) / 1ch 1px repeat-x, linear-gradient(var(--border), var(--border)) 0 var(--mid) / 100% 1px no-repeat; }
-.bl.l { background: var(--staff) 0 var(--mid) / 50% 1px no-repeat; }
-.bl.r { background: var(--staff) 100% var(--mid) / 50% 1px no-repeat; }
-.bl.l.r { background-size: 100% 1px; }
+.st { background: linear-gradient(to right, transparent 1px, var(--muted) 1px calc(100% - 1px), transparent 0) 0 var(--mid) / 1ch var(--line) repeat-x, linear-gradient(var(--border), var(--border)) 0 var(--mid) / 100% var(--line) no-repeat; }
+.bl.l { background: var(--staff) 0 var(--mid) / 50% var(--line) no-repeat; }
+.bl.r { background: var(--staff) 100% var(--mid) / 50% var(--line) no-repeat; }
+.bl.l.r { background-size: 100% var(--line); }
 .bl::after { content: ""; position: absolute; left: calc(50% - .5px); top: calc(var(--mid) - .5lh - .5px); height: calc(1lh + 1px); border-left: 1px solid var(--muted); }
 .bl.top::after { top: var(--mid); height: calc(.5lh + .5px); }
 .bl.bottom::after { height: calc(.5lh + 1px); }
