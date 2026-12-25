@@ -99,7 +99,8 @@ reference, is built by CI on every push to `main`. Python deps:
 - `build_site.py [OUT]` — builds the site into `_site/` (gitignored): one page
   per song via `code/convert.py` (tab on stdin → HTML fragment on stdout,
   `warning: LINE: msg` lines on stderr, exit 24 on a parse error) with the
-  header block from `song_header.py` (playing fields; How to play: chords,
+  header block from `song_header.py` (playing fields with the transpose controls
+  and the tempo button among them; How to play: chords,
   beats, notes; Resources: state, todos, authors, source, media) and "Edit on GitHub"/"Raw .tab" links
   (to the symlink target for covers),
   the home page with every song, each tagged with the folders of its path
@@ -185,10 +186,13 @@ reference, is built by CI on every push to `main`. Python deps:
 - `keys.js` — keyboard shortcuts on every page: a key clicks the button (or
   focuses the input) whose `aria-keyshortcuts` lists it. Keys: `+`/`=`, `-`,
   `0` transpose; `[`, `]` text size; `m` song tempo; `/` search.
-- `transpose.js` — transpose controls on song pages: −1/+1 and a key menu
-  (−5 to +6, highest first; named from the header's `key`, which
+- `transpose.js` — transpose controls on song pages, after the key in
+  the header block (`.transpose` in `.play`): −1/+1 and a key menu
+  (−5 to +6 from left to right, in one row or two on narrow screens; the
+  button that opens it shows the key, and the one joined to its left shows
+  the shift and resets it to 0; both keep their width in every key; named from the header's `key`, which
   `build_site.py` puts in `data-key` on `<main>`, or else from the first
-  chord), each key colored green to red by how hard the
+  chord), each key's button colored green to red by how hard the
   song is in it (chord levels from `chord_difficulty.json`, which
   `build_site.py` writes into the script: 0.6 × average level, each chord
   weighted by the fourth root of its uses, + 0.4 × the hardest chord; a
@@ -241,8 +245,8 @@ reference, is built by CI on every push to `main`. Python deps:
 - `metronome.js` — metronome clicks timed by the Web Audio clock
   (`window.Metronome`: bpm, time signature, subdivision; accents bar 1 and,
   in `6/8`-like times, each group). On song pages with an integer `tempo`
-  (`data-tempo`, `data-time` on `<main>`) it adds a button to the controls
-  that plays two bars of that tempo, flashing on each beat, then stops.
+  (`data-tempo`, `data-time` on `<main>`) it turns the tempo
+  in the header block into a button that plays two bars of that tempo, flashing on each beat, then stops.
 - `tempo.js` — `tempo.html`: tap any key or the pad (a pause over 2.5 s
   starts over; bpm = taps − 1 over the time from the first tap), and a
   metronome (−5/−1/+1/+5 or typed bpm, time signature, subdivision) that

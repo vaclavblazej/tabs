@@ -111,10 +111,10 @@
 
   window.Metronome = Metronome;
 
-  // song page: play two bars in the tempo of the header
+  // song page: the tempo in the header becomes a button that plays two bars of it
   var main = document.querySelector('main[data-tempo]');
-  var controls = document.querySelector('.song-controls');
-  if (!main || !controls) return;
+  var value = document.querySelector('.play [data-field="tempo"] b');
+  if (!main || !value) return;
   var tempo = Number(main.getAttribute('data-tempo'));
   if (!(tempo > 0)) return;
   var button = document.createElement('button');
@@ -126,7 +126,8 @@
   i18n.bind(button, 'aria-label', 'metronome.songLabel', { v: tempo });
   button.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" ' +
     'stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">' +
-    '<path d="M9 3h6l4 18H5z"/><path d="M12 16l5-9"/></svg><span>' + tempo + '</span>';
+    '<path d="M9 3h6l4 18H5z"/><path d="M12 16l5-9"/></svg>';
+  button.append.apply(button, value.childNodes);
   var metronome = new Metronome(function (tick) {
     if (!tick) button.setAttribute('aria-pressed', 'false');
     button.classList.toggle('beat', !!tick && tick.level > 0);
@@ -138,5 +139,5 @@
   button.addEventListener('click', function () {
     button.setAttribute('aria-pressed', String(metronome.toggle()));
   });
-  controls.append(button);
+  value.append(button);
 })();

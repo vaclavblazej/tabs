@@ -15,7 +15,7 @@
   var pres = Array.prototype.filter.call(document.querySelectorAll('pre'), function (pre) {
     return pre.querySelector('.chord');
   });
-  if (!pres.length) return;
+  if (!pres.length || !document.querySelector('.play .transpose')) return;
 
   function step(note) {
     var s = STEPS[note[0]] + (note[1] === '#' ? 1 : note[1] === 'b' ? -1 : 0);
@@ -202,18 +202,15 @@
     return b;
   }
 
-  function dot(d) {
-    var span = document.createElement('span');
-    span.className = 'key-dot';
-    span.setAttribute('aria-hidden', 'true');
-    if (d) span.style.setProperty('--hue', hue(d));
-    return span;
+  // the button's background shows how hard the key is
+  function tint(button, d) {
+    button.classList.toggle('rated', !!d);
+    if (d) button.style.setProperty('--hue', hue(d));
   }
 
   var offset = load();
   var rated = DIFFICULTY && Object.keys(used).length;
-  var box = document.createElement('div');
-  box.className = 'transpose';
+  var box = document.querySelector('.play .transpose');
   box.setAttribute('role', 'group');
   i18n.bind(box, 'aria-label', 'transpose.label');
   var down = button('−1', 'transpose.down', 'transpose.downTitle');
@@ -222,11 +219,10 @@
   down.setAttribute('aria-keyshortcuts', '-');
   up.setAttribute('aria-keyshortcuts', 'Plus =');
   reset.setAttribute('aria-keyshortcuts', '0');
-  // only for the 0 key; the menu shows the original key
-  reset.className = 'visually-hidden';
-  reset.tabIndex = -1;
+  // shows the shift, joined to the key menu's button
+  reset.className = 'key-reset';
 
-  // the key menu: every key from a fifth down to a fifth up, highest first
+  // the key menu: every key from a fifth down to a fifth up, lowest first like the −1 and +1 around it
   var menu = document.createElement('div');
   menu.className = 'menu key-menu';
   var toggle = document.createElement('button');
@@ -240,9 +236,11 @@
   list.hidden = true;
   var heading = i18n.bind(document.createElement('p'), 'text', rated ? 'transpose.chooseRated' : 'transpose.choose');
   heading.className = 'menu-heading';
-  list.append(heading);
+  var grid = document.createElement('div');
+  grid.className = 'key-grid';
+  list.append(heading, grid);
   var options = [];
-  for (var o = 6; o >= -5; o--) {
+  for (var o = -5; o <= 6; o++) {
     var item = document.createElement('button');
     item.type = 'button';
     item.dataset.offset = o;
@@ -252,7 +250,8 @@
     shift.textContent = signed(o);
     var keyName = document.createElement('span');
     keyName.className = 'key-name chord';
-    item.append(dot(d), shift, keyName);
+    item.append(shift, keyName);
+    tint(item, d);
     if (d) {
       var score = document.createElement('span');
       score.className = 'key-score';
@@ -265,13 +264,22 @@
       close();
       toggle.focus();
     });
-    list.append(item);
+    grid.append(item);
     options.push(item);
   }
   menu.append(toggle, list);
+  var split = document.createElement('span');
+  split.className = 'key-split';
+  split.append(reset, menu);
 
+  // below the buttons, moved left where it would stick out of the page's column
+  function place() {
+    var room = box.closest('.song-toolbar').getBoundingClientRect().right - box.getBoundingClientRect().left;
+    list.style.left = Math.min(0, room - list.offsetWidth) + 'px';
+  }
   function open() {
     list.hidden = false;
+    place();
     toggle.setAttribute('aria-expanded', 'true');
     (list.querySelector('[aria-pressed="true"]') || options[0]).focus();
   }
@@ -279,6 +287,7 @@
     list.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
   }
+  window.addEventListener('resize', function () { if (!list.hidden) place(); });
   toggle.addEventListener('click', function () {
     if (list.hidden) open();
     else close();
@@ -291,9 +300,11 @@
     if (e.key === 'Escape') {
       close();
       toggle.focus();
-    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    } else if (/^Arrow/.test(e.key)) {
+      var row = options.filter(function (item) { return item.offsetTop === options[0].offsetTop; }).length;
+      var move = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: row, ArrowUp: -row }[e.key];
       var i = options.indexOf(document.activeElement);
-      options[(i + (e.key === 'ArrowDown' ? 1 : options.length - 1)) % options.length].focus();
+      options[i < 0 ? 0 : (i + move + options.length) % options.length].focus();
       e.preventDefault();
     }
   });
@@ -304,15 +315,31 @@
   var status = document.createElement('span');
   status.className = 'visually-hidden';
   status.setAttribute('aria-live', 'polite');
-  box.append(i18n.bind(document.createElement('span'), 'text', 'transpose.label'), ' ', down, ' ', menu, ' ', up, reset, status);
+  box.append(i18n.bind(document.createElement('span'), 'text', 'transpose.label'), ' ', down, ' ', split, ' ', up, status);
+
+  // the text over invisible copies of all it can be, so its width never changes
+  function steady(className, text, all) {
+    var span = document.createElement('span');
+    span.className = 'steady ' + className;
+    [text].concat(all).forEach(function (t) {
+      span.append(Object.assign(document.createElement('span'), { textContent: t }));
+    });
+    return span;
+  }
+
+  var SHIFTS = [];
+  for (var n = -MAX; n <= MAX; n++) SHIFTS.push(signed(n));
 
   // key names follow the chord notation setting, like the chords in the tab
   function labels() {
-    options.forEach(function (item) {
-      item.querySelector('.key-name').textContent = localize(key(parseInt(item.dataset.offset, 10)));
+    var keys = options.map(function (item) {
+      return item.querySelector('.key-name').textContent = localize(key(parseInt(item.dataset.offset, 10)));
     });
     var d = rated ? difficulty(offset) : 0;
-    toggle.replaceChildren(dot(d), signed(offset) + ' ', Object.assign(document.createElement('span'), { className: 'chord', textContent: localize(key(offset)) }));
+    tint(toggle, d);
+    tint(reset, d);
+    reset.replaceChildren(steady('key-shift', signed(offset), SHIFTS));
+    toggle.replaceChildren(steady('chord', localize(key(offset)), keys));
     var args = { s: signed(offset), key: localize(key(offset)) };
     i18n.bind(toggle, 'aria-label', d ? 'transpose.nowRated' : 'transpose.now', Object.assign(args, { d: d.toFixed(1) }));
   }
@@ -341,7 +368,6 @@
   up.addEventListener('click', function () { set(offset + 1, true); });
   reset.addEventListener('click', function () { set(0, true); });
 
-  document.querySelector('.song-controls').append(box);
   document.addEventListener('notationchange', function () { render(offset); labels(); });
   document.addEventListener('langchange', function () { status.textContent = ''; });
   set(offset);

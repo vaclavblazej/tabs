@@ -297,7 +297,6 @@ def build_songs(out):
             body = f'''<main data-source="{escape(rel)}"{key}>
 {same_as(path, pages)}<div class="song-toolbar">
 {header}
-<div class="song-controls"></div>
 </div>
 {fit_tabs(fragment, lang)}{source_links(path)}</main>'''
             description = (DESCRIPTIONS.get(slug, 'song.description'), {'title': stem})

@@ -115,12 +115,16 @@ def render(data, chords=False):
         return i18n.tag('dt', k) if i18n.has(k) else f'<dt>{escape(str(key).capitalize())}</dt>'
 
     out = ['<div class="song-head">']
-    play = [f'<span class="field{" is-unchecked" if k in unchecked else ""}">'
-            + i18n.tag('span', f'play.{k}', ' class="key"')
-            + f' <b>{playing_value(k, data[k])}</b>{mark(k)}</span>'
-            for k in PLAYING if k in data]
+    play = []
+    for k in PLAYING:
+        if k in data:
+            play.append(f'<span class="field{" is-unchecked" if k in unchecked else ""}" data-field="{k}">'
+                        + i18n.tag('span', f'play.{k}', ' class="key"')
+                        + f' <b>{playing_value(k, data[k])}</b>{mark(k)}</span>')
+        if k == 'key' and chords:
+            play.append('<div class="transpose"></div>')  # filled by transpose.js
     if play:
-        out.append('<p class="play">' + '\n'.join(play) + '</p>')
+        out.append('<div class="play">' + '\n'.join(play) + '</div>')
 
     state_badge = badge(str(status.get('state', 'unknown')))
     def about(keys):
