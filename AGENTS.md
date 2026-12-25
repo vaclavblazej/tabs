@@ -190,7 +190,8 @@ reference, is built by CI on every push to `main`. Python deps:
   A plain chord lasts a whole bar; `.` = 2 beats, `;` = 3, `'` = 1,
   `"` = ½, and the marks of one chord add up (`E'"` = 1½).
 - `beats.js` — hint bubble on song pages for chords and rests (hover with a
-  mouse, tap on touch): the chord and what its duration mark means.
+  mouse, tap on touch): the chord, what its duration mark means and its
+  diagram (`chordHint()` in `chords.js`).
 - `bars.js` — under How to play on songs with a `time`: each section as bars
   with counted beats, every chord as wide as it lasts. Equal sections share
   one table, `[repeat X]` is left out and repeated rows get a count (`3×`).
@@ -228,7 +229,7 @@ reference, is built by CI on every push to `main`. Python deps:
   used in the songs is to play (no capo, usual hold), with easier holds
   for some barre chords (not used yet). Rate a new chord when a song adds
   one.
-- `chords.js`, `chord_shapes.json` — `chords.html` (not linked yet): a
+- `chords.js`, `chord_shapes.json` — `chords.html` (in the top bar's nav): a
   diagram of each common chord type on all 12 roots plus the slash chords of
   the songs, with finger numbers in the dots. Two switches: the level
   (`levels`: hand-made lists of beginner and intermediate chords, the rest is

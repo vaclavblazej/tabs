@@ -1,4 +1,4 @@
-// A hint bubble for chords and rests: shown on hover with a mouse and on tap on touch screens.
+// A hint bubble for chords (with the diagram from chords.js) and rests: shown on hover with a mouse and on tap on touch screens.
 (function () {
   'use strict';
   var HALF_BEATS = { '.': 4, ';': 6, "'": 2, '"': 1 };
@@ -45,13 +45,19 @@
     var chord = document.createElement('b');
     chord.textContent = d.shown;
     tip.append(chord, d.text);
+    var diagram = el.dataset.chord && window.chordHint(el.dataset.chord);
+    if (diagram) tip.append(diagram);
     tip.owner = el;
     document.body.append(tip);
     var r = el.getBoundingClientRect();
     var width = tip.offsetWidth;
     var left = Math.min(Math.max(8, r.left + r.width / 2 - width / 2), document.documentElement.clientWidth - width - 8);
     tip.style.left = left + window.scrollX + 'px';
-    tip.style.top = r.top + window.scrollY - tip.offsetHeight - 6 + 'px';
+    // below the chord when the top bar or the window's edge is in the way
+    var bar = document.querySelector('.bar').getBoundingClientRect().bottom;
+    var top = r.top - tip.offsetHeight - 6;
+    if (top < Math.max(0, bar)) top = r.bottom + 6;
+    tip.style.top = top + window.scrollY + 'px';
   }
 
   document.addEventListener('pointerdown', function (e) {

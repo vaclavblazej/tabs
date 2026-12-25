@@ -90,7 +90,10 @@
         var node = item.node;
         if (node.nodeType === 1 && node.matches('.chord, .skipped-chord')) {
           var chord = offset ? transpose(item.text, offset, names) : item.text;
-          if (node.matches('.chord')) played.push(chord);
+          if (node.matches('.chord')) {
+            played.push(chord);
+            node.dataset.chord = chord;
+          }
           var text = localize(chord);
           node.textContent = text;
           drift += text.length - item.text.length;

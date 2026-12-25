@@ -2,6 +2,7 @@
   "site.description": {"en": "Guitar chords, lyrics and melodies of Czech and English songs.", "cs": "Akordy, texty a melodie českých a anglických písní pro kytaru."},
   "nav.label": {"en": "Site", "cs": "Web"},
   "nav.docs": {"en": "Docs", "cs": "Dokumentace"},
+  "nav.chords": {"en": "Chords", "cs": "Akordy"},
   "nav.tempo": {"en": "Tempo", "cs": "Tempo"},
 
   "settings.title": {"en": "Settings", "cs": "Nastavení"},

@@ -93,7 +93,7 @@ def page(title, body, depth, scripts=(), *, title_key=None, song=False, wide=Fal
 {stage_tag}{script_tag}</head>
 <body{body_attr}>
 <header class="bar">
-<nav{i18n.attrs(aria_label='nav.label')}><a class="site-title" href="{up}index.html">Tabs</a>{i18n.tag('a', 'nav.tempo', f' href="{up}tempo.html"')}{i18n.tag('a', 'nav.docs', f' href="{up}docs/index.html"')}</nav>{heading}
+<nav{i18n.attrs(aria_label='nav.label')}><a class="site-title" href="{up}index.html">Tabs</a>{i18n.tag('a', 'nav.chords', f' href="{up}chords.html"')}{i18n.tag('a', 'nav.tempo', f' href="{up}tempo.html"')}{i18n.tag('a', 'nav.docs', f' href="{up}docs/index.html"')}</nav>{heading}
 <div class="tools"></div>
 </header>
 {body}

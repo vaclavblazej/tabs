@@ -153,6 +153,18 @@
     return pitch(x.root) === pitch(y.root) && !x.bass === !y.bass && (!x.bass || pitch(x.bass) === pitch(y.bass));
   }
 
+  // the usual diagram of a chord for the hint bubble (beats.js), or null
+  window.chordHint = function (text) {
+    var name = text.trim().replace(/\?$/, '');
+    var found = find(name);
+    if (!found) return null;
+    var hint = document.createElement('span');
+    hint.className = 'chord-hint';
+    if (!same(name, found)) hint.append(i18n.bind(document.createElement('small'), 'text', 'diagrams.playAs', { chord: shown(found) }));
+    hint.append(window.chordDiagram(name, SHAPES.chords[found][0]));
+    return hint;
+  };
+
   function songChords(names) {
     var box = document.querySelector('.song-chords');
     if (!box) return;
