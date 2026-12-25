@@ -31,10 +31,11 @@ REPO_URL = 'https://github.com/vaclavblazej/tabs'
 RAW_URL = 'https://raw.githubusercontent.com/vaclavblazej/tabs/main'
 CONVERT = ROOT / 'scripts' / 'code' / 'convert.py'
 SCRIPTS = ROOT / 'scripts'
-SONG_SCRIPTS = ('transpose.js', 'textsize.js', 'beats.js', 'metronome.js')
+SONG_SCRIPTS = ('chords.js', 'transpose.js', 'textsize.js', 'beats.js', 'bars.js', 'metronome.js')
 LIST_SCRIPTS = ('search.js',)
 REVIEW_SCRIPTS = ('review.js',)
 TEMPO_SCRIPTS = ('metronome.js', 'tempo.js')
+CHORD_SCRIPTS = ('chords.js',)
 ASSETS = ('style.css', 'theme.js', 'notation.js', 'stage.js', 'keys.js', 'offline.js', 'suggest.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg')
 SITE_URL = 'https://vaclavblazej.github.io/tabs/'
 MARKER = '.build_site'
@@ -59,8 +60,8 @@ DOCS = [
 ]
 
 
-def page(title, body, depth, scripts=(), *, title_key=None, song=False, wide=False, description=None, base=''):
-    """A whole page; title is the text, or title_key its string key. description: (key, args)."""
+def page(title, body, depth, scripts=(), *, title_key=None, song=False, wide=False, description=None, base='', heading=''):
+    """A whole page, with the heading in the top bar if given; title is the text, or title_key its string key. description: (key, args)."""
     up = '../' * depth
     base_tag = f'<base href="{base}">\n' if base else ''
     title_tag = i18n.tag('title', title_key) if title_key else f'<title>{escape(title)}</title>'
@@ -92,7 +93,7 @@ def page(title, body, depth, scripts=(), *, title_key=None, song=False, wide=Fal
 {stage_tag}{script_tag}</head>
 <body{body_attr}>
 <header class="bar">
-<nav{i18n.attrs(aria_label='nav.label')}><a class="site-title" href="{up}index.html">Tabs</a>{i18n.tag('a', 'nav.tempo', f' href="{up}tempo.html"')}{i18n.tag('a', 'nav.docs', f' href="{up}docs/index.html"')}</nav>
+<nav{i18n.attrs(aria_label='nav.label')}><a class="site-title" href="{up}index.html">Tabs</a>{i18n.tag('a', 'nav.tempo', f' href="{up}tempo.html"')}{i18n.tag('a', 'nav.docs', f' href="{up}docs/index.html"')}</nav>{heading}
 <div class="tools"></div>
 </header>
 {body}
@@ -229,6 +230,13 @@ def review_record(slug, stem, path, data, build_warnings, schema):
     }
 
 
+def song_heading(stem, attrs):
+    """The song name, then the artist, which gives way when the top bar is narrow."""
+    artist, _, name = stem.rpartition(' - ')
+    by = f' <span class="artist">{escape(artist)}</span>' if artist else ''
+    return f'\n<h1{attrs} title="{escape(stem)}"><span class="name">{escape(name)}</span>{by}</h1>'
+
+
 def build_songs(out):
     schema = json.loads(check_headers.SCHEMA_PATH.read_text(encoding='utf-8'))
     records = []
@@ -259,7 +267,7 @@ def build_songs(out):
             header = ''
             if result.returncode == 0:
                 fragment = result.stdout.decode('utf-8')
-                header = song_header.render(data, beats='class="dur"' in fragment)
+                header = song_header.render(data, chords='<span class="chord' in fragment)
             elif result.returncode == 24:
                 fragment = result.stdout.decode('utf-8')
             else:
@@ -269,7 +277,6 @@ def build_songs(out):
             if isinstance(data.get('tempo'), int):
                 key += f' data-tempo="{data["tempo"]}"' + (f' data-time="{escape(str(data["time"]))}"' if 'time' in data else '')
             body = f'''<main data-source="{escape(rel)}"{key}>
-<h1{lang_attr}>{escape(stem)}</h1>
 {same_as(path, pages)}<div class="song-toolbar">
 {header}
 <div class="song-controls"></div>
@@ -277,7 +284,7 @@ def build_songs(out):
 {fit_tabs(fragment, lang)}{source_links(path)}</main>'''
             description = (DESCRIPTIONS.get(slug, 'song.description'), {'title': stem})
             (out / slug / f'{stem}.html').write_text(
-                page(stem, body, 1, SONG_SCRIPTS, song=True, description=description), encoding='utf-8')
+                page(stem, body, 1, SONG_SCRIPTS, song=True, description=description, heading=song_heading(stem, lang_attr)), encoding='utf-8')
     print(f'{counts["error"]} songs rendered raw, {counts["warning"]} warnings in {counts["songs"]} songs')
     return songs, records
 
@@ -413,6 +420,35 @@ def build_tempo(out):
                                          description=('tempo.description', None)), encoding='utf-8')
 
 
+def build_chords(out):
+    """chords.html: diagrams of the chords of one level or all, with a search (chords.js)."""
+    search = i18n.attrs(placeholder='diagrams.search', aria_label='diagrams.search')
+    tag_choices = '\n'.join(f'<label><input type="radio" name="tag" value="{tag}"> {i18n.tag("span", f"diagrams.{tag}")}</label>'
+                            for tag in ('open', 'barre', 'power', 'jazz'))
+    body = f"""{i18n.tag('h1', 'diagrams.title')}
+<form class="search chord-search" role="search" autocomplete="off" hidden>
+<input type="search" name="q"{search} aria-keyshortcuts="/" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="facets">
+<fieldset class="choice">{i18n.tag('legend', 'diagrams.show', ' class="visually-hidden"')}
+<label><input type="radio" name="show" value="beginner" checked> {i18n.tag('span', 'diagrams.beginner')}</label>
+<label><input type="radio" name="show" value="intermediate"> {i18n.tag('span', 'diagrams.intermediate')}</label>
+<label><input type="radio" name="show" value="advanced"> {i18n.tag('span', 'diagrams.advanced')}</label>
+<label><input type="radio" name="show" value="all"> {i18n.tag('span', 'diagrams.all')}</label>
+</fieldset>
+<fieldset class="choice">{i18n.tag('legend', 'diagrams.tag', ' class="visually-hidden"')}
+<label><input type="radio" name="tag" value="" checked> {i18n.tag('span', 'diagrams.anyTag')}</label>
+{tag_choices}
+</fieldset>
+</div>
+</form>
+{i18n.tag('p', 'diagrams.intro')}
+<div class="chord-sheet"></div>
+{i18n.tag('p', 'diagrams.empty', ' class="empty" hidden')}
+"""
+    (out / 'chords.html').write_text(page(None, body, 0, CHORD_SCRIPTS, title_key='diagrams.title',
+                                          description=('diagrams.description', None)), encoding='utf-8')
+
+
 def build_docs(out):
     docs = out / 'docs'
     docs.mkdir()
@@ -460,14 +496,18 @@ def main(argv):
     out = Path(argv[0]).resolve() if argv else ROOT / '_site'
     prepare(out)
     songs, records = build_songs(out)
-    for name in dict.fromkeys(SONG_SCRIPTS + LIST_SCRIPTS + REVIEW_SCRIPTS + TEMPO_SCRIPTS + ASSETS):
+    for name in dict.fromkeys(SONG_SCRIPTS + LIST_SCRIPTS + REVIEW_SCRIPTS + TEMPO_SCRIPTS + CHORD_SCRIPTS + ASSETS):
         shutil.copy(SCRIPTS / name, out / name)
     transpose = (SCRIPTS / 'transpose.js').read_text(encoding='utf-8')
     difficulty = json.dumps(json.loads((SCRIPTS / 'chord_difficulty.json').read_text(encoding='utf-8')), ensure_ascii=False)
     (out / 'transpose.js').write_text(transpose.replace('null /* chord_difficulty.json */', difficulty), encoding='utf-8')
+    chords = (SCRIPTS / 'chords.js').read_text(encoding='utf-8')
+    shapes = json.dumps(json.loads((SCRIPTS / 'chord_shapes.json').read_text(encoding='utf-8')), ensure_ascii=False)
+    (out / 'chords.js').write_text(chords.replace('null /* chord_shapes.json */', shapes), encoding='utf-8')
     (out / 'i18n.js').write_text(i18n.script((SCRIPTS / 'i18n.js').read_text(encoding='utf-8')), encoding='utf-8')
     build_lists(out, songs)
     build_review(out, records)
+    build_chords(out)
     build_tempo(out)
     build_docs(out)
     write_offline_list(out)

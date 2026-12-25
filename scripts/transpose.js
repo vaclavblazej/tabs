@@ -83,12 +83,15 @@
 
   function render(offset) {
     var names = namesFor(offset);
+    var played = [];
     blocks.forEach(function (nodes) {
       var drift = 0;
       nodes.forEach(function (item) {
         var node = item.node;
         if (node.nodeType === 1 && node.matches('.chord, .skipped-chord')) {
-          var text = localize(offset ? transpose(item.text, offset, names) : item.text);
+          var chord = offset ? transpose(item.text, offset, names) : item.text;
+          if (node.matches('.chord')) played.push(chord);
+          var text = localize(chord);
           node.textContent = text;
           drift += text.length - item.text.length;
         } else if (node.nodeType === 3) {
@@ -104,6 +107,8 @@
       }));
       pre.style.setProperty('--cols', width);
     });
+    // chords.js draws them, in English names
+    document.dispatchEvent(new CustomEvent('songchords', { detail: played }));
   }
 
   function load() {

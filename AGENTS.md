@@ -99,7 +99,8 @@ reference, is built by CI on every push to `main`. Python deps:
 - `build_site.py [OUT]` — builds the site into `_site/` (gitignored): one page
   per song via `code/convert.py` (tab on stdin → HTML fragment on stdout,
   `warning: LINE: msg` lines on stderr, exit 24 on a parse error) with the
-  header block from `song_header.py` and "Edit on GitHub"/"Raw .tab" links
+  header block from `song_header.py` (playing fields; How to play: chords,
+  beats, notes; Resources: state, todos, authors, source, media) and "Edit on GitHub"/"Raw .tab" links
   (to the symlink target for covers),
   the home page with every song, each tagged with the folders of its path
   (`data-tags="extras czech"`) for the search facets and extras in a second
@@ -116,7 +117,9 @@ reference, is built by CI on every push to `main`. Python deps:
   wrap). Runs from any directory.
 - `style.css`, `favicon.svg` — copied to the site root; every page links them.
   Every page starts with a sticky top bar (`<header class="bar">`: site
-  nav, and a `.tools` box that the scripts fill with their buttons).
+  nav, and a `.tools` box that the scripts fill with their buttons; on song pages also
+  the title: the song name, then the artist, which moves below it or is cut
+  off first on narrow screens, where the nav shows only Tabs).
   `style.css` ends with the print rules.
 - `strings.json`, `i18n.py`, `i18n.js` — the site in English (US) or
   Czech. `strings.json` holds every UI text under a key, in both languages
@@ -188,6 +191,9 @@ reference, is built by CI on every push to `main`. Python deps:
   `"` = ½, and the marks of one chord add up (`E'"` = 1½).
 - `beats.js` — hint bubble on song pages for chords and rests (hover with a
   mouse, tap on touch): the chord and what its duration mark means.
+- `bars.js` — under How to play on songs with a `time`: each section as bars
+  with counted beats, every chord as wide as it lasts. Equal sections share
+  one table, `[repeat X]` is left out and repeated rows get a count (`3×`).
 - `suggest.js` — "Suggest a change" on every page: selecting text shows a
   button that opens a dialog with the selection (read-only, numbered), an
   edit box below it in the same columns, and the changes as a diff; it
@@ -222,6 +228,22 @@ reference, is built by CI on every push to `main`. Python deps:
   used in the songs is to play (no capo, usual hold), with easier holds
   for some barre chords (not used yet). Rate a new chord when a song adds
   one.
+- `chords.js`, `chord_shapes.json` — `chords.html` (not linked yet): a
+  diagram of each common chord type on all 12 roots plus the slash chords of
+  the songs, with finger numbers in the dots. Two switches: the level
+  (`levels`: hand-made lists of beginner and intermediate chords, the rest is
+  advanced) and the tag, worked out by `chords.js` from the shape (open:
+  has an open string; barre: one finger on more strings) or the chord type
+  (power, jazz). A search also finds chords of the other levels, listed
+  below a label. `chordDiagram()` draws one as an SVG from its shape
+  (`x32010 x32010`: frets, then fingers, from low E; easier holds follow the
+  usual one). `build_site.py` writes the shapes into the script. Each chord
+  is there once: `C#` also stands for `Db`, `sus4` for `4`, `add9` for
+  `add2`, `dim` for `-dim`. On song pages it draws the song's chords under
+  How to play, in the current key (`transpose.js` sends them in a
+  `songchords` event); a chord without a shape shows a simpler one (`Bb/A` →
+  `Bb`). Add a shape when a song adds a chord that is
+  missing.
 - `measure_layout.py` — counts tabs that fit at phone, tablet, laptop and
   desktop sizes in headless Chrome.
 - `preview.sh [PORT]` — builds the site with `uv` and serves it at

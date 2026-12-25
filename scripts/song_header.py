@@ -13,7 +13,9 @@ import i18n
 import yaml
 
 PLAYING = ('capo', 'pitch', 'tuning', 'key', 'time', 'tempo')
-SKIP = ('title', 'artist', 'status') + PLAYING
+SKIP = ('title', 'status') + PLAYING
+# shown under How to play; the rest goes to Resources
+HOW = ('notes',)
 # state: string key of its label
 STATES = {'complete': 'state.complete', 'review': 'state.review', 'incomplete': 'state.incomplete'}
 PLAIN = ('type', 'setting', 'release', 'content', 'note')
@@ -99,7 +101,8 @@ def playing_value(key, value):
     return translated(key, value)
 
 
-def render(data, beats=False):
+def render(data, chords=False):
+    """chords: the tab has chords; chords.js draws them and bars.js their beats, when time is known."""
     status = data.get('status') if isinstance(data.get('status'), dict) else {}
     todo = [str(t) for t in status.get('todo') or []]
     unchecked = unchecked_fields(data, todo)
@@ -120,17 +123,26 @@ def render(data, beats=False):
         out.append('<p class="play">' + '\n'.join(play) + '</p>')
 
     state_badge = badge(str(status.get('state', 'unknown')))
-    rows = [f'{label(k)}<dd>{value_html(v)}</dd>' for k, v in data.items() if k not in SKIP]
-    if todo or rows or beats:
-        out.append(f'<details><summary>{i18n.tag("span", "song.details")} {state_badge}</summary>')
-        if todo:
-            out.append('<ul class="todo" lang="en">' + ''.join(f'<li>{escape(t)}</li>' for t in todo) + '</ul>')
-        if rows:
-            out.append('<dl class="about">\n' + '\n'.join(rows) + '\n</dl>')
-        if beats:
-            out.append(i18n.markup('p', 'song.beatKey', ' class="beat-key"'))
-        out.append('</details>')
+    def about(keys):
+        rows = [f'{label(k)}<dd>{value_html(data[k])}</dd>' for k in keys]
+        return ['<dl class="about">\n' + '\n'.join(rows) + '\n</dl>'] if rows else []
+
+    how = ['<div class="song-chords chord-sheet"></div>'] if chords else []
+    beats = re.match(r'\d+', str(data.get('time', '')))
+    if chords and beats:
+        how.append(f'<div class="song-bars" data-beats="{beats.group()}"></div>')
+    how += about([k for k in HOW if k in data])
+    resources = []
+    if todo:
+        resources.append('<ul class="todo" lang="en">' + ''.join(f'<li>{escape(t)}</li>' for t in todo) + '</ul>')
+    resources += about([k for k in data if k not in SKIP + HOW])
+
+    out.append('<div class="song-details">')
+    if how:
+        out += [f'<details><summary>{i18n.tag("span", "song.how")}</summary>', *how, '</details>']
+    if resources:
+        out += [f'<details><summary>{i18n.tag("span", "song.resources")} {state_badge}</summary>', *resources, '</details>']
     else:
         out.append(state_badge)
-    out.append('</div>')
+    out += ['</div>', '</div>']
     return '\n'.join(out)
