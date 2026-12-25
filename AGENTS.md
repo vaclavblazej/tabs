@@ -109,7 +109,8 @@ reference, is built by CI on every push to `main`. Python deps:
   (its links resolve against `<base href>` = `SITE_URL`, so in a local
   preview it loads the live site), `review.html` (every non-symlink song with state,
   todos, build warnings, `check_headers.py` warnings and unchecked
-  capo/pitch/tuning; linked from the home page), and `docs/` rendered from
+  capo/pitch/tuning; linked from the home page), `tempo.html` (tap tempo
+  and a metronome; in the top bar's nav), and `docs/` rendered from
   Markdown plus the schema reference. Marks each tab `<pre>` with its longest
   line (`--cols`) so CSS shrinks the font to fit narrow screens (tabs never
   wrap). Runs from any directory.
@@ -161,7 +162,7 @@ reference, is built by CI on every push to `main`. Python deps:
   failure.
 - `keys.js` — keyboard shortcuts on every page: a key clicks the button (or
   focuses the input) whose `aria-keyshortcuts` lists it. Keys: `+`/`=`, `-`,
-  `0` transpose; `[`, `]` text size; `s` stage mode; `/` search.
+  `0` transpose; `[`, `]` text size; `s` stage mode; `m` song tempo; `/` search.
 - `transpose.js` — transpose controls on song pages: −1/+1 and a key menu
   (−5 to +6, highest first; named from the header's `key`, which
   `build_site.py` puts in `data-key` on `<main>`, or else from the first
@@ -199,6 +200,15 @@ reference, is built by CI on every push to `main`. Python deps:
   source links, for a suggestion without a selection.
 - `textsize.js` — A−/A+ buttons on song pages; scales only the tab's font
   size, kept in the browser.
+- `metronome.js` — metronome clicks timed by the Web Audio clock
+  (`window.Metronome`: bpm, time signature, subdivision; accents bar 1 and,
+  in `6/8`-like times, each group). On song pages with an integer `tempo`
+  (`data-tempo`, `data-time` on `<main>`) it adds a button to the controls
+  that plays two bars of that tempo, flashing on each beat, then stops.
+- `tempo.js` — `tempo.html`: tap any key or the pad (a pause over 2.5 s
+  starts over; bpm = taps − 1 over the time from the first tap), and a
+  metronome (−5/−1/+1/+5 or typed bpm, time signature, subdivision) that
+  the tapped tempo can be sent to; `?bpm=120&time=3/4` presets it.
 - `review.js` — sorting and filters on `review.html`.
 - `search.js` — search box on the song list; filters by title and artist,
   ignoring case and diacritics, and by the facets: an Extras toggle (with it

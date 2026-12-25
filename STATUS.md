@@ -6,7 +6,8 @@
   CI: song pages with transpose, English/German chord names, stage mode,
   print and offline use, a song list with search and facets (extras,
   language), a settings menu, the UI in English or Czech (switched live),
-  suggesting a change (a diff in a prefilled GitHub issue or email), and
+  suggesting a change (a diff in a prefilled GitHub issue or email), a
+  tap tempo page with a metronome (song pages play their `tempo`), and
   `review.html` with every song's todos and warnings.
   Details of each feature are in `AGENTS.md`.
 - 191 tabs, all parse and use YAML headers; 6 are `complete`, 177

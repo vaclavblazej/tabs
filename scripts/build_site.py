@@ -31,9 +31,10 @@ REPO_URL = 'https://github.com/vaclavblazej/tabs'
 RAW_URL = 'https://raw.githubusercontent.com/vaclavblazej/tabs/main'
 CONVERT = ROOT / 'scripts' / 'code' / 'convert.py'
 SCRIPTS = ROOT / 'scripts'
-SONG_SCRIPTS = ('transpose.js', 'textsize.js', 'beats.js')
+SONG_SCRIPTS = ('transpose.js', 'textsize.js', 'beats.js', 'metronome.js')
 LIST_SCRIPTS = ('search.js',)
 REVIEW_SCRIPTS = ('review.js',)
+TEMPO_SCRIPTS = ('metronome.js', 'tempo.js')
 ASSETS = ('style.css', 'theme.js', 'notation.js', 'stage.js', 'keys.js', 'offline.js', 'suggest.js', 'sw.js', 'manifest.webmanifest', 'favicon.svg')
 SITE_URL = 'https://vaclavblazej.github.io/tabs/'
 MARKER = '.build_site'
@@ -91,7 +92,7 @@ def page(title, body, depth, scripts=(), *, title_key=None, song=False, wide=Fal
 {stage_tag}{script_tag}</head>
 <body{body_attr}>
 <header class="bar">
-<nav{i18n.attrs(aria_label='nav.label')}><a class="site-title" href="{up}index.html">Tabs</a>{i18n.tag('a', 'nav.docs', f' href="{up}docs/index.html"')}</nav>
+<nav{i18n.attrs(aria_label='nav.label')}><a class="site-title" href="{up}index.html">Tabs</a>{i18n.tag('a', 'nav.tempo', f' href="{up}tempo.html"')}{i18n.tag('a', 'nav.docs', f' href="{up}docs/index.html"')}</nav>
 <div class="tools"></div>
 </header>
 {body}
@@ -265,6 +266,8 @@ def build_songs(out):
                 fragment = f'{i18n.tag("p", "song.convertFailed")}\n<pre>\n{escape(text)}</pre>'
             rel = path.resolve().relative_to(ROOT).as_posix()
             key = f' data-key="{escape(str(data["key"]))}"' if 'key' in data else ''
+            if isinstance(data.get('tempo'), int):
+                key += f' data-tempo="{data["tempo"]}"' + (f' data-time="{escape(str(data["time"]))}"' if 'time' in data else '')
             body = f'''<main data-source="{escape(rel)}"{key}>
 <h1{lang_attr}>{escape(stem)}</h1>
 {same_as(path, pages)}<div class="song-toolbar">
@@ -373,6 +376,43 @@ def build_review(out, records):
                                      encoding='utf-8')
 
 
+def build_tempo(out):
+    """tempo.html: tap tempo and a metronome (tempo.js)."""
+    def choice(cls, label, items):
+        buttons = ''.join(i18n.tag('button', text, f' type="button" value="{value}"') if text else
+                          f'<button type="button" value="{value}">{value}</button>' for value, text in items)
+        heading = i18n.tag('span', label, ' class="choice-label"')
+        return f'<div class="{cls}" role="group"{i18n.attrs(aria_label=label)}>{heading}{buttons}</div>'
+
+    def step(value, text, key):
+        return f'<button type="button" class="bpm-step" value="{value}"{i18n.attrs(aria_label=key)}>{text}</button>'
+    minus = step(-5, '−5', 'tempo.minus5') + step(-1, '−', 'tempo.minus1')
+    plus = step(1, '+', 'tempo.plus1') + step(5, '+5', 'tempo.plus5')
+    times = choice('time-choice', 'tempo.time', [(t, None) for t in ('2/4', '3/4', '4/4', '5/4', '6/8', '7/8')])
+    subs = choice('sub-choice', 'tempo.subdivision', [('1', 'tempo.quarters'), ('2', 'tempo.eighths'),
+                                                      ('4', 'tempo.sixteenths'), ('3', 'tempo.triplets')])
+    body = f"""{i18n.tag('h1', 'tempo.title')}
+{i18n.tag('p', 'tempo.intro', ' class="tempo-intro"')}
+<div class="tempo-page" hidden>
+<section class="tap"{i18n.attrs(aria_label='tempo.tapHeading')}>
+<button type="button" class="tap-pad"><span class="tap-bpm">0</span> <span class="tap-unit">BPM</span>
+<span class="tap-count"></span></button>
+<p class="tap-actions">{i18n.tag('button', 'tempo.reset', ' type="button" class="tap-reset"')}{i18n.tag('button', 'tempo.send', ' type="button" class="tap-send"')}</p>
+</section>
+<section class="metronome">
+{i18n.tag('h2', 'tempo.metronome')}
+<p class="bpm-row">{minus}<label class="bpm-field"><input type="number" name="bpm" min="20" max="400" inputmode="numeric"{i18n.attrs(aria_label='tempo.bpmLabel')}> <span>BPM</span></label>{plus}</p>
+<div class="beat-dots" aria-hidden="true"></div>
+{times}
+{subs}
+<p>{i18n.tag('button', 'tempo.start', ' type="button" class="metronome-start" aria-pressed="false"')}</p>
+</section>
+</div>
+"""
+    (out / 'tempo.html').write_text(page(None, body, 0, TEMPO_SCRIPTS, title_key='tempo.title',
+                                         description=('tempo.description', None)), encoding='utf-8')
+
+
 def build_docs(out):
     docs = out / 'docs'
     docs.mkdir()
@@ -420,7 +460,7 @@ def main(argv):
     out = Path(argv[0]).resolve() if argv else ROOT / '_site'
     prepare(out)
     songs, records = build_songs(out)
-    for name in SONG_SCRIPTS + LIST_SCRIPTS + REVIEW_SCRIPTS + ASSETS:
+    for name in dict.fromkeys(SONG_SCRIPTS + LIST_SCRIPTS + REVIEW_SCRIPTS + TEMPO_SCRIPTS + ASSETS):
         shutil.copy(SCRIPTS / name, out / name)
     transpose = (SCRIPTS / 'transpose.js').read_text(encoding='utf-8')
     difficulty = json.dumps(json.loads((SCRIPTS / 'chord_difficulty.json').read_text(encoding='utf-8')), ensure_ascii=False)
@@ -428,6 +468,7 @@ def main(argv):
     (out / 'i18n.js').write_text(i18n.script((SCRIPTS / 'i18n.js').read_text(encoding='utf-8')), encoding='utf-8')
     build_lists(out, songs)
     build_review(out, records)
+    build_tempo(out)
     build_docs(out)
     write_offline_list(out)
     print(f'built {sum(map(len, songs.values()))} songs and {len(DOCS)} docs into {out}')

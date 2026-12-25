@@ -53,7 +53,7 @@ h2 { margin: 1.75rem 0 0; padding-bottom: .15rem; border-bottom: 1px solid var(-
 .bar .site-title::before { content: "♪ " / ""; }
 .tools { display: flex; flex-wrap: nowrap; gap: .375rem; margin-left: auto; }
 .tools:empty { display: none; }
-.tools button, .transpose button, .textsize button, .stage-toggle { font: inherit; font-weight: 600; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .6rem; border: 1px solid var(--border); border-radius: .25rem; background: var(--badge); color: var(--fg); cursor: pointer; }
+.tools button, .transpose button, .textsize button, .stage-toggle, .metronome-toggle, .tempo-page button { font: inherit; font-weight: 600; min-width: 2.75rem; min-height: 2.75rem; padding: .25rem .6rem; border: 1px solid var(--border); border-radius: .25rem; background: var(--badge); color: var(--fg); cursor: pointer; }
 .tools button { font-family: var(--head-font); }
 .menu { position: relative; }
 .tools .menu > button { display: inline-flex; align-items: center; justify-content: center; }
@@ -79,7 +79,7 @@ h2 { margin: 1.75rem 0 0; padding-bottom: .15rem; border-bottom: 1px solid var(-
   .tools { gap: .25rem; }
   .tools button { padding-inline: .4rem; }
 }
-.tools button:hover, .transpose button:hover:not(:disabled), .textsize button:hover:not(:disabled), .stage-toggle:hover { border-color: var(--accent); }
+.tools button:hover, .transpose button:hover:not(:disabled), .textsize button:hover:not(:disabled), .stage-toggle:hover, .metronome-toggle:hover, .tempo-page button:hover { border-color: var(--accent); }
 h1 { margin-bottom: .25rem; font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.2; overflow-wrap: anywhere; }
 .song-page h1 { margin-top: 0; }
 pre, code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; }
@@ -241,6 +241,32 @@ hr.more { border: 0; border-top: 1px solid var(--border); margin: .75rem 0; }
 .stage .transpose, .stage .textsize { font-size: 0; }
 .stage .transpose button, .stage .textsize button { font-size: 1rem; }
 .stage .song-toolbar { position: sticky; top: 0; z-index: 1; margin: 0; padding: .25rem 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+.metronome-toggle { display: inline-flex; align-items: center; gap: .3rem; font-variant-numeric: tabular-nums; }
+.metronome-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.metronome-toggle.beat { background: var(--accent); color: var(--on-accent); }
+/* tempo page */
+.tempo-intro { color: var(--soft); }
+.tempo-page { display: grid; gap: 1rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); align-items: start; }
+.tempo-page h2 { margin-top: 0; }
+.tempo-page .tap-pad { display: grid; place-content: center; justify-items: center; width: 100%; min-height: 13rem; padding: 1rem; font-family: var(--head-font); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.tap-bpm { font-size: 4.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.tap-unit { font-size: 1rem; color: var(--muted); letter-spacing: .1em; }
+.tap-count { margin-top: .5rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
+.tap-pad.hit { animation: tap-hit .15s ease-out; }
+@keyframes tap-hit { from { background: var(--hover-bg); border-color: var(--accent); } }
+.tap-actions, .bpm-row { display: flex; flex-wrap: wrap; gap: .375rem; align-items: center; }
+.tap-actions .tap-send { margin-left: auto; }
+.bpm-field { display: inline-flex; align-items: baseline; gap: .3rem; margin: 0 .25rem; font-family: var(--head-font); color: var(--muted); }
+.bpm-field input { width: 4.5ch; padding: 0 .25rem; border: 1px solid var(--border); border-radius: .25rem; background: var(--bg); color: var(--fg); font: 700 2.25rem var(--head-font); text-align: center; font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+.bpm-field input::-webkit-inner-spin-button, .bpm-field input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.beat-dots { display: flex; gap: .5rem; margin: 1rem 0; min-height: 1.25rem; }
+.beat-dots span { width: 1rem; height: 1rem; border: 2px solid var(--border); border-radius: 50%; }
+.beat-dots span.accent { border-color: var(--rule); }
+.beat-dots span.on { background: var(--accent); border-color: var(--accent); }
+.time-choice, .sub-choice { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; margin: .75rem 0; }
+.choice-label { flex-basis: 100%; font-weight: 600; font-size: .9rem; }
+.tempo-page button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.metronome-start { min-width: 8rem !important; font-size: 1.1rem !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* a note shown only while the site is in Czech: the docs are in English */
 html:not(:lang(cs)) .lang-note { display: none; }
