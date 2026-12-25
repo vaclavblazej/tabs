@@ -5,6 +5,8 @@ capo: 0
 pitch: 0
 tuning: standard
 key: Dm
+time: 4/4
+tempo: 174
 status:
   state: complete
 source:

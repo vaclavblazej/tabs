@@ -44,3 +44,11 @@
 - Auto-scroll on song pages.
 - Search the lyrics too (needs a small index built with the site).
 - Browse by artist on the home page.
+- Chord diagrams: the fingering in the chord's hint bubble, and all chords of
+  the song in one place (both need a table of fingerings).
+- Chord sound: play a chord on click.
+- Play along with a video: the tab scrolls in time with the recording (needs
+  timing data per song).
+- Guitar tuner that uses the microphone.
+- Hide chords, to show only the lyrics.
+- Print options: columns, margin, font size, with or without chords.
